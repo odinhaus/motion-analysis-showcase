@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeing Motion — Motion Capture & Computer Vision | Bill Blondin</title>
+<meta name="description" content="An interactive exploration of evidence-driven computer vision, geometric detection and stateful motion tracking.">
+<style>
+:root{--paper:#f6f7f3;--white:#fff;--ink:#223230;--muted:#5c6c67;--line:#d8e1db;--teal:#286d60;--teal-dark:#195548;--teal-light:#e9f1eb;--gold:#a97842;--orange:#bd7755;--navy:#233b43;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:var(--teal);text-underline-offset:3px}button,input,select{font:inherit}button,select{border:1px solid #aebeb3;background:white;color:var(--ink);border-radius:6px;padding:8px 12px;font-size:13px}button{cursor:pointer}button.primary{background:var(--teal);border-color:var(--teal);color:white;font-weight:550}button:hover{border-color:var(--teal);color:var(--teal-dark)}button.primary:hover{color:white;background:var(--teal-dark)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #83baaa;outline-offset:3px}input[type=range]{width:100%;accent-color:var(--teal)}input[type=checkbox]{accent-color:var(--teal)}h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,6.2vw,76px);font-weight:680;letter-spacing:-.061em;line-height:1.01}h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.043em;line-height:1.12;font-weight:650}h3{font-size:18px;letter-spacing:-.023em;font-weight:650;line-height:1.25}p+p{margin-top:10px}.wrap{max-width:var(--max);padding:0 30px;margin:auto}.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center;padding-top:19px;padding-bottom:19px;font-size:13px}.brand{font-weight:650}.top span:last-child{color:var(--muted)}.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:42px;align-items:center;padding-top:68px;padding-bottom:50px}.eyebrow{text-transform:uppercase;letter-spacing:.11em;font-weight:650;font-size:12px;color:var(--teal);margin-bottom:13px}.hero .lead{font-size:19px;color:var(--muted);margin-top:20px;max-width:710px;line-height:1.65}.hero .subtitle{font-weight:600;font-size:16px;margin-top:22px}.hero-visual{border:1px solid #48665d;border-radius:11px;background:#213b36;overflow:hidden;box-shadow:0 16px 40px #243c3114}.hero-visual canvas{display:block;width:100%;height:auto}.hero-visual figcaption{color:#e0ece6;padding:12px 16px;font-size:12px;border-top:1px solid #47635a}.chapter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}.chapter{padding:15px 13px;border-top:1px solid #b8c9bf;color:var(--muted);font-size:13px}.chapter strong{display:block;color:var(--ink);font-size:14px}.chapter.active{border-top:3px solid var(--teal);padding-top:13px;background:linear-gradient(#e7efe8,transparent)}.nav{display:flex;gap:8px 22px;flex-wrap:wrap;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.nav a{text-decoration:none;font-size:13px;font-weight:550;color:var(--muted)}.nav a:hover{color:var(--teal)}section{padding:58px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}.section-lead{max-width:850px;font-size:17px;color:var(--muted);margin:14px 0 24px;line-height:1.66}.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:22px 0 0}.principles div{border-top:1px solid var(--line);padding-top:13px}.principles p{margin-top:5px;font-size:14px;color:var(--muted)}.lab{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #20342806;margin-top:24px}.lab-heading{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:20px 22px 15px}.lab-heading p{font-size:13px;color:var(--muted);margin-top:5px}.pill{white-space:nowrap;font-size:12px;color:var(--teal-dark);padding:4px 9px;border:1px solid #c5d9ca;border-radius:20px;background:#eef4ee}.controls{background:#f3f6f3;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.field{flex:1 1 160px;min-width:0}.field label,.control-label{font-size:12px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px}.control-label{justify-content:start}.field output{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}.toggle{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:13px;color:#354641}.select-field{display:flex;flex-direction:column;gap:2px}.select-field label{font-size:12px;font-weight:600;color:var(--muted)}.lab-body{padding:20px 22px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}figure{margin:0;min-width:0}.viz-frame{position:relative;background:#edf1ec;border:1px solid #cedbd0;border-radius:6px;overflow:hidden}canvas{display:block;width:100%;height:auto}.figure-label{margin-bottom:7px;font-size:13px;font-weight:620}.figure-sub{font-weight:400;color:var(--muted);display:block;font-size:11px;margin-top:1px}.caption{font-size:12px;color:var(--muted);margin-top:7px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metric{padding:14px 19px;background:#f5f7f3;min-width:0}.metric .label{display:block;color:var(--muted);font-size:12px}.metric output{display:block;color:var(--teal-dark);font-weight:650;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.025em;overflow-wrap:anywhere}.metric p{font-size:11px;color:var(--muted);margin-top:1px}.lab-note{padding:15px 22px;font-size:12px;color:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:7px 15px;font-size:12px;color:var(--muted);margin:8px 0 0}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:11px;height:11px;display:inline-block;border-radius:2px}.analysis-grid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,.85fr);gap:22px;align-items:start;margin-top:22px}.chart-box{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fafbf9}.chart-box canvas{width:100%;height:auto}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e5ebe5;font-variant-numeric:tabular-nums}th{color:var(--muted);font-size:11px;font-weight:650}tr.selected{background:#e9f3ea;color:var(--teal-dark)}.hint{background:#e8f1ea;border-left:3px solid var(--teal);padding:13px 15px;font-size:13px;margin-top:15px;color:#36554b}.small{font-size:13px;color:var(--muted)}.tracker-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr);gap:20px;align-items:start}.state-flow{display:grid;gap:7px}.state{border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:12px 1fr;gap:9px;padding:10px 12px;font-size:13px;color:var(--muted)}.state:before{content:"";width:9px;height:9px;background:#b4c2b8;border-radius:50%;margin-top:5px}.state strong{color:var(--ink);display:block}.state.active{background:var(--teal-light);border-color:#a2c8b4}.state.active:before{background:var(--teal);box-shadow:0 0 0 3px #bcd9c8}.state.warn.active{background:#f6ede3;border-color:#ddc6a9}.state.warn.active:before{background:var(--gold);box-shadow:0 0 0 3px #ead9c4}.state-desc{color:var(--muted);font-size:12px;line-height:1.4}.history{display:flex;gap:2px;height:23px;align-items:stretch;margin-top:7px}.history span{flex:1;min-width:2px;border-radius:2px;background:#e7ebe5}.history span.follow{background:#4b8a77}.history span.discover{background:#b5d4c1}.history span.lost{background:#c98e65}.history span.reacquire{background:#8ab1a1}.concept-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:24px}.concept-list article{border:1px solid var(--line);border-radius:8px;background:white;padding:20px}.concept-list p{font-size:14px;color:var(--muted);margin-top:8px}.closing{padding:44px 0 68px}.closing h2{font-size:clamp(27px,3.5vw,38px)}.closing p{max-width:800px;margin-top:12px;color:var(--muted)}.footer{padding:18px 0 30px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.inline-state{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--teal-dark)}.inline-state:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}.inline-state.lost:before{background:var(--gold)}.inline-state.lost{color:#98653f}
+
+/* Reading-first explanation and the corresponding lab experiments */
+.article-intro{max-width:850px;margin:24px 0 28px;font-size:16px;line-height:1.76;color:var(--ink)}
+.article-intro p+p{margin-top:14px}
+.article-intro strong{font-weight:650}
+.article-intro a{font-size:14px}
+.method-story{max-width:940px;margin:0 0 28px;display:grid;gap:0}
+.method-step{scroll-margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.54fr);gap:32px;padding:24px 0;border-top:1px solid var(--line)}
+.method-step h3{color:var(--ink);font-size:23px;letter-spacing:-.035em;margin-bottom:9px;line-height:1.23}
+.method-step .explanation{font-size:15px;line-height:1.73;color:var(--muted)}
+.method-step .explanation p+p{margin-top:11px}
+.method-step .explanation strong{color:var(--ink);font-weight:620}
+.experiment-link{align-self:start;border-left:2px solid #9db9ab;padding:1px 0 2px 15px;margin-top:4px;font-size:13px;line-height:1.55;color:var(--muted)}
+.experiment-link strong{display:block;color:var(--teal-dark);font-size:13px;margin-bottom:5px}
+.experiment-link button{display:block;margin-top:10px;font-size:12px;text-align:left;background:transparent;padding:6px 10px;color:var(--teal-dark)}
+.experiment-link button:hover{background:#e8f1ea}
+.reading-note{max-width:850px;background:#e8f1ea;border-left:3px solid var(--teal);padding:17px 19px;color:#36554b;font-size:14px;line-height:1.65;margin:6px 0 30px}
+.reading-note strong{color:#24463b}
+.lab-guide{background:#f0f5ef;border:1px solid #d8e4d8;border-radius:7px;margin:0 0 18px;padding:13px 15px;font-size:13px;line-height:1.55;color:#36554b}
+.lab-guide strong{color:#24463b;font-size:14px;display:block;margin-bottom:4px}
+.lab-guide p+p{margin-top:5px}
+.lab-guide-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}.lab-guide-actions button{padding:5px 8px;font-size:12px}.lab-guide-actions a{font-size:12px}.detection-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:900px){.detection-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.detection-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}.lab-guide .guide-label{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-dark);font-weight:650;display:block;margin-bottom:4px}
+#detection-lab{scroll-margin-top:18px}
+@media(max-width:600px){.article-intro{font-size:15px;line-height:1.7;margin-top:19px}.method-step{grid-template-columns:1fr;gap:10px;padding:19px 0}.method-step h3{font-size:21px}.experiment-link{margin:0 0 2px}.lab-guide{padding:11px 12px}.reading-note{padding:14px}}
+
+.algorithm-note{margin-top:24px;border:1px solid #c8d7ce;border-radius:9px;background:#fdfefb;overflow:hidden;scroll-margin-top:20px}
+.algorithm-note summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:18px;justify-content:space-between;padding:19px 22px}
+.algorithm-note summary::-webkit-details-marker{display:none}
+.algorithm-note summary:focus-visible{outline:3px solid #83baaa;outline-offset:-3px}
+.algorithm-note summary:hover{background:#eef4ee}
+.algorithm-title{display:block;font-weight:650;font-size:18px;line-height:1.25;color:var(--teal-dark)}
+.algorithm-description{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.algorithm-toggle{font-size:13px;font-weight:650;white-space:nowrap;color:var(--teal-dark)}
+.algorithm-toggle::after{content:"Open +"}
+.algorithm-note[open] .algorithm-toggle::after{content:"Close −"}
+.algorithm-note[open] summary{border-bottom:1px solid var(--line)}
+.algorithm-body{padding:23px 22px 20px}
+.algorithm-body>p{max-width:850px;color:var(--muted);font-size:14px;line-height:1.65}
+.algorithm-body h3{font-size:17px;margin:22px 0 9px}
+.algorithm-code{margin:0;background:#203b35;color:#ecf4ee;border:1px solid #344f44;border-radius:7px;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.algorithm-code .comment{color:#abc4b6}
+.algorithm-code .keyword{color:#f4d49e;font-weight:600}
+.algorithm-caption{margin-top:7px;font-size:12px!important}
+.algorithm-body .reading-note{margin-top:18px;margin-bottom:0;max-width:none}
+@media(max-width:600px){.algorithm-note summary{padding:14px;gap:8px}.algorithm-body{padding:14px}.algorithm-title{font-size:16px}.algorithm-code{font-size:11px;padding:12px;line-height:1.65}.algorithm-toggle{font-size:12px}}
+
+
+.engineering-story{max-width:940px;margin:26px 0 32px}
+.engineering-topic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.49fr);gap:30px;padding:22px 0;border-top:1px solid var(--line)}
+.engineering-topic h3{font-size:23px;line-height:1.24;margin:0 0 9px;letter-spacing:-.035em}
+.engineering-topic p{font-size:15px;line-height:1.72;color:var(--muted)}
+.engineering-topic p+p{margin-top:10px}
+.engineering-topic .side-note{border-left:2px solid #a8bfb1;padding:1px 0 0 14px;color:var(--muted);font-size:13px;align-self:start;margin-top:5px}
+.engineering-topic .side-note strong{display:block;color:var(--teal-dark);font-size:13px;margin-bottom:6px}
+.engineering-topic .side-note p{font-size:13px;line-height:1.53}
+.work-lab .controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 20px}
+.work-lab .select-field select{width:100%}
+.work-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.82fr);gap:25px;align-items:start}
+.work-chart{margin-top:12px}
+.work-row{margin:15px 0 0}
+.work-row-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px}
+.work-row-label strong{font-size:14px}
+.work-row-label output{font-weight:650;font-variant-numeric:tabular-nums;color:var(--teal-dark);font-size:16px}
+.work-track{height:30px;background:#edf1eb;border-radius:4px;overflow:hidden;display:flex;margin:6px 0 4px}
+.work-segment{height:100%;width:0}
+.work-full{background:#82918d}
+.work-discover{background:#b38c55}
+.work-local{background:#3e806f}
+.work-note{font-size:12px;color:var(--muted);margin-top:5px}
+.work-scale{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:5px;margin-top:12px;font-size:11px;color:var(--muted)}
+.work-summary{margin-top:12px;background:#f1f5ef;border:1px solid var(--line);border-radius:6px;padding:13px 15px}
+.work-summary output{display:block;font-size:23px;font-weight:650;color:var(--teal-dark);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.work-summary p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px}
+.volume-panel{background:#f6f8f4;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.volume-panel>div{padding:13px 15px;border-bottom:1px solid var(--line)}
+.volume-panel>div:last-child{border-bottom:0}
+.volume-panel span{font-size:12px;color:var(--muted);display:block}
+.volume-panel output{display:block;font-size:23px;font-weight:650;letter-spacing:-.03em;color:var(--teal-dark);font-variant-numeric:tabular-nums}
+.volume-panel p{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.work-formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#36554b;background:#edf3ec;display:block;padding:10px 12px;line-height:1.65;border-radius:5px;margin-top:11px;overflow-wrap:anywhere}
+@media(max-width:900px){.work-lab .controls{grid-template-columns:repeat(3,minmax(0,1fr))}.work-grid{grid-template-columns:1fr}.volume-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.volume-panel>div{border-bottom:0;border-right:1px solid var(--line)}.volume-panel>div:last-child{border-right:0}}
+@media(max-width:600px){.engineering-topic{grid-template-columns:1fr;gap:13px;padding:19px 0}.engineering-topic h3{font-size:21px}.engineering-topic .side-note{margin-top:0}.work-lab .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 13px}.work-lab .controls .field:last-child{grid-column:1/-1}.volume-panel{grid-template-columns:1fr}.volume-panel>div{border-right:0;border-bottom:1px solid var(--line)}.work-track{height:25px}.work-summary output{font-size:20px}.work-formula{font-size:11px}}
+
+@media(max-width:900px){.hero{gap:24px;grid-template-columns:1.2fr .8fr;padding-top:48px}.wrap{padding-left:23px;padding-right:23px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-grid{grid-template-columns:1fr}.tracker-layout{grid-template-columns:1fr}.state-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tracker-layout .right{display:grid;grid-template-columns:1fr 1fr;gap:15px}.tracker-layout .right .state-flow{grid-column:1/-1}.concept-list{gap:10px}}
+@media(max-width:600px){.wrap{padding:0 16px}.top .wrap{flex-wrap:wrap;gap:3px;font-size:12px}.hero{display:block;padding:36px 0 27px}.hero .lead{font-size:16px}.hero-visual{margin-top:23px}.chapter-row{gap:7px;margin-bottom:17px}.chapter{font-size:10px;padding:11px 6px}.chapter strong{font-size:12px}.chapter.active{padding-top:9px}.nav{gap:7px 13px}section{padding:39px 0}.section-lead{font-size:15px}.principles,.concept-list{grid-template-columns:1fr;gap:12px}.lab-heading{padding:15px 14px 11px;display:block}.pill{display:inline-block;margin-top:8px}.controls{padding:11px 14px;gap:11px 13px}.field{flex-basis:120px}.lab-body{padding:14px}.grid2{grid-template-columns:1fr;gap:14px}.grid4{gap:10px}.figure-label{font-size:12px}.figure-sub{font-size:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px 13px}.metric output{font-size:18px}.lab-note{padding:12px 14px}.state-flow{gap:6px}.state{padding:8px 9px}.state-desc{font-size:11px}.tracker-layout .right{display:block}.tracker-layout .right>div+div{margin-top:12px}.concept-list article{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">Bill Blondin <span style="font-weight:400;color:var(--muted)">/ Engineering portfolio</span></span><span>Computational Science &amp; Applied Research</span></div></header>
+<main class="wrap">
+<div class="hero">
+ <div>
+  <p class="eyebrow">Part I · Motion Capture &amp; Computer Vision</p>
+  <h1>Can I tell what you're thinking by watching you move?</h1>
+  <p class="lead">Movement may reveal patterns of behavior, but it does not directly reveal thoughts. Before we can interpret movement, we first have to measure it—and understand what the camera really tells us.</p>
+  <p class="subtitle">Seeing motion: evidence-driven detection and geometric tracking.</p>
+ </div>
+ <figure class="hero-visual">
+  <canvas id="hero" width="600" height="420" aria-label="Abstract tracked articulated object, geometric pose and movement trace"></canvas>
+  <figcaption>A geometric representation of a moving object: position, structure and orientation are separate measurements.</figcaption>
+ </figure>
+</div>
+<div class="chapter-row" aria-label="Series chapters">
+ <div class="chapter active"><strong>Part I · Seeing motion</strong>Computer vision &amp; data capture</div>
+ <div class="chapter"><strong>Part II · Understanding motion</strong>Mathematical modeling</div>
+ <div class="chapter"><strong>Part III · Interpreting motion</strong>Analysis, AI &amp; applications</div>
+</div>
+<nav class="nav" aria-label="Page sections"><a href="#approach">Approach</a><a href="#environment">Scene geometry</a><a href="#detection">Detection</a><a href="#tracking">Tracking</a><a href="#perspective">Engineering</a></nav>
+
+<section id="approach">
+ <p class="eyebrow">The problem</p><h2>Tracking begins before the object is found.</h2>
+ <p class="section-lead">A video is a stream of changing pixel intensities, not a measurement of the world. The engineering challenge is to separate the object from its surroundings, establish a spatial reference, determine which hypotheses are supported, and maintain a geometric model as evidence changes.</p>
+ <div class="principles">
+  <div><h3>Understand the environment</h3><p>Establish a coordinate system and account for illumination, perspective and background.</p></div>
+  <div><h3>Find the object</h3><p>Test candidate regions across thresholds, then corroborate the shape using independent image evidence.</p></div>
+  <div><h3>Maintain the model</h3><p>Follow a supported geometric object, separate its orientation from its motion and return to discovery when evidence fails.</p></div>
+ </div>
+ <p class="hint"><strong>About these demonstrations.</strong> Everything below is generated in your browser from abstract shapes. The labs implement simplified, independently authored versions of the computational ideas—not the private production implementation. No recorded footage, research results, trained models or original algorithm parameters are included.</p>
+</section>
+
+<section id="environment">
+ <p class="eyebrow">01 · Scene geometry</p><h2>A camera sees a projection, not a coordinate system.</h2>
+ <p class="section-lead">The original capture architecture detects environmental boundaries and landmarks, establishes their correspondence, and fits a projective mapping. It can then transform the measured coordinates without resampling the entire video. A scene model also constrains where foreground evidence should be considered.</p>
+ <div class="lab">
+  <div class="lab-heading"><div><h3>Interactive projective calibration</h3><p>Change the camera perspective. A homography is solved from four synthetic landmark correspondences.</p></div><span class="pill">Computed geometry</span></div>
+  <div class="controls">
+   <div class="field"><label for="perspectiveSlider">Perspective <output id="perspectiveValue">45%</output></label><input type="range" min="0" max="100" value="45" id="perspectiveSlider"></div>
+   <div class="field"><label for="calPointX">Object X <output id="calXValue">62</output></label><input type="range" min="8" max="92" value="62" id="calPointX"></div>
+   <div class="field"><label for="calPointY">Object Y <output id="calYValue">42</output></label><input type="range" min="8" max="92" value="42" id="calPointY"></div>
+  </div>
+  <div class="lab-body grid2">
+   <figure><div class="figure-label">Camera coordinates <span class="figure-sub">Projected landmarks, grid and object measurement</span></div><div class="viz-frame"><canvas id="calImage" width="540" height="320" aria-label="Synthetic image plane with perspective distorted coordinate grid and landmarks"></canvas></div></figure>
+   <figure><div class="figure-label">Normalized plane <span class="figure-sub">Measured point mapped through the fitted geometry</span></div><div class="viz-frame"><canvas id="calPlane" width="540" height="320" aria-label="Normalized coordinate grid with recovered object location"></canvas></div></figure>
+  </div>
+  <div class="metrics">
+   <div class="metric"><span class="label">Camera point</span><output id="calPixel">—</output><p>Illustrative image pixels</p></div>
+   <div class="metric"><span class="label">Mapped position</span><output id="calMapped">—</output><p>Normalized coordinates (0–100)</p></div>
+   <div class="metric"><span class="label">Landmark residual</span><output id="calError">—</output><p>Synthetic correspondence fit</p></div>
+   <div class="metric"><span class="label">Coordinate mapping</span><output>Projective</output><p>Four-point homography</p></div>
+  </div>
+  <p class="lab-note">The example fits a homography to exact, known landmark pairs; the original system also had to detect candidate landmarks and validate their fit. A zero synthetic residual is not evidence of real camera calibration accuracy. Physical scale requires independently established dimensions.</p>
+ </div>
+</section>
+
+<section id="detection">
+ <p class="eyebrow">02 · Finding the object</p><h2>One threshold does not define an object.</h2>
+ <p class="section-lead">Finding the object is not just a matter of recognizing what it looks like. We need a defensible measurement of where it is, how it is shaped and whether that measurement is supported by the image.</p>
+ <div class="article-intro">
+  <h3>The problem behind the detector</h3>
+  <p>The work originated in a problem where the subject occupied only a small fraction of the camera's field of view, changed shape and orientation as it moved, sometimes remained stationary, and was not always fully visible. The goal was to derive a continuous, physically meaningful description of movement from ordinary video—not simply put a rectangle around a subject in each frame. Those measurements would eventually become the input to geometric scoring and behavioral classification.</p>
+  <p>That distinction matters. If an object is partly obscured and a detector reports the center of its visible pixels as its position, the reported center can move even when the object does not. An apparent change in direction might be caused by a shadow or an unstable outline rather than a change in behavior. Errors at the capture stage can become false patterns at the analysis stage.</p>
+  <p>The approach we developed uses classical computer vision and a geometric model rather than a trained object detector. Its central idea is to build a decision from multiple forms of evidence, checking whether the evidence supports a coherent measurement rather than assuming that every region of interest is the subject.</p>
+  <p><a href="#detection-lab">Already familiar with the concepts? Jump to the interactive laboratory.</a></p>
+ </div>
+
+ <div class="method-story">
+  <article class="method-step" id="method-light">
+   <div class="explanation">
+    <h3>Learn what the scene looks like without the subject</h3>
+    <p>The camera sees the subject, its surroundings and the effects of lighting all at once. To isolate the foreground, we construct a reference image from the video itself. A median reference uses the middle intensity observed at each pixel across a bounded collection of frames; transient objects and unusual observations are less likely to dominate that reference than they would in a simple average.</p>
+    <p>Subtracting the current image from the reference reveals darker regions that differ from the expected scene. But a camera's exposure or the ambient light can change between frames, making much of the scene appear to be foreground. Estimate that widespread change from the median difference between the current frame and reference, then remove it before applying a cutoff. In the laboratory, the remaining darkness difference is called the <strong>compensated residual</strong>. It is evidence of change, not yet evidence of object identity.</p>
+   </div>
+   <aside class="experiment-link"><strong>Test this idea</strong>Compare Source, Reference and Residual &amp; mask. The source becomes darker, but the estimated global light shift allows much of the same foreground shape to remain visible in the corrected residual.<button type="button" data-detect-preset="light">Try the lighting change</button></aside>
+  </article>
+  <article class="method-step" id="method-clean">
+   <div class="explanation">
+    <h3>Find candidates, not just foreground pixels</h3>
+    <p>The simplest next step is to select residual pixels whose intensity difference exceeds a threshold. Adjacent selected pixels form connected regions: candidate objects. The problem is that a shadow, a piece of surface texture or an occluding object can also produce a region. Choosing the largest region or trusting a single intensity threshold is not enough.</p>
+    <p>Instead, examine how each candidate changes as the threshold is raised or lowered. From the selected pixels, calculate <strong>area</strong> (how many pixels are present), <strong>centroid</strong> (the average position of those pixels), and <strong>principal axis</strong> (the dominant direction of the shape's spread). These geometric moments give the detector a mathematical description of the region without requiring it to recognize the object's visual appearance. An axis is not necessarily a facing direction; that distinction becomes important when tracking.</p>
+   </div>
+   <aside class="experiment-link"><strong>Test this idea</strong>Start with the clean reference and move the Residual threshold slider. Watch the green mask contract or expand; the white center and axis marker show the measurements derived from the selected pixels.<button type="button" data-detect-preset="clean">Explore a clean scene</button></aside>
+  </article>
+  <article class="method-step" id="method-shadow">
+   <div class="explanation">
+    <h3>Test the geometry across thresholds</h3>
+    <p>A real object can have a relatively stable core of pixels even when its boundary is uncertain. A diffuse shadow can change its apparent size, center or shape substantially as the intensity threshold changes. Rather than committing to the first outline, evaluate a family of nested intensity regions and look for measurements that are consistent across nearby thresholds.</p>
+    <p>Consistency is only part of the decision. We also consider geometric expectations—such as plausible size, shape and connectedness—when ranking competing hypotheses. The detection lab shows a simplified version of that ranking. The teal line plots area at successive cutoffs; the amber line plots the center's distance from its position at the lowest available cutoff. A flat center-drift curve indicates a more stable position even as the mask changes. The table's stability score instead summarizes changes near the current threshold, including axis variation. Neither score is a probability that the object has been correctly detected.</p>
+   </div>
+   <aside class="experiment-link"><strong>Test this idea</strong>Add a competing shadow. Both regions can appear in the residual; the candidate table and threshold profile help explain why the smaller, better-supported region is preferred in this generated scene.<button type="button" data-detect-preset="shadow">Introduce a competing shadow</button></aside>
+  </article>
+  <article class="method-step" id="method-contamination">
+   <div class="explanation">
+    <h3>Find independent evidence in the original image</h3>
+    <p>Even a carefully constructed reference is imperfect. If the subject stays in one place during much of the reference window, its appearance can become part of the background. The resulting residual can be weak or absent, despite the object still being plainly visible in the source image. This is a fundamental limitation of relying exclusively on background differences.</p>
+    <p>We therefore also examine the current image directly. A relatively dark, geometrically plausible region gives one alternative hypothesis. Directional intensity gradients help identify the boundary separating it from its surroundings; the laboratory uses the Scharr operator to calculate the strength of these changes in horizontal and vertical directions. The raw-image measurements themselves do not depend on the background reference. In the final detector, a localized review can refine a leading residual candidate when its raw silhouette passes independent evidence checks. This is not an unrestricted second detector: without a credible location, recovery is not guaranteed. Strong edges can belong to other objects too.</p>
+   </div>
+   <aside class="experiment-link"><strong>Test this idea</strong>Contaminate the reference so the stationary shape appears in it. The residual-based candidate disappears at the preset cutoff, while the independent image still contains the dark shape and its gradients.<button type="button" data-detect-preset="contamination">Contaminate the reference</button></aside>
+  </article>
+  <article class="method-step" id="method-occlusion">
+   <div class="explanation">
+    <h3>Recognize when the evidence is incomplete</h3>
+    <p>Occlusion is different from a lighting change: some of the object's pixels are no longer observable. The center and axis of the remaining silhouette need not describe the complete object. Even agreement between different segmentation methods cannot reveal information that the camera did not capture.</p>
+    <p>The capture system therefore has to distinguish measurements supported by the current image from geometric estimates and unresolved observations. The detector supplies evidence; the stateful tracker in the next section uses that evidence and the previous model to decide whether a coherent geometric fit can still be maintained. If the evidence is inadequate, it is better to leave a measurement unresolved than to silently introduce an apparently precise but fabricated observation.</p>
+   </div>
+   <aside class="experiment-link"><strong>Test this idea</strong>Apply partial occlusion and increase the Occlusion slider. The remaining mask and its geometric measurements may change or disappear, even though the underlying generated object has not moved.<button type="button" data-detect-preset="occlusion">Obscure part of the object</button></aside>
+  </article>
+ </div>
+ <p class="reading-note"><strong>What the laboratory demonstrates:</strong> each experiment generates a new image or reference, and recomputes its pixel differences, regions, moments, rankings and gradients. You can combine the disturbances and adjust the threshold yourself. The generated examples make the failure modes visible; they are not a claim of accuracy on real-world footage or a validation of the original production detector.</p>
+ <div class="lab" id="detection-lab">
+  <div class="lab-heading"><div><h3>Detection laboratory</h3><p>Use the scene presets to reproduce the experiments above, or vary the controls to combine conditions. Every view is calculated from the generated image.</p></div><span class="pill">Synthetic raster</span></div>
+  <div class="controls">
+   <div class="select-field"><label for="scenePreset">Scene</label><select id="scenePreset"><option value="clean">Clean reference</option><option value="shadow">Competing shadow</option><option value="light">Lighting change</option><option value="contamination">Contaminated reference</option><option value="occlusion">Partial occlusion</option></select></div>
+   <div class="field"><label for="threshold">Residual threshold <output id="thresholdValue">50</output></label><input type="range" id="threshold" min="20" max="115" step="5" value="50"></div>
+   <div class="field"><label for="illumination">Illumination offset <output id="lightValue">0</output></label><input type="range" id="illumination" min="-55" max="35" step="5" value="0"></div>
+   <div class="field"><label for="occlusion">Occlusion <output id="occValue">0%</output></label><input type="range" id="occlusion" min="0" max="100" step="10" value="0"></div>
+   <label class="toggle"><input type="checkbox" id="shadow"> Shadow</label>
+   <label class="toggle"><input type="checkbox" id="contaminated"> Contaminated reference</label>
+  </div>
+  <div class="lab-body">
+   <div class="lab-guide" aria-live="polite"><span class="guide-label" id="guideLabel">Experiment · Clean reference</span><strong id="guideTitle">What changes when the cutoff changes?</strong><p id="guideExpectation">Compare the source and reference, then move the residual threshold. Observe how the selected mask, area and centroid respond.</p><p id="guideReading">Look at the threshold profile and candidate table: stability is a geometric property, not a measure of detection accuracy.</p><div class="lab-guide-actions"><button type="button" id="resetDetection">Reset experiment</button><a id="backToMethod" href="#method-clean">Return to the explanation</a></div></div>
+   <div class="grid4">
+    <figure><div class="figure-label">Source <span class="figure-sub">Generated intensity image</span></div><div class="viz-frame"><canvas id="sourceImage" width="320" height="208" aria-label="Synthetic source image of an articulated shape"></canvas></div></figure>
+    <figure><div class="figure-label">Reference <span class="figure-sub">Median of five synthetic frames</span></div><div class="viz-frame"><canvas id="backgroundImage" width="320" height="208" aria-label="Constructed median reference image"></canvas></div></figure>
+    <figure><div class="figure-label">Residual &amp; mask <span class="figure-sub">Compensated difference + candidate</span></div><div class="viz-frame"><canvas id="residualImage" width="320" height="208" aria-label="Illumination corrected residual and selected threshold candidate"></canvas></div></figure>
+    <figure><div class="figure-label">Independent evidence <span class="figure-sub">Raw dark region + Scharr gradients</span></div><div class="viz-frame"><canvas id="edgeImage" width="320" height="208" aria-label="Independent raw-intensity candidate and gradient evidence"></canvas></div></figure>
+   </div>
+   <div class="legend"><span><i class="swatch" style="background:#78c3a4"></i>Selected residual mask</span><span><i class="swatch" style="background:#e5c477"></i>Independent raw candidate</span><span><i class="swatch" style="background:#f2faf6;border:1px solid #839991"></i>Gradient evidence / moments</span></div>
+   <div class="analysis-grid">
+    <div><h3>Geometry across thresholds</h3><p class="small" style="margin:6px 0 11px">The profile follows the broad region underlying the selected residual candidate. Stable regions retain similar centers and areas under changes in threshold.</p><div class="chart-box"><canvas id="stabilityChart" width="650" height="250" aria-label="Computed area and centroid drift across residual thresholds"></canvas></div><p class="caption">Teal = area (left axis); amber = centroid drift from the lowest available cutoff (right axis); dashed line = selected threshold. An empty mask has no centroid.</p></div>
+    <div><h3>Candidate hypotheses</h3><p class="small" style="margin:6px 0 11px">Illustrative ranking from local stability (area, centroid and axis), size, elongation and connectedness—not a probability.</p><div class="table-scroll"><table><thead><tr><th>Candidate</th><th>Area (px)</th><th>Stability</th><th>Rank</th></tr></thead><tbody id="candidateRows"></tbody></table></div><p class="hint" id="detectMessage" role="status">Computing candidate evidence…</p></div>
+   </div>
+  </div>
+  <div class="metrics detection-metrics">
+   <div class="metric"><span class="label">Estimated light shift</span><output id="lightEstimate">—</output><p>Median frame–reference difference</p></div>
+   <div class="metric"><span class="label">Selected mask area</span><output id="maskArea">—</output><p>Supported pixels at cutoff</p></div>
+   <div class="metric"><span class="label">Residual centroid</span><output id="maskCentroid">—</output><p>Mean image coordinates (x, y)</p></div>
+   <div class="metric"><span class="label">Unsigned principal axis</span><output id="maskAxis">—</output><p>From covariance of mask pixels</p></div>
+   <div class="metric"><span class="label">Raw candidate centroid</span><output id="rawCentroid">—</output><p>Independent image coordinates</p></div>
+   <div class="metric"><span class="label">Raw edge support</span><output id="edgeSupport">—</output><p>Candidate boundary with strong gradients</p></div>
+  </div>
+  <p class="lab-note">The demonstration searches the raw frame independently even if no residual candidate survives, so the two evidence sources can be inspected side by side. The production detector instead permits a localized, gated raw-silhouette refinement of a leading residual candidate when that review is enabled. The illustrated scores and cutoffs are synthetic-example heuristics, not the original production rules or measured detection accuracy. A selected candidate is a hypothesis, not a verified identity.</p>
+ </div>
+
+ <details class="algorithm-note" id="detection-algorithm">
+  <summary><span><span class="algorithm-title">Want to see the algorithm?</span><span class="algorithm-description">The final detection and acquisition architecture in high-level pseudocode.</span></span><span class="algorithm-toggle" aria-hidden="true"></span></summary>
+  <div class="algorithm-body">
+   <p>This is the architecture we arrived at: prepare the scene once, generate and test geometric hypotheses when discovery is needed, and maintain a supported model between frames. The pseudocode describes the actual decision path at an architectural level; it deliberately omits source-specific tuning, exact scoring formulas and specialized environmental rules.</p>
+   <h3>Prepare the reference and rank object hypotheses</h3>
+   <pre class="algorithm-code"><code><span class="comment"># Prepare once for the recording</span>
+scene     = calibrate_geometry(selected_frames)
+reference = pixelwise_median(illuminated_frames)
+size_prior = estimate_typical_area(scene, reference, frames)
+
+<span class="keyword">function</span> detect(frame, search_region):
+    gray = grayscale(frame)
+    shift = median(gray - reference, scene.domain)
+    residual = max(0, reference + shift - gray)
+
+    foreground = (residual &gt;= low_cutoff) within scene.domain
+    groups = connected_regions(foreground, search_region)
+
+    <span class="keyword">for each</span> plausible group:
+        <span class="keyword">for each</span> body_cutoff:
+            mask = group pixels above body_cutoff
+            measure area, centroid, principal_axis, extent
+        assess stability across cutoffs, shape and support
+
+    ranked = rank_plausible_hypotheses(groups, size_prior)
+    <span class="keyword">if</span> screened search is insufficient or audit is due:
+        ranked = exhaustive_evaluation(frame, scene)
+
+    <span class="comment"># Optional independent silhouette review, not a new rank</span>
+    <span class="keyword">if</span> raw_review_enabled and ranked has a leading candidate:
+        crop = neighborhood_of(ranked.first)
+        edges = scharr_gradients(gray[crop])
+        raw = rank_dark_regions_across_thresholds(gray[crop], edges)
+        <span class="keyword">if</span> raw passes size, edge, stability and boundary checks:
+            refine leading candidate's body measurements
+            retain original evidence and ranking
+
+    <span class="keyword">return</span> ranked candidates with evidence and provenance</code></pre>
+   <p class="algorithm-caption">Candidate evaluation uses region moments and shape consistency rather than a single hard cutoff. Low foreground identifies the broad region; higher intensity levels isolate and test its body core. The raw-image review may recover pixels outside the original residual mask, but it must pass its own checks.</p>
+
+   <h3>Use detection only when the model needs it</h3>
+   <pre class="algorithm-code"><code><span class="keyword">for each</span> frame in source-time order:
+    <span class="keyword">if</span> source sequence breaks:
+        reset active tracking model
+
+    <span class="keyword">if</span> geometric_model is locked:
+        shift = local_foreground_displacement(previous, frame)
+        proposal = transport_shared_anchor(geometric_model, shift)
+        proposal = locally_refine_linked_shapes(frame, proposal)
+        <span class="keyword">if</span> proposal passes motion and shape-support checks:
+            record supported geometry continuation
+            <span class="keyword">continue</span>
+        release lock
+
+    region = bounded_search_region(previous_evidence)
+    <span class="keyword">if</span> local foreground is missing or clipped:
+        region = scene.domain
+
+    candidates = detect(frame, region)
+    proposal = fit_linked_shapes(frame, region)
+    <span class="keyword">if</span> proposal agrees with detection and passes support checks:
+        acquire calibrated model at its shared anchor
+    retain ranked candidate evidence and source time
+
+<span class="comment"># Associate independent evidence in temporal order</span>
+associate_or_withhold_retained_candidates()
+project_supported_measurements_to_calibrated_plane()</code></pre>
+   <p class="algorithm-caption">The tracking path transports the shared anchor using movement of local foreground centroids and fits the linked model around the transported pose. A usable body-size calibration is established from supported shape fits before the model can lock. This is why a supported frame need not repeat the complete detector. Temporal association, projection and evidence sealing preserve the original observations; later reconstruction is a separate stage.</p>
+   <p class="reading-note"><strong>How the lab relates to the algorithm:</strong> the laboratory exposes the underlying evidence calculations on purpose-built images. Its independent raw search is broader, its ranking rules are simplified and its tracker uses a local image-patch displacement demonstration rather than the production foreground-centroid transport. The pseudocode above presents the actual architectural decisions, not a listing of the lab's JavaScript or a copy of private code.</p>
+  </div>
+ </details>
+</section>
+
+<section id="tracking">
+ <p class="eyebrow">03 · Maintaining the object</p><h2>Track a physical representation, not just a box.</h2>
+ <p class="section-lead">A coherent geometric model can persist across frames. Our architecture combines optical displacement with local geometric refinement and only returns to broad discovery when the existing model loses support. Position, structural orientation and movement direction are distinct quantities; a frame may support one without supporting the others.</p>
+ <div class="lab">
+  <div class="lab-heading"><div><h3>Geometric tracking laboratory</h3><p>Follow an abstract two-part object with fixed shape dimensions, a shared anchor and independently changing orientation.</p></div><span class="pill">Computed tracking</span></div>
+  <div class="controls">
+   <button id="play" class="primary" type="button">Play</button><button id="step" type="button">Next frame</button><button id="reset" type="button">Reset</button>
+   <label class="toggle"><input type="checkbox" id="trackOccluder" checked> Occluding panel</label>
+   <label class="toggle"><input type="checkbox" id="showMask"> Show foreground mask</label>
+   <label class="toggle"><input type="checkbox" id="showFit" checked> Geometric model</label>
+   <label class="toggle"><input type="checkbox" id="showTrace" checked> Trace</label>
+  </div>
+  <div class="lab-body tracker-layout">
+   <div>
+    <div class="figure-label">Frame <span id="frameNumber">0</span> · <span id="trackMode" class="inline-state">Discovery</span></div>
+    <div class="viz-frame"><canvas id="trackCanvas" width="320" height="208" aria-label="Synthetic moving object and computed geometric tracking overlays"></canvas></div>
+    <div class="legend"><span><i class="swatch" style="background:#79d0b0"></i>Fitted geometry / anchor</span><span><i class="swatch" style="background:#ffc278"></i>Optical displacement (4×)</span><span><i class="swatch" style="background:#8caacc"></i>Accepted trace</span></div>
+    <p class="caption" id="trackReason" role="status">Initial discovery from the current frame.</p>
+   </div>
+   <div class="right">
+    <div>
+     <h3 style="margin-bottom:9px">Tracking state</h3>
+     <div class="state-flow" id="stateFlow">
+      <div class="state" data-state="discover"><div><strong>Discover</strong><div class="state-desc">Search foreground components and fit shape geometry.</div></div></div>
+      <div class="state" data-state="follow"><div><strong>Follow</strong><div class="state-desc">Optical patch displacement, then local model refinement.</div></div></div>
+      <div class="state" data-state="reacquire"><div><strong>Reacquire</strong><div class="state-desc">Model no longer supported; search the current frame.</div></div></div>
+      <div class="state warn" data-state="lost"><div><strong>Withhold</strong><div class="state-desc">No adequate fit; leave the estimate unresolved.</div></div></div>
+     </div>
+    </div>
+    <div style="margin-top:14px"><h3>Recent decisions</h3><div class="history" id="history" aria-label="Recent frame tracking decisions"></div><div class="legend"><span><i class="swatch" style="background:#4b8a77"></i>Local follow</span><span><i class="swatch" style="background:#b5d4c1"></i>Discovery / reacquire</span><span><i class="swatch" style="background:#c98e65"></i>Withheld</span></div></div>
+   </div>
+  </div>
+  <div class="metrics">
+   <div class="metric"><span class="label">Shape overlap</span><output id="fitQuality">—</output><p>Fitted mask intersection / union</p></div>
+   <div class="metric"><span class="label">Supported anchor</span><output id="trackPos">—</output><p>Estimated image coordinates</p></div>
+   <div class="metric"><span class="label">Body axis</span><output id="bodyAngle">—</output><p>Independent of travel direction</p></div>
+   <div class="metric"><span class="label">Movement direction</span><output id="travelAngle">—</output><p>Adjacent supported anchors only</p></div>
+  </div>
+  <p class="lab-note">This educational tracker fits two ellipses linked at a shared anchor. Broad detection finds candidate regions; a local patch-matching search estimates displacement; raster-mask overlap validates each fit. It uses only generated frame pixels and a fixed model prior—not the animation's hidden pose. The demonstration withholds unsupported fits and breaks the trace. Its simple thresholds, occlusion behavior and overlap are illustrative, not production acceptance criteria or accuracy measurements.</p>
+ </div>
+ <div class="principles">
+  <div><h3>Model continuity</h3><p>Local fitting uses previous evidence and preserves subpixel geometry. It is not an unconditional prediction when visibility is lost.</p></div>
+  <div><h3>Orientation ≠ travel</h3><p>Physical orientation can change while position is stationary. An object can move laterally or backwards; displacement cannot by itself establish its facing direction.</p></div>
+  <div><h3>Evidence and provenance</h3><p>Keep observations, model-supported estimates and unresolved states distinct. No inferred position should silently become an independent observation.</p></div>
+ </div>
+</section>
+
+<section id="perspective">
+ <p class="eyebrow">Engineering perspective</p><h2>Precision is not the only computational problem. You need to consider volume as well...</h2>
+ <p class="section-lead">It is one thing to produce a good measurement from a single image. It is another to apply that same process to an uninterrupted sequence of thousands of images, without sacrificing the fidelity of the evidence or making the system impractical to run.</p>
+ <div class="article-intro">
+  <p>Consider an ordinary 1080p video at 30 frames per second. Ten minutes contains 18,000 frames, each with more than two million pixel positions. That is over 37 billion pixel positions, before we even count repeated threshold evaluations, gradients, candidate fitting or decoding. If those frames are expanded to 8-bit RGB, the decoded pixel payload alone is more than 111 GB in aggregate—not the compressed video file size, and not necessarily memory held at once.</p>
+  <p>We had to ask a different kind of engineering question: what work is actually necessary for the next frame, and how much of what we have already calculated can be reused? The architecture evolved around five complementary answers.</p>
+  <p><a href="#work-lab">Explore the computational work model.</a></p>
+ </div>
+ <div class="engineering-story">
+  <article class="engineering-topic">
+   <div><h3>Compute the same geometry once, not once per cutoff.</h3>
+   <p>The detection approach evaluates a family of nested intensity thresholds. A direct implementation might scan a candidate region independently at every cutoff to calculate area, centroid and axis. But each pixel contributes a small collection of additive quantities to those measurements: its count, coordinates, squared coordinates and coordinate product.</p>
+   <p>Instead, accumulate those quantities in intensity-level bins during a single traversal of the candidate region, then sum the bins from the strongest evidence downward. Each cumulative total corresponds to the moments at a different cutoff. That produces the area, centroid and axis profile needed for screening without repeating the same raster traversal for every level. When neighboring thresholds contain exactly the same nested pixels, their detailed shape measurements can be reused too.</p>
+   <p>Moments do not tell us everything about a region. Connectedness, boundary contact and other evidence may require more work. The detector therefore uses inexpensive moment profiles to screen hypotheses, performs detailed evaluation where needed, and retains exhaustive evaluation as a fallback for ambiguity or scheduled audits.</p></div>
+   <aside class="side-note"><strong>Reuse the additive quantities</strong><p>For each intensity bin, store count, sum of x and y, sum of x² and y², and sum of xy. At a threshold, sum the bins at or above it. A centroid is the coordinate sum divided by the pixel count; covariance gives the unsigned principal axis.</p></aside>
+  </article>
+  <article class="engineering-topic">
+   <div><h3>Search where the object is likely to be.</h3>
+   <p>At the beginning, or after an interruption, the engine has to discover the subject. But if the previous frame has produced a supported geometric model, the current image does not begin from a state of complete ignorance. The search region can be bounded using the existing location, elapsed source time and a margin for plausible displacement.</p>
+   <p>When the local pixel evidence supports movement of the existing model, the engine transports its shared anchor and refines the geometry near that location. It can continue without running the entire residual candidate detector again. If the region is clipped, the object is lost, the geometry no longer fits, or the evidence becomes ambiguous, a broader search becomes appropriate again.</p>
+   <p>The distinction is fundamental: the optimization is not simply reducing image resolution or skipping frames. It is reducing unnecessary search while retaining a route back to independent discovery. Some operations still need scene-wide information, such as estimating illumination; local tracking does not eliminate all full-image work.</p></div>
+   <aside class="side-note"><strong>Spend work where evidence requires it</strong><p>Discover → validate model → follow locally → validate support. If support fails, release the model and search again. Compare this behavior with the tracking laboratory.</p></aside>
+  </article>
+  <article class="engineering-topic">
+   <div><h3>Parallelize the independent work, not the dependencies.</h3>
+   <p>Image preparation and candidate evaluation contain computations that can be independent. But association and geometric continuation are ordered decisions: the previous supported state, the next source timestamp and the validity of the intervening observation matter.</p>
+   <p>The architecture separates independent computational work from those ordered stages. Where execution resources allow, a candidate fit and independent detector work can overlap. Results retain their original frame identity and source clock rather than acquiring a new time based on when a worker completes. A sequence interruption is represented explicitly, not disguised as another adjacent sample.</p>
+   <p>This also creates a natural boundary for performance engineering. Native workers may perform independent work concurrently, but the geometry and evidence semantics remain the same when the computation must run synchronously.</p></div>
+   <aside class="side-note"><strong>Concurrency is not chronology</strong><p>A worker can finish frame N+1 before frame N. That is not permission for the measurement system to reverse the order of observations or calculate a derivative across a missing source interval.</p></aside>
+  </article>
+  <article class="engineering-topic">
+   <div><h3>Retain evidence, not every decoded image.</h3>
+   <p>Decoded images are large; geometric observations are comparatively compact. A system that retains every full raster in memory scales its working set with recording length, even after the original pixels are no longer needed by the next computational stage.</p>
+   <p>The architecture separates prepared reference imagery, bounded image lookback and working buffers, and longer-lived compact measurements. Candidate centroids, axes, region evidence, timestamps and provenance can be kept for later analysis without holding the entire decoded recording in memory. Source footage is retained separately as the evidence to which those observations refer.</p>
+   <p>A bounded processing pipeline also has to deal with a producer that delivers frames faster than the consumer can accept them. Rather than silently dropping evidence or allowing an unbounded queue, the acquisition layer can exert backpressure or surface explicit source gaps and errors.</p></div>
+   <aside class="side-note"><strong>Working set versus total volume</strong><p>Streaming a recording does not reduce the number of input pixels decoded. It changes how many of those pixels must be resident at the same time.</p></aside>
+  </article>
+  <article class="engineering-topic">
+   <div><h3>Keep the computation portable and local.</h3>
+   <p>The computational core is implemented in C++, with native and WebAssembly targets. The intent is to avoid maintaining independently evolved versions of the computer vision and geometric model for desktop and browser delivery. The same evidence contracts and mathematical semantics should survive the change of execution environment.</p>
+   <p>The host remains responsible for providing frames, source timestamps, capabilities and resource management. Native execution can use its available threading facilities, while a browser target may operate with different threading and memory constraints. Sharing the core reduces algorithm duplication; it does not mean the targets have identical performance.</p>
+   <p>Classical computer vision and geometric fitting also make the capture stage independent of a learned object detector. It can operate locally without a hosted inference service, which matters when taking video into practical systems where privacy, connectivity and operational cost are considerations.</p></div>
+   <aside class="side-note"><strong>One computational model</strong><p>Native C++ and WebAssembly are delivery targets, not separate definitions of the measurement. The local host adapts decoding, scheduling and memory management to its environment.</p></aside>
+  </article>
+ </div>
+
+ <div class="lab work-lab" id="work-lab" style="scroll-margin-top:20px">
+  <div class="lab-heading"><div><h3>Computational work laboratory</h3><p>Change recording volume, local search area and frequency of failed local searches. Compare the amount of raster scanning implied by two strategies.</p></div><span class="pill">Illustrative work model</span></div>
+  <div class="controls">
+   <div class="select-field"><label for="workResolution">Frame resolution</label><select id="workResolution"><option value="640x360">640 × 360</option><option value="1280x720">1280 × 720</option><option value="1920x1080" selected>1920 × 1080</option><option value="3840x2160">3840 × 2160</option></select></div>
+   <div class="select-field"><label for="workFps">Source frame rate</label><select id="workFps"><option value="15">15 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></div>
+   <div class="field"><label for="workDuration">Duration <output id="workDurationValue">10 min</output></label><input id="workDuration" type="range" min="1" max="30" value="10" step="1"></div>
+   <div class="field"><label for="workLocalArea">Local search area <output id="workLocalAreaValue">10%</output></label><input id="workLocalArea" type="range" min="1" max="100" step="1" value="10"></div>
+   <div class="field"><label for="workFallback">Local attempts needing full search <output id="workFallbackValue">10%</output></label><input id="workFallback" type="range" min="0" max="100" step="1" value="10"></div>
+  </div>
+  <div class="lab-body work-grid">
+   <div>
+    <h3>Modeled raster positions visited</h3>
+    <p class="small" style="margin-top:5px">One full-frame pass is the baseline. The adaptive strategy starts with a full scan, attempts a local scan on each later frame, and adds a full scan every time the local attempt fails.</p>
+    <div class="work-chart" role="group" aria-label="Comparison of modeled scan work">
+     <div class="work-row"><div class="work-row-label"><strong>Full-frame scanning</strong><output id="workBaseline">—</output></div><div class="work-track" aria-hidden="true"><div class="work-segment work-full" id="workBaselineBar"></div></div><p class="work-note" id="workBaselineDetail">One full scan per source frame.</p></div>
+     <div class="work-row"><div class="work-row-label"><strong>Adaptive scanning</strong><output id="workAdaptive">—</output></div><div class="work-track" aria-hidden="true"><div class="work-segment work-discover" id="workDiscoveryBar"></div><div class="work-segment work-local" id="workLocalBar"></div></div><p class="work-note" id="workAdaptiveDetail">Initial and fallback full scans plus local attempts.</p></div>
+     <div class="work-scale"><span>0</span><span id="workScaleMax">—</span></div>
+     <div class="legend"><span><i class="swatch" style="background:#82918d"></i>Full-frame baseline</span><span><i class="swatch" style="background:#b38c55"></i>Initial and fallback full scans</span><span><i class="swatch" style="background:#3e806f"></i>Local scan attempts</span></div>
+    </div>
+    <div class="work-summary"><output id="workReduction">—</output><p id="workInterpretation" role="status">Adjust the controls to explore scan-volume tradeoffs.</p></div>
+    <p class="work-formula">Baseline = frames × pixels/frame<br>Adaptive = full scans × pixels/frame + local attempts × local pixels</p>
+   </div>
+   <div>
+    <h3 style="margin-bottom:9px">Input volume and memory</h3>
+    <div class="volume-panel">
+     <div><span>Source frames</span><output id="workFrames">—</output><p>Duration × source frame rate</p></div>
+     <div><span>Aggregate decoded RGB payload</span><output id="workPayload">—</output><p>8-bit RGB: three bytes per pixel across all source frames; not compressed file size or resident memory</p></div>
+     <div><span>Example eight-frame RGB window</span><output id="workBuffer">—</output><p>Eight uncompressed source buffers only; not the engine's total memory footprint or actual buffer depth</p></div>
+    </div>
+   </div>
+  </div>
+  <p class="lab-note"><strong>Model, not benchmark.</strong> The picture counts raster positions in hypothetical passes, using user-selected assumptions rather than recorded experimental or production results. It does not measure instruction count, execution time, FPS, allocation behavior or overall speedup. Actual scanning can be restricted by the scene domain or expanded by search margins; decoding, scene-wide illumination checks, multiple thresholds, model fitting, memory traffic and other work are excluded. The input is still decoded under both strategies. If every local attempt fails, the adaptive model can do more scanning than the baseline.</p>
+ </div>
+
+ <p class="hint"><strong>Scope:</strong> the original implementation was developed for a particular visual environment and object morphology. The architecture and computational ideas can transfer to other domains, but the detector, geometry, reference construction and validation rules would require adaptation. This page does not assert generalized accuracy, production readiness, real-time camera support or mind-reading ability.</p>
+</section>
+<div class="closing"><p class="eyebrow">Next · Mathematical Modeling of Motion</p><h2>Once we can see movement, how do we give it structure?</h2><p>Part II will explore reconstruction through missing observations, physically constrained motion, and representing a continuous trajectory as geometrically coherent movement patterns. Those become the foundation for meaningful analysis.</p></div>
+</main>
+<footer class="footer"><div class="wrap">Bill Blondin · Computational Science &amp; Applied Research · Motion Capture &amp; Computer Vision</div></footer>
+<noscript><p style="padding:20px;text-align:center">Enable JavaScript to run the interactive laboratories.</p></noscript>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), W=320,H=208,N=W*H, PI=Math.PI;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const fmt=(n,k=1)=>Number.isFinite(n)?n.toFixed(k):"—";
+const out=(id,s)=>{$(id).textContent=s};
+const deg=a=>((a*180/PI)%180+180)%180, fullDeg=a=>((a*180/PI)%360+360)%360;
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const angleGap=(a,b)=>Math.acos(clamp(Math.abs(Math.cos(a-b)),0,1));
+function ctx(id){return $(id).getContext("2d")}
+function line(c,a,b,color,width=1,dash=[]){c.save();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.restore()}
+function circle(c,x,y,r,fill,stroke){c.beginPath();c.arc(x,y,r,0,2*PI);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.stroke()}}
+function label(c,text,x,y,color="#deebe5",font=12){c.fillStyle=color;c.font=font+"px system-ui,sans-serif";c.fillText(text,x,y)}
+function arrow(c,a,b,color,width=1.7){line(c,a,b,color,width);const t=Math.atan2(b[1]-a[1],b[0]-a[0]),r=5+width;line(c,b,[b[0]-r*Math.cos(t-.55),b[1]-r*Math.sin(t-.55)],color,width);line(c,b,[b[0]-r*Math.cos(t+.55),b[1]-r*Math.sin(t+.55)],color,width)}
+function drawEllipse(c,x,y,a,b,theta,stroke,fill=null,width=1.5){c.beginPath();c.ellipse(x,y,a,b,theta,0,PI*2);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
+function lobes(p){return [{x:p.x-10*Math.cos(p.a),y:p.y-10*Math.sin(p.a),a:17,b:9,t:p.a},{x:p.x+10*Math.cos(p.a+p.b),y:p.y+10*Math.sin(p.a+p.b),a:14,b:7.4,t:p.a+p.b}]}
+function hero(){const c=ctx("hero");c.fillStyle="#213b36";c.fillRect(0,0,600,420);for(let x=18;x<600;x+=28)line(c,[x,0],[x,420],"#37564b");for(let y=18;y<420;y+=28)line(c,[0,y],[600,y],"#37564b");
+const pts=[];for(let i=0;i<=60;i++){const t=i/60;pts.push([55+365*t,330-164*t+45*Math.sin(t*9)])}for(let i=1;i<pts.length;i++)line(c,pts[i-1],pts[i],"#6b948b",2.5);
+for(let i=0;i<pts.length;i+=6)circle(c,...pts[i],4,"#7da79c");
+const pos=pts.at(-1),p={x:pos[0],y:pos[1],a:-.45,b:.7};
+c.save();c.translate(p.x,p.y);c.scale(3.2,3.2);const l=lobes({x:0,y:0,a:p.a,b:p.b});l.forEach(q=>drawEllipse(c,q.x,q.y,q.a,q.b,q.t,"#91d5b5","#628b7c70",.65));line(c,[l[0].x,l[0].y],[0,0],"#c8f1da",.6);line(c,[0,0],[l[1].x,l[1].y],"#c8f1da",.6);circle(c,0,0,1.9,"#f8d7a0");c.restore();
+line(c,pos,[pos[0]-17,pos[1]-90],"#e5c68e",1.5,[5,4]);label(c,"GEOMETRIC ANCHOR",pos[0]-135,pos[1]-100,"#e5c68e",14);
+arrow(c,[pos[0],pos[1]],[pos[0]+72,pos[1]-19],"#91b7ce",2);label(c,"TRAVEL",pos[0]+30,pos[1]+12,"#91b7ce",13);
+label(c,"SUPPORTED TRACE",40,375,"#99baad",14);label(c,"SYNTHETIC SCENE",20,28,"#a8c0b7",12)}
+// Calibration: solve eight linear coefficients from four point pairs.
+function solve(A,b){const m=A.map((r,i)=>[...r,b[i]]);let n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(m[r][i])>Math.abs(m[p][i]))p=r;if(Math.abs(m[p][i])<1e-12)throw Error("Degenerate landmark configuration");[m[i],m[p]]=[m[p],m[i]];const d=m[i][i];for(let k=i;k<=n;k++)m[i][k]/=d;for(let r=0;r<n;r++)if(r!==i){const v=m[r][i];for(let k=i;k<=n;k++)m[r][k]-=v*m[i][k]}}return m.map(r=>r[n])}
+function homography(src,dst){let A=[],b=[];src.forEach(([x,y],i)=>{const[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]);b.push(u,v)});return [...solve(A,b),1]}
+function apply(M,p){let[x,y]=p,d=M[6]*x+M[7]*y+M[8];return [(M[0]*x+M[1]*y+M[2])/d,(M[3]*x+M[4]*y+M[5])/d]}
+function planeDraw(id,M,point,labelText){const c=ctx(id);c.fillStyle="#203a34";c.fillRect(0,0,540,320);const corners=[[0,0],[100,0],[100,100],[0,100]].map(p=>apply(M,p));c.fillStyle="#36554a";c.beginPath();corners.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fill();for(let i=0;i<=100;i+=10){line(c,apply(M,[i,0]),apply(M,[i,100]),i%50===0?"#8ea89b":"#59796b",i%50===0?1.6:1);line(c,apply(M,[0,i]),apply(M,[100,i]),i%50===0?"#8ea89b":"#59796b",i%50===0?1.6:1)}
+corners.forEach(([x,y],i)=>{circle(c,x,y,5,"#f0cc83");label(c,String(i+1),x+(i===1||i===2?-18:8),y+(i<2?-9:17),"#f0cc83",13)});const [x,y]=apply(M,point);line(c,apply(M,[point[0],0]),[x,y],"#b5e0c6",1,[4,4]);line(c,apply(M,[0,point[1]]),[x,y],"#b5e0c6",1,[4,4]);circle(c,x,y,9,"#91d8b3","#e6fff1");circle(c,x,y,2.5,"#143a2f");label(c,labelText,18,22,"#c4d8ca",13)}
+function renderCal(){let k=+$("perspectiveSlider").value/100,x=+$("calPointX").value,y=+$("calPointY").value;out("perspectiveValue",Math.round(k*100)+"%");out("calXValue",x);out("calYValue",y);const world=[[0,0],[100,0],[100,100],[0,100]],quad=[[80+95*k,46+38*k],[460-35*k,46-12*k],[460+15*k,274-20*k],[80-35*k,274+3*k]],projection=homography(world,quad),back=homography(quad,world),normalized=homography(world,[[156,46],[384,46],[384,274],[156,274]]),pixel=apply(projection,[x,y]),recovered=apply(back,pixel);const error=Math.sqrt(mean(quad.map((q,i)=>{const p=apply(back,q);return (p[0]-world[i][0])**2+(p[1]-world[i][1])**2})));
+planeDraw("calImage",projection,[x,y],"CAMERA IMAGE");planeDraw("calPlane",normalized,recovered,"NORMALIZED SPACE");out("calPixel",fmt(pixel[0])+", "+fmt(pixel[1]));out("calMapped",fmt(recovered[0])+", "+fmt(recovered[1]));out("calError",error<1e-9?"≈ 0":fmt(error,4))}
+["perspectiveSlider","calPointX","calPointY"].forEach(id=>$(id).addEventListener("input",renderCal));
+// Synthetic raster generator. Ground truth is used ONLY to paint frames.
+const baseRaster=new Uint8Array(N);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const vignette=14*((x-W/2)**2/(W/2)**2+(y-H/2)**2/(H/2)**2)/2;const texture=4*Math.sin(x*.123+y*.037)+3*Math.cos(y*.17-x*.024)+1.8*Math.sin(x*12.97+y*78.23);const marks=(x%48<1||y%48<1)?-7:0;baseRaster[y*W+x]=clamp(Math.round(199-vignette+texture+marks),0,255)}
+function rasterBase(offset=0){const a=new Uint8Array(N);for(let i=0;i<N;i++)a[i]=clamp(baseRaster[i]+offset,0,255);return a}
+function paint(a,q,dark,edge=1.0){const r=Math.ceil(Math.max(q.a,q.b)+2),co=Math.cos(q.t),si=Math.sin(q.t);for(let y=Math.max(0,Math.floor(q.y-r));y<Math.min(H,Math.ceil(q.y+r+1));y++)for(let x=Math.max(0,Math.floor(q.x-r));x<Math.min(W,Math.ceil(q.x+r+1));x++){const dx=x-q.x,dy=y-q.y,u=(dx*co+dy*si)/q.a,v=(-dx*si+dy*co)/q.b,d=Math.sqrt(u*u+v*v);if(d>1.08)continue;const alpha=clamp((1.08-d)*9/edge,0,1),tone=dark+clamp(d,0,1)*21+3*Math.sin(x*.7+y*.31),i=y*W+x;a[i]=Math.round(a[i]*(1-alpha)+tone*alpha)}}
+const detectionPose={x:174,y:106,a:-.36,b:.48};
+function genDetection(offset=0,shadow=false,occ=0,hasObject=true){const a=rasterBase(offset);if(shadow)paint(a,{x:82,y:152,a:33,b:21,t:-.18},clamp(119+offset,0,255),2.8);if(hasObject){const p=detectionPose,l=lobes(p);paint(a,{x:p.x-24*Math.cos(p.a),y:p.y-24*Math.sin(p.a),a:15,b:2.8,t:p.a},clamp(80+offset,0,255));paint(a,l[0],clamp(37+offset,0,255));paint(a,l[1],clamp(46+offset,0,255))}
+ if(occ>0){const edgeX=207-64*occ/100;for(let y=61;y<151;y++)for(let x=Math.max(0,Math.floor(edgeX));x<214;x++){a[y*W+x]=clamp(158+offset+((x+y)%7===0?4:0),0,255)}}return a}
+let refCache={};function reference(contaminated){const key=String(contaminated);if(refCache[key])return refCache[key];const frames=[-12,-5,0,6,13].map((v,i)=>genDetection(v,false,0,contaminated&&i<3));const bg=new Uint8Array(N);for(let i=0;i<N;i++){const v=frames.map(a=>a[i]).sort((a,b)=>a-b);bg[i]=v[2]}return refCache[key]=bg}
+function histMedian(arr){let hist=new Uint32Array(256);for(let v of arr)hist[v]++;let s=0;for(let i=0;i<256;i++){s+=hist[i];if(s>=arr.length/2)return i}return 0}
+function difference(a,b){const hist=new Uint32Array(511);for(let i=0;i<N;i++)hist[a[i]-b[i]+255]++;let n=0,offset=0;for(let i=0;i<hist.length;i++){n+=hist[i];if(n>=N/2){offset=i-255;break}}const residual=new Uint8Array(N);for(let i=0;i<N;i++)residual[i]=clamp(offset-(a[i]-b[i]),0,255);return {offset,residual}}
+function maskOf(a,test){const m=new Uint8Array(N);for(let i=0;i<N;i++)m[i]=test(a[i],i)?1:0;return m}
+function components(mask,min=20){const seen=new Uint8Array(N),q=new Int32Array(N),groups=[];for(let i=0;i<N;i++){if(!mask[i]||seen[i])continue;let head=0,tail=1;seen[i]=1;q[0]=i;while(head<tail){const j=q[head++],x=j%W,y=(j/W)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!(dx||dy)||x+dx<0||x+dx>=W||y+dy<0||y+dy>=H)continue;const k=j+dy*W+dx;if(mask[k]&&!seen[k]){seen[k]=1;q[tail++]=k}}}if(tail>=min)groups.push(Array.from(q.subarray(0,tail)))}return groups}
+function moments(points){if(points.length<2)return null;let sx=0,sy=0,sxx=0,syy=0,sxy=0,minX=W,maxX=0,minY=H,maxY=0;for(const i of points){const x=i%W,y=(i/W)|0;sx+=x;sy+=y;sxx+=x*x;syy+=y*y;sxy+=x*y;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}let n=points.length,x=sx/n,y=sy/n,xx=sxx/n-x*x,yy=syy/n-y*y,xy=sxy/n-x*y,delta=Math.hypot(xx-yy,2*xy),l1=Math.max(0,(xx+yy+delta)/2),l2=Math.max(0,(xx+yy-delta)/2);return {n,x,y,angle:.5*Math.atan2(2*xy,xx-yy),elong:Math.sqrt((l1+.25)/(l2+.25)),extent:2*Math.sqrt(l1),minX,maxX,minY,maxY}}
+function scharr(a){let g=new Float32Array(N);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,dx=3*(a[i-W+1]-a[i-W-1])+10*(a[i+1]-a[i-1])+3*(a[i+W+1]-a[i+W-1]),dy=3*(a[i+W-1]-a[i-W-1])+10*(a[i+W]-a[i-W])+3*(a[i+W+1]-a[i-W+1]);g[i]=Math.hypot(dx,dy)/16}return g}
+function componentMask(points){const m=new Uint8Array(N);for(const i of points)m[i]=1;return m}
+function boundaryStats(points,m,grad){let total=0,supported=0;for(const i of points){const x=i%W,y=(i/W)|0;if(x===0||x===W-1||y===0||y===H-1||!m[i-1]||!m[i+1]||!m[i-W]||!m[i+W]){total++;if(grad[i]>24)supported++}}return total?supported/total:0}
+function imageGray(id,values,painter){const c=ctx(id),img=c.createImageData(W,H),d=img.data;for(let i=0;i<N;i++){const v=values[i],rgb=painter?painter(v,i):[v,v,v];const k=i*4;d[k]=rgb[0];d[k+1]=rgb[1];d[k+2]=rgb[2];d[k+3]=255}c.putImageData(img,0,0);return c}
+function drawMoment(c,s,color){if(!s)return;c.save();c.lineWidth=1;c.strokeStyle=color;c.strokeRect(s.minX-.5,s.minY-.5,s.maxX-s.minX+1,s.maxY-s.minY+1);const r=Math.max(5,s.extent*.95);line(c,[s.x-r*Math.cos(s.angle),s.y-r*Math.sin(s.angle)],[s.x+r*Math.cos(s.angle),s.y+r*Math.sin(s.angle)],color,1.5);circle(c,s.x,s.y,3,color,"#20352d");c.restore()}
+function statsAt(group,residual,t){return moments(group.filter(i=>residual[i]>=t))}
+function candidate(group,residual,t){const points=group.filter(i=>residual[i]>=t),s=moments(points);if(!s||s.n<20)return null;let nbor=[t-10,t+10].map(v=>statsAt(group,residual,v)).filter(Boolean);let drift=mean(nbor.map(q=>Math.hypot(q.x-s.x,q.y-s.y))),areaChange=mean(nbor.map(q=>Math.abs(Math.log(q.n/s.n)))),angular=mean(nbor.map(q=>angleGap(s.angle,q.angle)));
+ const stable=Math.exp(-drift/6-areaChange*.8-angular*.7),support=Math.exp(-Math.abs(Math.log(s.n/740))*.65),elong=clamp((s.elong-1)/2,0,1),mask=componentMask(points),fragments=components(mask,3),coherence=fragments.length?Math.max(...fragments.map(x=>x.length))/s.n:0;
+ const rank=Math.round(100*clamp(.57*stable+.22*support+.1*elong+.11*coherence,0,1));return {group,points,s,stable,rank,drift,areaChange,coherence}}
+function rawCandidate(source,grad){const center=histMedian(source);const m=maskOf(source,v=>v<center-48);let cs=components(m,25).map(points=>{const s=moments(points),mm=componentMask(points),edge=boundaryStats(points,mm,grad),size=Math.exp(-Math.abs(Math.log(s.n/760))*.8),score=size*.52+edge*.3+clamp((s.elong-1)/2,0,1)*.18;return {points,s,mask:mm,edge,score}}).sort((a,b)=>b.score-a.score);return cs[0]||null}
+function profileChart(group,residual,t){const c=ctx("stabilityChart"),width=650,height=250; c.fillStyle="#fafbf9";c.fillRect(0,0,width,height);const left=63,right=592,top=36,bottom=194,thresholds=Array.from({length:20},(_,i)=>20+i*5),rows=thresholds.map(v=>({t:v,s:group?statsAt(group,residual,v):null})),origin=rows.find(r=>r.s)?.s;rows.forEach(r=>r.drift=r.s&&origin?Math.hypot(r.s.x-origin.x,r.s.y-origin.y):null);let maxArea=Math.max(100,...rows.map(r=>r.s?.n||0)),maxDrift=Math.max(1,...rows.map(r=>r.drift||0));maxArea=Math.ceil(maxArea/100)*100;maxDrift=Math.ceil(maxDrift);const x=v=>left+(v-20)/95*(right-left),ya=v=>bottom-v/maxArea*(bottom-top),yd=v=>bottom-v/maxDrift*(bottom-top);label(c,"Area (px²)",10,20,"#286d60",12);label(c,"Centroid drift (px)",490,20,"#a16b39",12);
+ for(let i=0;i<=4;i++){const y=bottom-i/4*(bottom-top);line(c,[left,y],[right,y],"#dbe4dd");label(c,String(Math.round(maxArea*i/4)),10,y+4,"#286d60",11);label(c,fmt(maxDrift*i/4,1),600,y+4,"#a16b39",10)}for(let v=20;v<=110;v+=15){const xx=x(v);line(c,[xx,bottom],[xx,bottom+5],"#8d9f95");label(c,String(v),xx-8,bottom+19,"#62736b",11)}label(c,"Residual threshold",263,237,"#62736b",12);line(c,[x(t),top],[x(t),bottom],"#738f83",1.4,[5,4]);for(const [get,scale,color] of [[r=>r.s?.n??null,ya,"#286d60"],[r=>r.drift,yd,"#a16b39"]]){let last=null;for(const r of rows){const v=get(r);if(v===null){last=null;continue}const p=[x(r.t),scale(v)];if(last)line(c,last,p,color,2);circle(c,...p,2.6,color);last=p}}if(!origin)label(c,"No residual candidate to profile.",188,120,"#667870",15)}
+function renderDetection(){const t=+$("threshold").value,offset=+$("illumination").value,occ=+$("occlusion").value,shadow=$("shadow").checked,contam=$("contaminated").checked,a=genDetection(offset,shadow,occ),bg=reference(contam),{offset:shift,residual}=difference(a,bg),grad=scharr(a);
+ out("thresholdValue",t);out("lightValue",offset>0?"+"+offset:offset);out("occValue",occ+"%");out("lightEstimate",(shift>0?"+":"")+shift);
+ const groups=components(maskOf(residual,v=>v>=16),35),ranked=groups.map(g=>candidate(g,residual,t)).filter(Boolean).sort((a,b)=>b.rank-a.rank),best=ranked[0]||null,raw=rawCandidate(a,grad),sm=best?componentMask(best.points):new Uint8Array(N);
+ imageGray("sourceImage",a);imageGray("backgroundImage",bg);
+ const c=imageGray("residualImage",residual,(v,i)=>sm[i]?[Math.round(38+v*.25),Math.round(104+v*.65),Math.round(82+v*.5)]:[24+v*.75,32+v*.78,30+v*.75]);if(best)drawMoment(c,best.s,"#f1fff5");
+ const ec=imageGray("edgeImage",a,(v,i)=>{const g=clamp(grad[i]*2.4,0,210),r=raw?.mask[i];return r?[clamp(92+g,0,255),clamp(74+g*.9,0,255),clamp(37+g*.7,0,255)]:[clamp(24+g,0,255),clamp(34+g,0,255),clamp(31+g,0,255)]});if(raw)drawMoment(ec,raw.s,"#ffe7b0");
+ out("maskArea",best?best.s.n.toLocaleString():"—");out("maskCentroid",best?fmt(best.s.x)+", "+fmt(best.s.y):"—");out("rawCentroid",raw?fmt(raw.s.x)+", "+fmt(raw.s.y):"—");out("maskAxis",best&&best.s.elong>=1.18?fmt(deg(best.s.angle),0)+"°":"—");out("edgeSupport",raw?fmt(raw.edge*100,0)+"%":"—");profileChart(best?.group||null,residual,t);
+ $("candidateRows").replaceChildren();ranked.slice(0,4).forEach((r,i)=>{let tr=document.createElement("tr");if(i===0)tr.className="selected";for(const txt of [i===0?"1 · selected":i+1,r.s.n.toLocaleString(),fmt(r.stable*100,0)+"%",r.rank]){let td=document.createElement("td");td.textContent=txt;tr.append(td)}$("candidateRows").append(tr)});if(!ranked.length){let tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="No residual candidate at this threshold";tr.append(td);$("candidateRows").append(tr)}
+ let msg=best?"A ranked residual candidate is selected for inspection.":"No residual candidate is supported at the selected cutoff.";if(best&&best.rank<62)msg="A residual hypothesis is visible, but its geometric stability or shape support is weak.";if(contam)msg+=" The contaminated median reference may hide a stationary object; compare the independent edge view.";else if(shadow&&ranked.length>1)msg+=" Multiple foreground hypotheses compete; inspect the stability ranking.";else if(occ)msg+=" An occluding surface can change the visible centroid; do not treat the partial mask as a full object.";else if(shift)msg+=" Median compensation estimates the global lighting change.";out("detectMessage",msg)}
+const experimentGuides={
+ clean:{label:"Clean reference",title:"What changes when the cutoff changes?",expect:"Compare the source and reference, then move the residual threshold. Observe how the selected mask, area and centroid respond.",reading:"Look at the threshold profile and candidate table: stability is a geometric property, not a measure of detection accuracy."},
+ light:{label:"Lighting change",title:"A darker frame does not necessarily mean a larger foreground.",expect:"The current source is darker than the reference; the estimated light shift should reflect the global intensity change.",reading:"Compare the corrected residual and selected mask with the clean scene. Vary Illumination offset and watch the estimated shift."},
+ shadow:{label:"Competing shadow",title:"A large foreground region is not necessarily the subject.",expect:"A second dark region enters the source and residual. The candidate table should show competing regions at the preset threshold.",reading:"Compare their areas, stability and ranks. Vary the threshold to see whether candidate geometry—and selection—changes."},
+ contamination:{label:"Contaminated reference",title:"An object can be visible in the source but absent from the residual.",expect:"The reference now contains the subject's appearance. At the preset threshold, the residual can no longer isolate it.",reading:"Inspect Independent evidence: the raw region and gradients still exist because that analysis uses the current image, not the reference."},
+ occlusion:{label:"Partial occlusion",title:"The visible silhouette may no longer represent the full object.",expect:"Part of the shape is covered. The selected region's area, center and shape support may change.",reading:"Increase Occlusion or vary the threshold. A plausible-looking partial mask is not a measurement of the hidden geometry."}
+};
+function updateGuide(custom=false){const s=$("scenePreset").value,g=experimentGuides[s];$("backToMethod").href="#method-"+s;out("guideLabel","Experiment · "+g.label+(custom?" (adjusted settings)":""));out("guideTitle",g.title);out("guideExpectation",custom?"You have changed the preset settings. Compare the current source, reference, residual and independent evidence to test the effect of your changes. Reset the experiment to restore the original conditions.":g.expect);out("guideReading",custom?"Use the live measurements, threshold profile and candidate table below to inspect the result.":g.reading)}
+let deferredDetect=0;function requestDetect(){cancelAnimationFrame(deferredDetect);deferredDetect=requestAnimationFrame(renderDetection);updateGuide(true)}
+["threshold","illumination","occlusion","shadow","contaminated"].forEach(id=>$(id).addEventListener("input",requestDetect));
+function applyDetectionPreset(s){$("scenePreset").value=s;$("threshold").value=50;$("illumination").value=s==="light"?-45:0;$("occlusion").value=s==="occlusion"?50:0;$("shadow").checked=s==="shadow";$("contaminated").checked=s==="contamination";updateGuide();renderDetection()}
+$("scenePreset").addEventListener("change",()=>applyDetectionPreset($("scenePreset").value));$("resetDetection").addEventListener("click",()=>applyDetectionPreset($("scenePreset").value));
+document.querySelectorAll("[data-detect-preset]").forEach(button=>button.addEventListener("click",()=>{applyDetectionPreset(button.dataset.detectPreset);$("detection-lab").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});$("scenePreset").focus({preventScroll:true})}));
+// Sequential, pixel-based tracker. The renderer knows the synthetic shape; the estimator does not.
+function genTrack(frame,occluded){const a=rasterBase(0);let t=(frame%220),x=t<=110?38+2.18*t:38+2.18*(220-t),y=108+31*Math.sin(frame*.039),p={x,y,a:-.35+.95*Math.sin(frame*.049),b:.55*Math.sin(frame*.073)};const l=lobes(p);paint(a,l[0],38);paint(a,l[1],49);
+ if(occluded)for(let y=36;y<184;y++)for(let x=145;x<192;x++)a[y*W+x]=Math.round(160+5*Math.sin(y*.095)+(x%8===0?4:0));return a}
+function trackMask(a){const t=histMedian(a)-50;return maskOf(a,v=>v<t)}
+function fitInfo(mask,p){const l=lobes(p),q=l.map(e=>({...e,co:Math.cos(e.t),si:Math.sin(e.t),ia:1/(e.a*e.a),ib:1/(e.b*e.b)}));let actual=0,pred=0,both=0,n1=0,n2=0,b1=0,b2=0;
+ const x0=Math.max(0,Math.floor((p.x-33)/2)*2),x1=Math.min(W-1,Math.ceil(p.x+33)),y0=Math.max(0,Math.floor((p.y-33)/2)*2),y1=Math.min(H-1,Math.ceil(p.y+33));
+ for(let y=y0;y<=y1;y+=2)for(let x=x0;x<=x1;x+=2){let in1=false,in2=false;for(let k=0;k<2;k++){const r=q[k],dx=x-r.x,dy=y-r.y,u=dx*r.co+dy*r.si,v=-dx*r.si+dy*r.co;const inside=u*u*r.ia+v*v*r.ib<=1;if(k===0)in1=inside;else in2=inside}const f=mask[y*W+x],shape=in1||in2;actual+=f;pred+=shape?1:0;both+=f&&shape?1:0;if(in1){n1++;b1+=f}if(in2){n2++;b2+=f}}
+ const union=actual+pred-both;return {...p,score:union?both/union:0,support1:n1?b1/n1:0,support2:n2?b2/n2:0}}
+function refine(mask,seed){let best=fitInfo(mask,seed);for(const scale of [2,1,.5]){for(let sweep=0;sweep<2;sweep++){const p=best,angle=scale*.1;const proposals=[{x:scale},{x:-scale},{y:scale},{y:-scale},{a:angle},{a:-angle},{b:angle},{b:-angle}];for(const delta of proposals){const q={x:p.x+(delta.x||0),y:p.y+(delta.y||0),a:p.a+(delta.a||0),b:clamp(p.b+(delta.b||0),-1.05,1.05)},r=fitInfo(mask,q);if(r.score>best.score+.00005)best=r}}}return best}
+function discover(mask){let best=null;const cs=components(mask,50).map(points=>moments(points)).filter(s=>s&&s.n<2100).sort((a,b)=>b.n-a.n).slice(0,5);for(const s of cs){for(const a of [s.angle,s.angle+PI,s.angle-.3,s.angle+PI-.3,s.angle+.3,s.angle+PI+.3])for(const b of [-.5,0,.5])for(const k of [-4,0,4]){let p={x:s.x+k*Math.cos(a),y:s.y+k*Math.sin(a),a,b};const r=fitInfo(mask,p);if(!best||r.score>best.score)best=r}}return best?refine(mask,best):null}
+function patchDisplacement(previous,current,p){let best={cost:Infinity,dx:0,dy:0};const pts=[];for(let y=Math.max(7,Math.floor(p.y-25));y<Math.min(H-7,p.y+25);y+=3)for(let x=Math.max(7,Math.floor(p.x-28));x<Math.min(W-7,p.x+28);x+=3)if((x-p.x)**2+(y-p.y)**2<29**2)pts.push([x,y,previous[y*W+x]]);
+ for(let dy=-6;dy<=6;dy++)for(let dx=-6;dx<=6;dx++){let cost=0;for(const [x,y,v] of pts)cost+=Math.abs(v-current[(y+dy)*W+x+dx]);cost=cost/(pts.length||1)+.025*Math.hypot(dx,dy);if(cost<best.cost)best={dx,dy,cost}}return best}
+function supported(f){return !!f&&f.score>=.60&&Math.min(f.support1,f.support2)>=.55}
+let tracker={frame:0,fit:null,previous:null,history:[],trace:[],mode:"discover",motion:null,travel:null,reason:"",trialFit:null},timer=null;
+function estimate(frame,previousState){const a=genTrack(frame,$("trackOccluder").checked),mask=trackMask(a),prev=previousState.fit;let mode,fit=null,proposal=null,motion=null,travel=null,reason;
+ if(prev&&previousState.previous){motion=patchDisplacement(previousState.previous,a,prev);const prediction={x:prev.x+motion.dx,y:prev.y+motion.dy,a:prev.a,b:prev.b};proposal=refine(mask,prediction);if(supported(proposal)){fit=proposal;mode="follow";reason="Optical displacement transported the model; local overlap and both lobe supports passed.";if(Math.hypot(fit.x-prev.x,fit.y-prev.y)>.1)travel=Math.atan2(fit.y-prev.y,fit.x-prev.x)}else{proposal=discover(mask);if(supported(proposal)){fit=proposal;mode="reacquire";reason="Local support failed; broad search re-established a supported fit."}else{mode="lost";reason="Local support failed and broad discovery could not validate both lobes. The frame is unresolved."}}}
+ else{proposal=discover(mask);if(supported(proposal)){fit=proposal;mode=previousState.history.length?"reacquire":"discover";reason=mode==="discover"?"A connected foreground component supports the initial articulated fit.":"A broad search found sufficient shape support again; a new trace segment begins."}else{mode="lost";reason="No foreground candidate supports a complete model. No position or orientation is fabricated."}}
+ const history=[...previousState.history,mode].slice(-64),trace=[...previousState.trace,fit?{x:fit.x,y:fit.y}:null].slice(-220);
+ tracker={frame,fit,previous:a,mask,history,trace,mode,motion,travel,reason,trialFit:proposal,prior:prev};
+ renderTracker()}
+function renderTracker(){const t=tracker;if(!t.previous)return;const c=imageGray("trackCanvas",t.previous,(v,i)=>$("showMask").checked?(t.mask[i]?[70,169,132]:[Math.round(v*.35),Math.round(v*.38),Math.round(v*.36)]):[v,v,v]);if($("showTrace").checked){let prev=null;for(const p of t.trace){if(!p){prev=null;continue}if(prev)line(c,[prev.x,prev.y],[p.x,p.y],"#467cb0",1.5);prev=p}if(t.trace.length&&t.trace.at(-1)){const p=t.trace.at(-1);circle(c,p.x,p.y,2.4,"#4d79a0")}}
+ if(t.fit&&$("showFit").checked){const p=t.fit,l=lobes(p);l.forEach(q=>drawEllipse(c,q.x,q.y,q.a,q.b,q.t,"#126b50","#69cfa322",1.6));line(c,[l[0].x,l[0].y],[p.x,p.y],"#126b50",1.8);line(c,[p.x,p.y],[l[1].x,l[1].y],"#126b50",1.8);circle(c,p.x,p.y,3.3,"#79d0b0","#194c3e")}
+ if(t.fit&&t.motion&&t.prior&&t.mode==="follow"){let p=t.prior;arrow(c,[p.x,p.y-19],[p.x+t.motion.dx*4,p.y-19+t.motion.dy*4],"#af692b",1.8)}
+ if(!t.fit){c.fillStyle="#283832e8";c.fillRect(8,8,140,21);label(c,"UNRESOLVED",15,23,"#ffd9b5",11)}
+ else{c.fillStyle="#f3f7f1e5";c.fillRect(8,8,89,21);label(c,t.mode==="follow"?"LOCAL FOLLOW":t.mode==="reacquire"?"REACQUIRED":"DISCOVERY",15,23,"#245f4c",10)}
+ out("frameNumber",t.frame);out("trackMode",{discover:"Discovery",follow:"Local follow",reacquire:"Reacquired",lost:"Withheld"}[t.mode]);$("trackMode").classList.toggle("lost",t.mode==="lost");out("trackReason",t.reason);out("fitQuality",t.trialFit?fmt(t.trialFit.score*100,0)+"%":"—");out("trackPos",t.fit?fmt(t.fit.x)+", "+fmt(t.fit.y):"—");out("bodyAngle",t.fit?fmt(deg(t.fit.a),0)+"°":"—");out("travelAngle",t.travel!==null?fmt(fullDeg(t.travel),0)+"°":"—");
+ document.querySelectorAll("[data-state]").forEach(el=>el.classList.toggle("active",el.dataset.state===t.mode));$("history").replaceChildren();for(let i=0;i<Math.max(0,64-t.history.length);i++)$("history").append(document.createElement("span"));t.history.forEach((s,i)=>{let el=document.createElement("span");el.className=s;el.title=s+" · frame "+(t.frame-t.history.length+1+i);$("history").append(el)})}
+function stop(){if(timer!==null){clearInterval(timer);timer=null}$("play").textContent="Play";$("play").setAttribute("aria-pressed","false")}
+function step(){estimate(tracker.frame+1,tracker)}
+function resetTrack(frame=0){stop();tracker={frame,fit:null,previous:null,history:[],trace:[]};estimate(frame,tracker)}
+$("play").addEventListener("click",()=>{if(timer!==null){stop();return}$("play").textContent="Pause";$("play").setAttribute("aria-pressed","true");timer=setInterval(step,120)});$("step").addEventListener("click",()=>{stop();step()});$("reset").addEventListener("click",()=>resetTrack(0));$("trackOccluder").addEventListener("change",()=>resetTrack(tracker.frame));["showMask","showFit","showTrace"].forEach(id=>$(id).addEventListener("change",renderTracker));document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+hero();renderCal();renderDetection();resetTrack();
+
+/* Educational analytical model of scan volume; no production timing or data. */
+(function(){
+ const ids=["workResolution","workFps","workDuration","workLocalArea","workFallback"];
+ const count=n=>n.toLocaleString("en-US");
+ function scaled(n,unit){
+   const scales=[[1e12,"T"],[1e9,"G"],[1e6,"M"],[1e3,"k"]];
+   for(const [scale,prefix] of scales)if(n>=scale)return (n/scale).toLocaleString("en-US",{maximumFractionDigits:2})+" "+prefix+unit;
+   return count(n)+" "+unit;
+ }
+ function visits(n){
+   const scales=[[1e12,"trillion"],[1e9,"billion"],[1e6,"million"],[1e3,"thousand"]];
+   for(const [scale,word] of scales)if(n>=scale)return (n/scale).toLocaleString("en-US",{maximumFractionDigits:2})+" "+word;
+   return count(n);
+ }
+ function renderWork(){
+   const [w,h]=$("workResolution").value.split("x").map(Number), fps=+$("workFps").value, mins=+$("workDuration").value;
+   const area=+$("workLocalArea").value, fallback=+$("workFallback").value;
+   const n=mins*60*fps, pixels=w*h, localPixels=Math.round(pixels*area/100);
+   const localAttempts=n-1, fullScans=1+Math.round(localAttempts*fallback/100);
+   const baseline=n*pixels, fullWork=fullScans*pixels, localWork=localAttempts*localPixels, adaptive=fullWork+localWork;
+   const maximum=Math.max(baseline,adaptive), ratio=(baseline-adaptive)/baseline*100;
+   out("workDurationValue",mins+" min");out("workLocalAreaValue",area+"%");out("workFallbackValue",fallback+"%");
+   out("workBaseline",visits(baseline));out("workAdaptive",visits(adaptive));out("workScaleMax",visits(maximum)+" visits");
+   $("workBaselineBar").style.width=(baseline/maximum*100)+"%";
+   $("workDiscoveryBar").style.width=(fullWork/maximum*100)+"%";
+   $("workLocalBar").style.width=(localWork/maximum*100)+"%";
+   out("workBaselineDetail",count(n)+" full scans × "+count(pixels)+" pixel positions.");
+   out("workAdaptiveDetail",count(fullScans)+" full scans × "+count(pixels)+" px + "+count(localAttempts)+" local scans × "+count(localPixels)+" px.");
+   const r=Math.abs(ratio).toLocaleString("en-US",{maximumFractionDigits:1});
+   out("workReduction",Math.abs(ratio)<.05?"Comparable modeled scan volume":r+"% "+(ratio>0?"fewer":"more")+" modeled pixel visits");
+   out("workInterpretation",ratio>.05?"Under these assumptions, reserving broader scans for fallback reduces the raster area visited. This is not an overall runtime reduction.":ratio<-.05?"Under these assumptions, failed or very large local attempts add work. Broader discovery alone may be cheaper in scan volume.":"Under these assumptions, the two strategies visit a similar number of raster positions; other processing costs would determine runtime.");
+   out("workFrames",count(n));out("workPayload",scaled(n*pixels*3,"B"));out("workBuffer",scaled(8*pixels*3,"B"));
+ }
+ for(const id of ids)$(id).addEventListener(id==="workResolution"||id==="workFps"?"change":"input",renderWork);
+ renderWork();
+})();
+</script>
+</body></html>
