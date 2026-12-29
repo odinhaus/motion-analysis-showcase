@@ -1,0 +1,27 @@
+# Computational Science & Applied Research
+
+## Can I tell what you're thinking by watching you move?
+
+An engineering case study in capturing, modeling, and interpreting physical movement. The aim is to explore the computational architecture behind evidence-driven computer vision and motion analysis, not to infer thoughts from movement.
+
+### Part I — Motion Capture & Computer Vision
+
+[Read the interactive case study](https://odinhaus.github.io/motion-analysis-showcase/) · [HTML source](./index.html)
+
+- Geometric scene calibration and projective coordinate mapping
+- Foreground detection, multi-threshold candidate screening, and independent image evidence
+- Stateful articulated tracking and recovery from occlusion
+- Computational work and memory-volume models
+- High-level algorithm pseudocode
+
+### Part II — Mathematical Modeling of Motion
+
+A subsequent chapter will explore time-aware kinematics, constrained trajectory reconstruction and geometric movement representations.
+
+### Part III — Behavioral Analysis & Applied AI
+
+A subsequent chapter will explore how supported motion descriptors can inform pattern classification and practical applications.
+
+The interactive models use procedurally generated examples and independently authored educational implementations. This repository contains no private production implementation, research recordings, experimental data, trained models, or original tuning parameters. It makes no claim of scientific validation or generalized detection or classification accuracy.
+
+Bill Blondin · Engineering portfolio
