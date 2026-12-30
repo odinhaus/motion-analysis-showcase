@@ -94,6 +94,7 @@
 @media(max-width:900px){.hero{gap:24px;grid-template-columns:1.2fr .8fr;padding-top:48px}.wrap{padding-left:23px;padding-right:23px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-grid{grid-template-columns:1fr}.tracker-layout{grid-template-columns:1fr}.state-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tracker-layout .right{display:grid;grid-template-columns:1fr 1fr;gap:15px}.tracker-layout .right .state-flow{grid-column:1/-1}.concept-list{gap:10px}}
 @media(max-width:600px){.wrap{padding:0 16px}.top .wrap{flex-wrap:wrap;gap:3px;font-size:12px}.hero{display:block;padding:36px 0 27px}.hero .lead{font-size:16px}.hero-visual{margin-top:23px}.chapter-row{gap:7px;margin-bottom:17px}.chapter{font-size:10px;padding:11px 6px}.chapter strong{font-size:12px}.chapter.active{padding-top:9px}.nav{gap:7px 13px}section{padding:39px 0}.section-lead{font-size:15px}.principles,.concept-list{grid-template-columns:1fr;gap:12px}.lab-heading{padding:15px 14px 11px;display:block}.pill{display:inline-block;margin-top:8px}.controls{padding:11px 14px;gap:11px 13px}.field{flex-basis:120px}.lab-body{padding:14px}.grid2{grid-template-columns:1fr;gap:14px}.grid4{gap:10px}.figure-label{font-size:12px}.figure-sub{font-size:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px 13px}.metric output{font-size:18px}.lab-note{padding:12px 14px}.state-flow{gap:6px}.state{padding:8px 9px}.state-desc{font-size:11px}.tracker-layout .right{display:block}.tracker-layout .right>div+div{margin-top:12px}.concept-list article{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a.chapter{text-decoration:none;transition:background .15s ease}a.chapter:hover,a.chapter:focus-visible{background:#e4eee5;border-top-color:var(--teal)}a.chapter:hover strong,a.chapter:focus-visible strong{color:var(--teal-dark)}.chapter-nav-bottom{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:20px}.chapter-nav-bottom a{font-weight:650}
 </style>
 </head>
 <body>
@@ -112,8 +113,8 @@
  </figure>
 </div>
 <div class="chapter-row" aria-label="Series chapters">
- <div class="chapter active"><strong>Part I · Seeing motion</strong>Computer vision &amp; data capture</div>
- <div class="chapter"><strong>Part II · Understanding motion</strong>Mathematical modeling</div>
+ <div class="chapter active" aria-current="page"><strong>Part I · Seeing motion</strong>Computer vision &amp; data capture</div>
+ <a class="chapter" href="./mathematical-modeling-of-motion.html"><strong>Part II · Understanding motion</strong>Mathematical modeling</a>
  <div class="chapter"><strong>Part III · Interpreting motion</strong>Analysis, AI &amp; applications</div>
 </div>
 <nav class="nav" aria-label="Page sections"><a href="#approach">Approach</a><a href="#environment">Scene geometry</a><a href="#detection">Detection</a><a href="#tracking">Tracking</a><a href="#perspective">Engineering</a></nav>
@@ -444,7 +445,7 @@ project_supported_measurements_to_calibrated_plane()</code></pre>
 
  <p class="hint"><strong>Scope:</strong> the original implementation was developed for a particular visual environment and object morphology. The architecture and computational ideas can transfer to other domains, but the detector, geometry, reference construction and validation rules would require adaptation. This page does not assert generalized accuracy, production readiness, real-time camera support or mind-reading ability.</p>
 </section>
-<div class="closing"><p class="eyebrow">Next · Mathematical Modeling of Motion</p><h2>Once we can see movement, how do we give it structure?</h2><p>Part II will explore reconstruction through missing observations, physically constrained motion, and representing a continuous trajectory as geometrically coherent movement patterns. Those become the foundation for meaningful analysis.</p></div>
+<div class="closing"><p class="eyebrow">Next · Mathematical Modeling of Motion</p><h2>Once we can see movement, how do we give it structure?</h2><p>Part II explores reconstruction through missing observations, physically constrained motion, FAN movement primitives, geometric scoring and the mathematical grammar of movement.</p><div class="chapter-nav-bottom"><a href="./mathematical-modeling-of-motion.html">Continue to Part II — Mathematical Modeling of Motion →</a></div></div>
 </main>
 <footer class="footer"><div class="wrap">Bill Blondin · Computational Science &amp; Applied Research · Motion Capture &amp; Computer Vision</div></footer>
 <noscript><p style="padding:20px;text-align:center">Enable JavaScript to run the interactive laboratories.</p></noscript>

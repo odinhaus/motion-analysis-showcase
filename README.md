@@ -16,7 +16,13 @@ An engineering case study in capturing, modeling, and interpreting physical move
 
 ### Part II — Mathematical Modeling of Motion
 
-A subsequent chapter will explore time-aware kinematics, constrained trajectory reconstruction and geometric movement representations.
+[Read the interactive case study](https://odinhaus.github.io/motion-analysis-showcase/mathematical-modeling-of-motion.html) · [HTML source](./mathematical-modeling-of-motion.html)
+
+- Time-aware kinematics and constrained trajectory reconstruction
+- FAN movement primitives and cumulative geometric segmentation
+- Reference-relative geometric scoring and evidence weighting
+- Multidimensional movement representations and conceptual ontology
+- Interactive feature-space experiments with PCA and clustering
 
 ### Part III — Behavioral Analysis & Applied AI
 

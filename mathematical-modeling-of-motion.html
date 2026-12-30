@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Understanding Motion — Mathematical Modeling of Motion | Bill Blondin</title>
+<meta name="description" content="An interactive exploration of time-aware kinematics, constrained reconstruction, coherent movement geometry and spatial scoring.">
+<style>
+:root{--paper:#f6f7f3;--white:#fff;--ink:#223230;--muted:#5c6c67;--line:#d8e1db;--teal:#286d60;--teal-dark:#195548;--teal-light:#e9f1eb;--gold:#a97842;--orange:#bd7755;--navy:#233b43;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}a{color:var(--teal);text-underline-offset:3px}button,input,select{font:inherit}button,select{border:1px solid #aebeb3;background:white;color:var(--ink);border-radius:6px;padding:8px 12px;font-size:13px}button{cursor:pointer}button.primary{background:var(--teal);border-color:var(--teal);color:white;font-weight:550}button:hover{border-color:var(--teal);color:var(--teal-dark)}button.primary:hover{color:white;background:var(--teal-dark)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #83baaa;outline-offset:3px}input[type=range]{width:100%;accent-color:var(--teal)}input[type=checkbox]{accent-color:var(--teal)}h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,6.2vw,76px);font-weight:680;letter-spacing:-.061em;line-height:1.01}h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.043em;line-height:1.12;font-weight:650}h3{font-size:18px;letter-spacing:-.023em;font-weight:650;line-height:1.25}p+p{margin-top:10px}.wrap{max-width:var(--max);padding:0 30px;margin:auto}.top{border-bottom:1px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;gap:20px;align-items:center;padding-top:19px;padding-bottom:19px;font-size:13px}.brand{font-weight:650}.top span:last-child{color:var(--muted)}.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:42px;align-items:center;padding-top:68px;padding-bottom:50px}.eyebrow{text-transform:uppercase;letter-spacing:.11em;font-weight:650;font-size:12px;color:var(--teal);margin-bottom:13px}.hero .lead{font-size:19px;color:var(--muted);margin-top:20px;max-width:710px;line-height:1.65}.hero .subtitle{font-weight:600;font-size:16px;margin-top:22px}.hero-visual{border:1px solid #48665d;border-radius:11px;background:#213b36;overflow:hidden;box-shadow:0 16px 40px #243c3114}.hero-visual canvas{display:block;width:100%;height:auto}.hero-visual figcaption{color:#e0ece6;padding:12px 16px;font-size:12px;border-top:1px solid #47635a}.chapter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}.chapter{padding:15px 13px;border-top:1px solid #b8c9bf;color:var(--muted);font-size:13px}.chapter strong{display:block;color:var(--ink);font-size:14px}.chapter.active{border-top:3px solid var(--teal);padding-top:13px;background:linear-gradient(#e7efe8,transparent)}.nav{display:flex;gap:8px 22px;flex-wrap:wrap;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.nav a{text-decoration:none;font-size:13px;font-weight:550;color:var(--muted)}.nav a:hover{color:var(--teal)}section{padding:58px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}.section-lead{max-width:850px;font-size:17px;color:var(--muted);margin:14px 0 24px;line-height:1.66}.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:22px 0 0}.principles div{border-top:1px solid var(--line);padding-top:13px}.principles p{margin-top:5px;font-size:14px;color:var(--muted)}.lab{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #20342806;margin-top:24px}.lab-heading{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:20px 22px 15px}.lab-heading p{font-size:13px;color:var(--muted);margin-top:5px}.pill{white-space:nowrap;font-size:12px;color:var(--teal-dark);padding:4px 9px;border:1px solid #c5d9ca;border-radius:20px;background:#eef4ee}.controls{background:#f3f6f3;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.field{flex:1 1 160px;min-width:0}.field label,.control-label{font-size:12px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px}.control-label{justify-content:start}.field output{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}.toggle{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:13px;color:#354641}.select-field{display:flex;flex-direction:column;gap:2px}.select-field label{font-size:12px;font-weight:600;color:var(--muted)}.lab-body{padding:20px 22px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}figure{margin:0;min-width:0}.viz-frame{position:relative;background:#edf1ec;border:1px solid #cedbd0;border-radius:6px;overflow:hidden}canvas{display:block;width:100%;height:auto}.figure-label{margin-bottom:7px;font-size:13px;font-weight:620}.figure-sub{font-weight:400;color:var(--muted);display:block;font-size:11px;margin-top:1px}.caption{font-size:12px;color:var(--muted);margin-top:7px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.metric{padding:14px 19px;background:#f5f7f3;min-width:0}.metric .label{display:block;color:var(--muted);font-size:12px}.metric output{display:block;color:var(--teal-dark);font-weight:650;font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.025em;overflow-wrap:anywhere}.metric p{font-size:11px;color:var(--muted);margin-top:1px}.lab-note{padding:15px 22px;font-size:12px;color:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:7px 15px;font-size:12px;color:var(--muted);margin:8px 0 0}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:11px;height:11px;display:inline-block;border-radius:2px}.analysis-grid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,.85fr);gap:22px;align-items:start;margin-top:22px}.chart-box{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fafbf9}.chart-box canvas{width:100%;height:auto}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e5ebe5;font-variant-numeric:tabular-nums}th{color:var(--muted);font-size:11px;font-weight:650}tr.selected{background:#e9f3ea;color:var(--teal-dark)}.hint{background:#e8f1ea;border-left:3px solid var(--teal);padding:13px 15px;font-size:13px;margin-top:15px;color:#36554b}.small{font-size:13px;color:var(--muted)}.tracker-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.9fr);gap:20px;align-items:start}.state-flow{display:grid;gap:7px}.state{border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:12px 1fr;gap:9px;padding:10px 12px;font-size:13px;color:var(--muted)}.state:before{content:"";width:9px;height:9px;background:#b4c2b8;border-radius:50%;margin-top:5px}.state strong{color:var(--ink);display:block}.state.active{background:var(--teal-light);border-color:#a2c8b4}.state.active:before{background:var(--teal);box-shadow:0 0 0 3px #bcd9c8}.state.warn.active{background:#f6ede3;border-color:#ddc6a9}.state.warn.active:before{background:var(--gold);box-shadow:0 0 0 3px #ead9c4}.state-desc{color:var(--muted);font-size:12px;line-height:1.4}.history{display:flex;gap:2px;height:23px;align-items:stretch;margin-top:7px}.history span{flex:1;min-width:2px;border-radius:2px;background:#e7ebe5}.history span.follow{background:#4b8a77}.history span.discover{background:#b5d4c1}.history span.lost{background:#c98e65}.history span.reacquire{background:#8ab1a1}.concept-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:24px}.concept-list article{border:1px solid var(--line);border-radius:8px;background:white;padding:20px}.concept-list p{font-size:14px;color:var(--muted);margin-top:8px}.closing{padding:44px 0 68px}.closing h2{font-size:clamp(27px,3.5vw,38px)}.closing p{max-width:800px;margin-top:12px;color:var(--muted)}.footer{padding:18px 0 30px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.inline-state{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--teal-dark)}.inline-state:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}.inline-state.lost:before{background:var(--gold)}.inline-state.lost{color:#98653f}
+
+/* Reading-first explanation and the corresponding lab experiments */
+.article-intro{max-width:850px;margin:24px 0 28px;font-size:16px;line-height:1.76;color:var(--ink)}
+.article-intro p+p{margin-top:14px}
+.article-intro strong{font-weight:650}
+.article-intro a{font-size:14px}
+.method-story{max-width:940px;margin:0 0 28px;display:grid;gap:0}
+.method-step{scroll-margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.54fr);gap:32px;padding:24px 0;border-top:1px solid var(--line)}
+.method-step h3{color:var(--ink);font-size:23px;letter-spacing:-.035em;margin-bottom:9px;line-height:1.23}
+.method-step .explanation{font-size:15px;line-height:1.73;color:var(--muted)}
+.method-step .explanation p+p{margin-top:11px}
+.method-step .explanation strong{color:var(--ink);font-weight:620}
+.experiment-link{align-self:start;border-left:2px solid #9db9ab;padding:1px 0 2px 15px;margin-top:4px;font-size:13px;line-height:1.55;color:var(--muted)}
+.experiment-link strong{display:block;color:var(--teal-dark);font-size:13px;margin-bottom:5px}
+.experiment-link button{display:block;margin-top:10px;font-size:12px;text-align:left;background:transparent;padding:6px 10px;color:var(--teal-dark)}
+.experiment-link button:hover{background:#e8f1ea}
+.reading-note{max-width:850px;background:#e8f1ea;border-left:3px solid var(--teal);padding:17px 19px;color:#36554b;font-size:14px;line-height:1.65;margin:6px 0 30px}
+.reading-note strong{color:#24463b}
+.lab-guide{background:#f0f5ef;border:1px solid #d8e4d8;border-radius:7px;margin:0 0 18px;padding:13px 15px;font-size:13px;line-height:1.55;color:#36554b}
+.lab-guide strong{color:#24463b;font-size:14px;display:block;margin-bottom:4px}
+.lab-guide p+p{margin-top:5px}
+.lab-guide-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}.lab-guide-actions button{padding:5px 8px;font-size:12px}.lab-guide-actions a{font-size:12px}.detection-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:900px){.detection-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.detection-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}.lab-guide .guide-label{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-dark);font-weight:650;display:block;margin-bottom:4px}
+#detection-lab{scroll-margin-top:18px}
+@media(max-width:600px){.article-intro{font-size:15px;line-height:1.7;margin-top:19px}.method-step{grid-template-columns:1fr;gap:10px;padding:19px 0}.method-step h3{font-size:21px}.experiment-link{margin:0 0 2px}.lab-guide{padding:11px 12px}.reading-note{padding:14px}}
+
+.algorithm-note{margin-top:24px;border:1px solid #c8d7ce;border-radius:9px;background:#fdfefb;overflow:hidden;scroll-margin-top:20px}
+.algorithm-note summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:18px;justify-content:space-between;padding:19px 22px}
+.algorithm-note summary::-webkit-details-marker{display:none}
+.algorithm-note summary:focus-visible{outline:3px solid #83baaa;outline-offset:-3px}
+.algorithm-note summary:hover{background:#eef4ee}
+.algorithm-title{display:block;font-weight:650;font-size:18px;line-height:1.25;color:var(--teal-dark)}
+.algorithm-description{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.algorithm-toggle{font-size:13px;font-weight:650;white-space:nowrap;color:var(--teal-dark)}
+.algorithm-toggle::after{content:"Open +"}
+.algorithm-note[open] .algorithm-toggle::after{content:"Close −"}
+.algorithm-note[open] summary{border-bottom:1px solid var(--line)}
+.algorithm-body{padding:23px 22px 20px}
+.algorithm-body>p{max-width:850px;color:var(--muted);font-size:14px;line-height:1.65}
+.algorithm-body h3{font-size:17px;margin:22px 0 9px}
+.algorithm-code{margin:0;background:#203b35;color:#ecf4ee;border:1px solid #344f44;border-radius:7px;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.algorithm-code .comment{color:#abc4b6}
+.algorithm-code .keyword{color:#f4d49e;font-weight:600}
+.algorithm-caption{margin-top:7px;font-size:12px!important}
+.algorithm-body .reading-note{margin-top:18px;margin-bottom:0;max-width:none}
+@media(max-width:600px){.algorithm-note summary{padding:14px;gap:8px}.algorithm-body{padding:14px}.algorithm-title{font-size:16px}.algorithm-code{font-size:11px;padding:12px;line-height:1.65}.algorithm-toggle{font-size:12px}}
+
+
+.engineering-story{max-width:940px;margin:26px 0 32px}
+.engineering-topic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.49fr);gap:30px;padding:22px 0;border-top:1px solid var(--line)}
+.engineering-topic h3{font-size:23px;line-height:1.24;margin:0 0 9px;letter-spacing:-.035em}
+.engineering-topic p{font-size:15px;line-height:1.72;color:var(--muted)}
+.engineering-topic p+p{margin-top:10px}
+.engineering-topic .side-note{border-left:2px solid #a8bfb1;padding:1px 0 0 14px;color:var(--muted);font-size:13px;align-self:start;margin-top:5px}
+.engineering-topic .side-note strong{display:block;color:var(--teal-dark);font-size:13px;margin-bottom:6px}
+.engineering-topic .side-note p{font-size:13px;line-height:1.53}
+.work-lab .controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 20px}
+.work-lab .select-field select{width:100%}
+.work-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,.82fr);gap:25px;align-items:start}
+.work-chart{margin-top:12px}
+.work-row{margin:15px 0 0}
+.work-row-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px}
+.work-row-label strong{font-size:14px}
+.work-row-label output{font-weight:650;font-variant-numeric:tabular-nums;color:var(--teal-dark);font-size:16px}
+.work-track{height:30px;background:#edf1eb;border-radius:4px;overflow:hidden;display:flex;margin:6px 0 4px}
+.work-segment{height:100%;width:0}
+.work-full{background:#82918d}
+.work-discover{background:#b38c55}
+.work-local{background:#3e806f}
+.work-note{font-size:12px;color:var(--muted);margin-top:5px}
+.work-scale{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:5px;margin-top:12px;font-size:11px;color:var(--muted)}
+.work-summary{margin-top:12px;background:#f1f5ef;border:1px solid var(--line);border-radius:6px;padding:13px 15px}
+.work-summary output{display:block;font-size:23px;font-weight:650;color:var(--teal-dark);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.work-summary p{font-size:13px;color:var(--muted);line-height:1.5;margin-top:4px}
+.volume-panel{background:#f6f8f4;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.volume-panel>div{padding:13px 15px;border-bottom:1px solid var(--line)}
+.volume-panel>div:last-child{border-bottom:0}
+.volume-panel span{font-size:12px;color:var(--muted);display:block}
+.volume-panel output{display:block;font-size:23px;font-weight:650;letter-spacing:-.03em;color:var(--teal-dark);font-variant-numeric:tabular-nums}
+.volume-panel p{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.work-formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:#36554b;background:#edf3ec;display:block;padding:10px 12px;line-height:1.65;border-radius:5px;margin-top:11px;overflow-wrap:anywhere}
+@media(max-width:900px){.work-lab .controls{grid-template-columns:repeat(3,minmax(0,1fr))}.work-grid{grid-template-columns:1fr}.volume-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.volume-panel>div{border-bottom:0;border-right:1px solid var(--line)}.volume-panel>div:last-child{border-right:0}}
+@media(max-width:600px){.engineering-topic{grid-template-columns:1fr;gap:13px;padding:19px 0}.engineering-topic h3{font-size:21px}.engineering-topic .side-note{margin-top:0}.work-lab .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 13px}.work-lab .controls .field:last-child{grid-column:1/-1}.volume-panel{grid-template-columns:1fr}.volume-panel>div{border-right:0;border-bottom:1px solid var(--line)}.work-track{height:25px}.work-summary output{font-size:20px}.work-formula{font-size:11px}}
+
+@media(max-width:900px){.hero{gap:24px;grid-template-columns:1.2fr .8fr;padding-top:48px}.wrap{padding-left:23px;padding-right:23px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-grid{grid-template-columns:1fr}.tracker-layout{grid-template-columns:1fr}.state-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tracker-layout .right{display:grid;grid-template-columns:1fr 1fr;gap:15px}.tracker-layout .right .state-flow{grid-column:1/-1}.concept-list{gap:10px}}
+@media(max-width:600px){.wrap{padding:0 16px}.top .wrap{flex-wrap:wrap;gap:3px;font-size:12px}.hero{display:block;padding:36px 0 27px}.hero .lead{font-size:16px}.hero-visual{margin-top:23px}.chapter-row{gap:7px;margin-bottom:17px}.chapter{font-size:10px;padding:11px 6px}.chapter strong{font-size:12px}.chapter.active{padding-top:9px}.nav{gap:7px 13px}section{padding:39px 0}.section-lead{font-size:15px}.principles,.concept-list{grid-template-columns:1fr;gap:12px}.lab-heading{padding:15px 14px 11px;display:block}.pill{display:inline-block;margin-top:8px}.controls{padding:11px 14px;gap:11px 13px}.field{flex-basis:120px}.lab-body{padding:14px}.grid2{grid-template-columns:1fr;gap:14px}.grid4{gap:10px}.figure-label{font-size:12px}.figure-sub{font-size:10px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px 13px}.metric output{font-size:18px}.lab-note{padding:12px 14px}.state-flow{gap:6px}.state{padding:8px 9px}.state-desc{font-size:11px}.tracker-layout .right{display:block}.tracker-layout .right>div+div{margin-top:12px}.concept-list article{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.segment-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:22px;align-items:start}
+.hint.warning{background:#f5ece3;border-left-color:#ae7852;color:#76533d}
+@media(max-width:900px){.segment-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.segment-layout .work-summary{margin-top:12px}}
+.score-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 20px}
+.score-controls select{width:100%;min-width:0}.score-controls output{white-space:nowrap}.score-compare{padding-top:0}.score-compare .table-scroll{overflow-x:auto}.score-compare table{min-width:530px}.score-compare .comp-value{font-variant-numeric:tabular-nums;font-weight:650;color:var(--teal-dark)}.constraint-tests{margin-top:10px;display:grid;gap:6px}.constraint-tests>div{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:9px 11px;background:#f4f7f2;border:1px solid var(--line);border-radius:5px}.constraint-tests output{font-weight:650;color:var(--teal-dark)}.constraint-tests output.rejected{color:#a4654d}.score-controls .score-exclude{grid-column:1/-1}
+.score-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:24px;align-items:start}
+.score-detail h3{margin:0 0 5px;font-size:20px}.score-values{margin:13px 0 18px;padding:0;border-top:1px solid var(--line)}
+.score-values>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.score-values dt{font-size:13px;color:var(--muted)}.score-values dd{margin:0;text-align:right;font-size:14px;font-weight:650;color:var(--teal-dark);font-variant-numeric:tabular-nums;white-space:nowrap}
+.score-track{height:13px;border-radius:3px;overflow:hidden;background:#e9eee9;margin:5px 0 15px}.score-track span{display:block;height:100%;width:0}
+.score-contact{font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.score-contact output{font-weight:650;color:var(--teal-dark)}
+.score-evidence{padding-top:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+#scoreRows .withheld{opacity:.55} #scoreRows td{font-variant-numeric:tabular-nums;white-space:nowrap}
+#scoreRows td:first-child{white-space:nowrap}
+#scoring-lab .table-scroll{overflow-x:auto} #scoring-lab table{min-width:490px} #scoring-lab th{font-size:11px;white-space:normal;line-height:1.35}
+@media(max-width:980px){.score-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.score-layout,.score-evidence{grid-template-columns:1fr}}
+@media(max-width:600px){.score-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.score-layout,.score-evidence{gap:14px}.score-values dt{font-size:12px}.score-values dd{font-size:13px}}
+.fan-intro{margin-bottom:22px}
+.fan-definition{background:#fff;border:1px solid var(--line);border-radius:9px;margin:0 0 26px;overflow:hidden}
+.fan-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr) auto minmax(0,1fr);gap:12px;align-items:center;padding:20px 22px;background:#edf2ec}
+.fan-flow>div{min-width:0}.fan-flow strong{display:block;margin:4px 0;font-size:17px;line-height:1.3;color:var(--ink)}
+.fan-stage,.grammar-kicker{font-size:11px;font-weight:700;color:var(--teal-dark);letter-spacing:.06em;text-transform:uppercase}
+.fan-flow p,.fan-record p{font-size:13px;color:var(--muted);line-height:1.58;margin:3px 0}
+.fan-flow-arrow{font-size:24px;color:#759b87;line-height:1;text-align:center}
+.fan-record{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:18px 22px}.fan-record h3{font-size:17px;margin:0 0 7px}
+.grammar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:22px 0 32px}
+.grammar-grid article,.vector-math-grid article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 17px;min-width:0}
+.grammar-grid h3{font-size:20px;margin:4px 0 7px;line-height:1.22}.grammar-grid p,.vector-math-grid p{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 10px}
+.grammar-grid code,.vector-math-grid code{display:block;background:#edf3ec;color:#2d5346;padding:9px 10px;border-radius:5px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.vector-formula{display:flex;flex-direction:column;gap:7px;background:#e9f1ea;border:1px solid #d0e0d2;border-radius:7px;padding:13px 14px;margin:16px 0 9px}
+.vector-formula code{font-size:14px;color:#244e40;font-weight:600;line-height:1.8;overflow-wrap:anywhere}.vector-formula .formula-label{font-size:12px;color:#305e4d;font-weight:650}.vector-formula span:last-child{font-size:12px;color:var(--muted)}
+.vector-math-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0 27px}
+.vector-math-grid article h3{font-size:18px;line-height:1.3;margin:0 0 9px;letter-spacing:-.015em}.vector-math-grid code{margin:10px 0}.vector-math-grid p:last-child{margin-bottom:0}
+.vector-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 20px}.vector-controls select{width:100%;min-width:0}
+.vector-main,.vector-evidence{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:23px;align-items:start}
+.vector-evidence,.vector-compare{padding-top:0}.vector-caption{margin:7px 0 13px;font-size:13px}
+.vector-readout{margin-top:15px;padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#f4f7f2}.vector-readout h3{font-size:17px;margin-bottom:5px}
+.vector-chip-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0}.vector-chip{border:1px solid #d8e5d8;border-radius:5px;background:#fff;padding:6px 8px;min-width:0}.vector-chip span{display:block;font-size:11px;color:var(--muted)}.vector-chip strong{display:block;color:var(--teal-dark);font-size:15px;font-variant-numeric:tabular-nums}
+.vector-legend{gap:8px}
+#vector-lab table{font-size:13px}.vector-evidence table{min-width:420px}.vector-compare table{min-width:470px}#vector-lab td,#vector-lab th{padding:9px 10px}#vector-lab .table-scroll{overflow-x:auto}
+.vector-compare td:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}.vector-compare th:not(:first-child){text-align:center}.vector-compare .vector-count{font-weight:650}
+.research-steps{max-width:920px;margin:23px 0 25px}.research-steps article{display:grid;grid-template-columns:42px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding:20px 0}
+.research-stage{color:var(--teal-dark);font-size:14px;font-weight:700;padding-top:4px}
+.research-steps h3{font-size:22px;letter-spacing:-.03em;line-height:1.2;margin:0 0 9px}.research-steps p{color:var(--muted);font-size:15px;line-height:1.72;margin:0}
+.grammar-result{border-top:1px solid var(--line);padding:21px 0 0;max-width:850px}.grammar-result h3{font-size:24px;margin:0 0 9px;letter-spacing:-.04em}.grammar-result p{font-size:16px;line-height:1.7;color:var(--muted)}
+@media(max-width:900px){.grammar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vector-math-grid{grid-template-columns:1fr}.vector-main,.vector-evidence{grid-template-columns:1fr}}
+@media(max-width:600px){.fan-flow{grid-template-columns:1fr;gap:7px;padding:16px}.fan-flow-arrow{transform:rotate(90deg);font-size:19px;text-align:center}.fan-record{grid-template-columns:1fr;gap:13px;padding:15px}.grammar-grid{grid-template-columns:1fr;gap:9px}.vector-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vector-chip-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.vector-formula code{font-size:12px}.research-steps article{grid-template-columns:29px minmax(0,1fr);gap:10px;padding:17px 0}.research-steps h3{font-size:20px}}
+ .vector-evidence table{min-width:0;table-layout:fixed;white-space:normal}.vector-evidence th:nth-child(1){width:35%}.vector-evidence th:nth-child(2){width:17%}.vector-evidence th:nth-child(3){width:48%}.vector-evidence td:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.vector-pair-panel{padding-top:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:23px;align-items:start}
+.vector-pair-summary{background:#f4f7f2;border:1px solid var(--line);padding:15px 16px;border-radius:7px}.vector-pair-summary h3{font-size:18px;margin-bottom:7px}.vector-pair-summary p{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0}.pair-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair-metrics>div{background:white;padding:9px 10px;border-radius:5px;border:1px solid var(--line)}.pair-metrics span{font-size:11px;color:var(--muted);display:block}.pair-metrics output{font-size:18px;font-variant-numeric:tabular-nums;font-weight:650;color:var(--teal-dark)}
+.ontology-example{border:1px solid var(--line);background:#fff;border-radius:9px;margin:10px 0 27px;padding:20px 22px}.ontology-example h3{font-size:21px;letter-spacing:-.025em;margin:0 0 8px}.ontology-example>p{color:var(--muted);font-size:14px;max-width:860px;line-height:1.68;margin-bottom:11px}.ontology-concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}.ontology-concepts>div{background:#f2f6f1;border-left:3px solid #8db5a3;padding:12px 13px;border-radius:4px}.ontology-concepts strong{display:block;color:var(--teal-dark);font-size:15px;margin-bottom:6px}.ontology-concepts p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.ontology-example .concept-foot{font-size:12px;margin:12px 0 0}.ontology-example .concept-code{white-space:pre-wrap;overflow-wrap:anywhere;background:#203b35;color:#e7f2ea;padding:12px 14px;border-radius:6px;font:12px/1.7 ui-monospace,monospace}
+@media(max-width:900px){.vector-pair-panel{grid-template-columns:1fr}.ontology-concepts{grid-template-columns:1fr}}
+@media(max-width:600px){.ontology-example{padding:15px}.vector-evidence td,.vector-evidence th{font-size:12px;overflow-wrap:anywhere}.vector-evidence td:nth-child(2){font-size:11px}.vector-pair-panel{gap:12px}}
+
+a.chapter{text-decoration:none;transition:background .15s ease}a.chapter:hover,a.chapter:focus-visible{background:#e4eee5;border-top-color:var(--teal)}a.chapter:hover strong,a.chapter:focus-visible strong{color:var(--teal-dark)}.chapter-nav-bottom{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:20px}.chapter-nav-bottom a{font-weight:650}
+</style></head><body><header class="top"><div class="wrap"><span class="brand">Bill Blondin <span style="font-weight:400;color:var(--muted)">/ Engineering portfolio</span></span><span>Computational Science &amp; Applied Research</span></div></header>
+<main class="wrap">
+<div class="hero">
+ <div><p class="eyebrow">Part II · Mathematical Modeling of Motion</p>
+ <h1>A trajectory is more than a collection of points.</h1>
+ <p class="lead">Can I tell what you're thinking by watching you move? Before we can ask what movement might mean, we need to describe what actually moved, when it moved, and which parts of our description are supported by evidence.</p>
+ <p class="subtitle">Understanding motion: from calibrated observations to FANs, geometric scoring and a mathematical grammar of movement.</p></div>
+ <figure class="hero-visual"><canvas id="hero" width="600" height="420" aria-label="A synthetic path with observed anchors, reconstructed interval and geometric segments"></canvas><figcaption>Independent observations are distinct from model-derived geometry. A continuous-looking curve is not a continuous observation.</figcaption></figure>
+</div>
+<div class="chapter-row" aria-label="Series chapters">
+ <a class="chapter" href="./index.html"><strong>Part I · Seeing motion</strong>Computer vision &amp; data capture</a>
+ <div class="chapter active" aria-current="page"><strong>Part II · Understanding motion</strong>Mathematical modeling</div>
+ <div class="chapter"><strong>Part III · Interpreting motion</strong>Analysis, AI &amp; applications</div>
+</div>
+<nav class="nav" aria-label="Page sections"><a href="#problem">Approach</a><a href="#time">Time &amp; kinematics</a><a href="#reconstruction">Reconstruction</a><a href="#segments">FAN representation</a><a href="#descriptors">Geometric descriptors</a><a href="#scoring">Geometric scoring</a><a href="#vectors">Vector grammar</a><a href="#experimentation">Representation experiments</a></nav>
+
+<section id="problem">
+ <p class="eyebrow">The problem</p><h2>The camera supplies observations. The model supplies a description.</h2>
+ <p class="section-lead">Part I described the problem of reliably locating and tracking a physical object. But a sequence of positions, even when calibrated into a common coordinate system, does not automatically tell us how the object moved between them.</p>
+ <div class="article-intro">
+  <p>Real observations can be irregularly spaced in time. A tracker may lose the subject temporarily; an uncertain centroid may produce a physically implausible jump. A coarse recording may show only the start and end of a complex maneuver. Simply smoothing everything, drawing straight lines through missing observations or assuming a uniform frame rate can make a trace look more convincing while making its measurements less defensible.</p>
+  <p>The movement architecture was designed around a different principle: <strong>preserve the original evidence, derive a physically plausible representation where justified, and keep the provenance of every derived quantity.</strong> A generated point may describe a model of motion; it does not become another measurement of the world.</p>
+ </div>
+ <div class="principles">
+  <div><h3>Respect the clock</h3><p>Use the actual elapsed time and preserve the relationship to each original source observation.</p></div>
+  <div><h3>Reconstruct only with support</h3><p>Test candidate gap closures against physical constraints; keep uncertainty separate from observed motion.</p></div>
+  <div><h3>Build and score FANs</h3><p>Use cumulative geometry to partition supported movement into coherent units, then evaluate them against the environment.</p></div>
+ </div>
+ <p class="hint"><strong>About these laboratories.</strong> All positions, timings, physical limits and shapes are synthetic or user-selected. The interactive algorithms independently illustrate the mathematical ideas in the original architecture; they are not the private production implementation, its exact acceptance rules, or validated research results.</p>
+</section>
+
+<section id="time">
+ <p class="eyebrow">01 · Time and kinematics</p><h2>Distance without time is not velocity.</h2>
+ <p class="section-lead">Once image coordinates have been mapped into a calibrated plane, the first mathematical challenge is to recover quantities with physical meaning.</p>
+ <div class="method-story">
+  <article class="method-step"><div class="explanation"><h3>Use actual elapsed time</h3>
+   <p>Two positions separated by the same distance need not describe the same motion. A displacement measured over half a second represents a different interval-average velocity from the same displacement measured over two seconds. The source clock, not a guessed nominal sample rate, defines that relationship.</p>
+   <p>For successive supported points, the interval-average velocity is the displacement vector divided by the actual elapsed time. Its magnitude is speed. To estimate acceleration between successive interval-average velocities, divide their vector difference by the elapsed time between the intervals' midpoints. These are finite-interval estimates, not direct instantaneous observations.</p></div>
+   <aside class="experiment-link"><strong>Try this in the laboratory</strong>Switch between regular and irregular timing. The points stay in exactly the same positions, but the velocity estimates change because the timestamps change.</aside></article>
+  <article class="method-step"><div class="explanation"><h3>Distinguish orientation from motion</h3>
+   <p>The direction of displacement is not the same as the orientation of the subject. An object may move sideways, reverse, or rotate while stationary. With separately supported orientation evidence, velocity can be decomposed into components along and perpendicular to the object's axis. Likewise, changes in velocity can be separated into tangential and normal components relative to the direction of travel.</p>
+   <p>Those distinctions are important for subsequent geometry and classification: speed describes how quickly an object travels, while direction, curvature and orientation describe how it travels. If the object is stationary or its orientation is unresolved, quantities that depend on those directions must be withheld rather than assigned an arbitrary angle.</p></div>
+   <aside class="experiment-link"><strong>Inspect the selected interval</strong>The path shows the actual displacement vector, while the chart compares interval speed obtained from actual versus assumed time. No orientation of the subject is implied by the arrow.</aside></article>
+ </div>
+ <div class="lab" id="time-lab">
+  <div class="lab-heading"><div><h3>Time-aware kinematics laboratory</h3><p>Identical sampled positions, different clocks. Select an interval and compare the finite-difference estimates.</p></div><span class="pill">Computed kinematics</span></div>
+  <div class="controls">
+   <label class="toggle"><input type="checkbox" id="irregular" checked> Irregular source timing</label>
+   <label class="toggle"><input type="checkbox" id="timeBreak"> Introduce a source break</label>
+   <div class="field"><label for="nominal">Nominal sample interval <output id="nominalValue">1.0 s</output></label><input id="nominal" type="range" min="0.5" max="2" value="1" step=".1"></div>
+   <div class="field"><label for="timeIndex">Selected interval <output id="timeIndexValue">4</output></label><input id="timeIndex" type="range" min="1" max="10" value="4"></div>
+  </div>
+  <div class="lab-body">
+   <div class="grid2">
+    <figure><div class="figure-label">Calibrated plane <span class="figure-sub">Independent observations; labels are source timestamps</span></div><div class="viz-frame"><canvas id="timePath" width="670" height="420" aria-label="Synthetic observation sequence with one selected displacement vector"></canvas></div></figure>
+    <figure><div class="figure-label">Interval speed <span class="figure-sub">Actual elapsed time versus an assumed constant interval</span></div><div class="viz-frame"><canvas id="timeChart" width="670" height="420" aria-label="Speed by interval using source timestamps and nominal cadence"></canvas></div></figure>
+   </div>
+   <div class="legend"><span><i class="swatch" style="background:#3d806d"></i>Actual-clock speed / observed path</span><span><i class="swatch" style="background:#b48349"></i>Assumed-clock speed</span><span><i class="swatch" style="background:#a4654d"></i>Discontinuous or unavailable</span></div>
+   <p class="hint" id="timeStatus" role="status">Calculating interval evidence…</p>
+  </div>
+  <div class="metrics">
+   <div class="metric"><span class="label">Selected duration</span><output id="actualDt">—</output><p>Actual source interval</p></div>
+   <div class="metric"><span class="label">Displacement</span><output id="stepDistance">—</output><p>Distance between supported positions</p></div>
+   <div class="metric"><span class="label">Interval speed</span><output id="actualSpeed">—</output><p>Distance / actual interval</p></div>
+   <div class="metric"><span class="label">Midpoint acceleration</span><output id="intervalAccel">—</output><p>Magnitude from adjacent interval velocities</p></div>
+  </div>
+  <p class="lab-note">Distances use arbitrary synthetic spatial units (u). Interval velocities use u/s and accelerations u/s². The source break deliberately removes support for one link, so neither a velocity across that break nor an acceleration that depends on it is reported.</p>
+ </div>
+</section>
+
+<section id="reconstruction">
+ <p class="eyebrow">02 · Reconstruction</p><h2>A missing observation is not permission to invent one.</h2>
+ <p class="section-lead">If a subject disappears and reappears, the endpoints alone do not establish the path taken in between. Nevertheless, independently supported positions and neighboring motion can sometimes constrain a plausible reconstruction.</p>
+ <div class="method-story">
+  <article class="method-step"><div class="explanation"><h3>Keep anchors separate from the model</h3>
+   <p>Before attempting reconstruction, check that the source clock is valid, the bounding locations have independent support, and there is no explicit barrier or contradictory evidence. Where those conditions are not met, a missing interval must remain unresolved. A source break is not the same thing as a gap between valid observations.</p>
+   <p>When a reconstruction is eligible, preserve the original endpoints and timestamps. Neighboring supported samples can be used to estimate the velocity at each end. The intervening position estimates inherit those anchors as provenance. Increasing the density of the resulting curve never increases the number of independent observations.</p></div>
+   <aside class="experiment-link"><strong>Look for the two anchors</strong>Only the two solid points in the gap laboratory are treated as source measurements. The hollow points on the proposed curve are generated values.</aside></article>
+  <article class="method-step"><div class="explanation"><h3>A smooth path is a hypothesis with constraints</h3>
+   <p>One way to join the anchors is a straight chord. It establishes the shortest geometric connection but not the entrance and exit velocities. When endpoint position, velocity and acceleration are supported or explicitly modeled, a minimum-jerk curve offers a more coherent candidate. Jerk is the time derivative of acceleration; minimizing the integral of its squared magnitude penalizes abrupt changes in acceleration.</p>
+   <p>For fixed endpoint position, velocity and acceleration, the unconstrained minimum-jerk solution in each coordinate is a quintic polynomial. It exactly satisfies those endpoint conditions. But it still needs physical verification: an attractive curve may require excessive speed, total acceleration or lateral acceleration through a bend. Constraints can reject a candidate even when it hits every endpoint. The original system distinguishes admissible reconstruction, explicitly attributed positional fallback and unresolved spans.</p></div>
+   <aside class="experiment-link"><strong>Test the boundary conditions</strong>Change the endpoint directions and shorten the elapsed time. Watch the curve and its speed and acceleration requirements. A mathematically smooth curve can still be physically implausible.</aside></article>
+ </div>
+ <div class="lab" id="gap-lab">
+  <div class="lab-heading"><div><h3>Constrained reconstruction laboratory</h3><p>Construct a quintic from two fixed positions and selected endpoint velocity directions. Compare it with the chord and check the modeled dynamics.</p></div><span class="pill">Analytic curve</span></div>
+  <div class="controls">
+   <div class="field"><label for="gapDuration">Elapsed time <output id="gapDurationValue">4.0 s</output></label><input id="gapDuration" type="range" min="1" max="8" value="4" step=".25"></div>
+   <div class="field"><label for="angleStart">Entry direction <output id="angleStartValue">35°</output></label><input id="angleStart" type="range" min="-80" max="80" value="35" step="5"></div>
+   <div class="field"><label for="angleEnd">Exit direction <output id="angleEndValue">−35°</output></label><input id="angleEnd" type="range" min="-80" max="80" value="-35" step="5"></div>
+   <div class="field"><label for="speedLimit">Speed limit <output id="speedLimitValue">4.0 u/s</output></label><input id="speedLimit" type="range" min="1" max="8" value="4" step=".25"></div>
+   <div class="field"><label for="accelLimit">Acceleration limit <output id="accelLimitValue">4.0 u/s²</output></label><input id="accelLimit" type="range" min="1" max="12" value="4" step=".25"></div>
+   <div class="field"><label for="normalLimit">Normal acceleration limit <output id="normalLimitValue">3.0 u/s²</output></label><input id="normalLimit" type="range" min=".5" max="8" value="3" step=".25"></div>
+  </div>
+  <div class="lab-body">
+   <div class="grid2">
+    <figure><div class="figure-label">Candidate reconstruction <span class="figure-sub">Fixed anchors, endpoint velocities and generated positions</span></div><div class="viz-frame"><canvas id="gapPath" width="670" height="420" aria-label="Quintic gap curve and straight endpoint chord"></canvas></div></figure>
+    <figure><div class="figure-label">Physical requirements <span class="figure-sub">Analytic derivatives, divided by their selected limits</span></div><div class="viz-frame"><canvas id="gapChart" width="670" height="420" aria-label="Speed, total acceleration and normal acceleration relative to their selected limits"></canvas></div></figure>
+   </div>
+   <div class="legend"><span><i class="swatch" style="background:#347c68"></i>Quintic / speed</span><span><i class="swatch" style="background:#b48349"></i>Total acceleration</span><span><i class="swatch" style="background:#6c80a4"></i>Normal acceleration</span><span><i class="swatch" style="background:#a4654d"></i>Exceeds displayed limit</span></div>
+   <p class="hint" id="gapStatus" role="status">Evaluating candidate…</p>
+  </div>
+  <div class="metrics">
+   <div class="metric"><span class="label">Sampled peak speed</span><output id="gapMaxSpeed">—</output><p>Analytic derivative at evaluation nodes</p></div>
+   <div class="metric"><span class="label">Sampled peak acceleration</span><output id="gapMaxAccel">—</output><p>Total acceleration magnitude</p></div>
+   <div class="metric"><span class="label">Sampled peak normal accel.</span><output id="gapMaxNormal">—</output><p>Perpendicular to velocity where defined</p></div>
+   <div class="metric"><span class="label">Independent anchors</span><output>2</output><p>Generated samples add no observations</p></div>
+  </div>
+  <p class="lab-note">The illustrative solver fixes endpoint acceleration to zero and endpoint speed to 1.5 u/s; these choices are not original system parameters. The check samples analytic derivatives at 401 equally spaced evaluation times and is not a continuous feasibility certificate. It does not implement constrained optimization, environment barriers or production fallback gates. A failing curve is left unresolved in this demonstration; the chord is displayed only as a geometric comparison, not an automatically accepted fallback.</p>
+ </div>
+ <details class="algorithm-note"><summary><span><span class="algorithm-title">Want to see the mathematics?</span><span class="algorithm-description">Time, endpoint conditions and the minimum-jerk candidate.</span></span><span class="algorithm-toggle" aria-hidden="true"></span></summary>
+  <div class="algorithm-body"><p>For each spatial coordinate, normalize time by the gap duration T: s = t / T. The quintic coefficients satisfy position, velocity and acceleration at both ends. Velocity and acceleration are derivatives in physical time, not derivatives per frame.</p>
+   <pre class="algorithm-code"><code>p(s) = c₀ + c₁s + c₂s² + c₃s³ + c₄s⁴ + c₅s⁵
+v(t) = (dp/ds) / T
+a(t) = (d²p/ds²) / T²
+
+c₀ = p₀
+c₁ = T v₀
+c₂ = T² a₀ / 2
+D = p₁ − c₀ − c₁ − c₂
+V = T v₁ − c₁ − 2c₂
+A = T² a₁ − 2c₂
+c₃ = 10D − 4V + A/2
+c₄ = −15D + 7V − A
+c₅ = 6D − 3V + A/2
+
+<span class="comment"># Check the vector curve, not just its endpoints</span>
+speed = |v|
+acceleration = |a|
+normal_acceleration = |vₓ aᵧ − vᵧ aₓ| / |v|
+                      (where |v| is nonzero)</code></pre>
+   <p class="algorithm-caption">The solution minimizes the integral of squared vector jerk for the fixed endpoint states. It may fail physical constraints; a production implementation must verify the full curve or establish an admissible constrained candidate, with separate rules for any fallback.</p>
+  </div>
+ </details>
+</section>
+
+<section id="segments">
+ <p class="eyebrow">03 · The FAN representation</p><h2>When does a movement become a different movement?</h2>
+ <p class="section-lead">A list of thousands of samples is not a particularly useful description of behavior. The central innovation is to turn a trace into FANs: physically and geometrically coherent movement primitives that can be described, scored and composed. Each FAN is a unit of motion, not a behavior label.</p>
+ <div class="article-intro fan-intro">
+  <p>Video gives us observations at individual sampling instants. Frames are not natural units of behavior: a one-second movement may produce a handful of samples in one recording and dozens in another. Neither a fixed frame count nor a fixed-duration window necessarily corresponds to the beginning or end of a meaningful movement. Even a smooth trajectory is still a long collection of coordinates.</p>
+  <p>We needed an elementary representation between individual observations and an entire behavioral sequence. The solution was a <strong>FAN</strong>: our term for a forward-constrained, geometrically coherent movement primitive. A FAN admits a succession of supported positions while they remain compatible with a common, growing set of movement constraints. When a new position violates that geometric agreement, it begins a new FAN.</p>
+  <p>The motivation is physical rather than statistical. An object with incoming velocity <strong>v</strong> cannot change its trajectory arbitrarily over a short elapsed time. If we bound normal acceleration, a directional region can be constructed around the current motion. Each supported observation contributes a new forward wedge; the intersection of these regions defines the admissible continuation. It is the resulting ordered movement unit—not just the visible wedge—that we call a FAN.</p>
+  <p>A FAN is therefore adaptive to the supported motion, not to a prescribed number of frames. This is not a promise of identical segmentation at every sample rate: finer observations may expose real changes in direction that coarse observations cannot resolve. The important property is that the boundaries are grounded in physical elapsed time and geometric evidence.</p>
+ </div>
+ <div class="fan-definition">
+  <div class="fan-flow">
+   <div><span class="fan-stage">Observations</span><strong>Positions + timestamps</strong><p>Raw evidence; no behavioral interpretation.</p></div>
+   <span class="fan-flow-arrow" aria-hidden="true">→</span>
+   <div><span class="fan-stage">FAN construction</span><strong>Physically constrained grouping</strong><p>Actual elapsed time, local velocity and cumulative forward geometry.</p></div>
+   <span class="fan-flow-arrow" aria-hidden="true">→</span>
+   <div><span class="fan-stage">FAN sequence</span><strong>Ordered movement primitives</strong><p>Geometry, duration, lineage, and separately evaluated evidence.</p></div>
+  </div>
+  <div class="fan-record">
+   <div><h3>What does one FAN contain?</h3><p>A variable-length sequence of owned source observations, optionally preceded by a shared geometric pivot; derived geometry; start and end anchors; supported links; path length and displacement; and the evidence and lineage required to determine whether it is admissible for scoring.</p></div>
+   <div><h3>What it does not contain</h3><p>A fixed frame count, a presumed semantic label, an invented observation, or a statement about intent. A geometrically coherent FAN can be part of a larger behavioral episode, and a single episode can consist of many FANs.</p></div>
+  </div>
+ </div>
+ <div class="method-story">
+  <article class="method-step"><div class="explanation"><h3>Use local motion to restrict future geometry</h3>
+   <p>Suppose a subject is traveling in a particular direction. Its velocity supplies an inertial reference: if the available perpendicular acceleration is bounded, there is a limit to how far sideways it could move over the next time interval while continuing that motion. That idea can be expressed as a forward geometric wedge rooted at a supported point.</p>
+   <p>In the raw grouping procedure, take the incoming velocity and the outgoing elapsed time. For an illustrative bound on normal acceleration, the perpendicular displacement scale is proportional to acceleration times the square of elapsed time. Compare it with forward displacement to define a permitted half-angle. Faster travel or shorter intervals narrow the allowable wedge for the same acceleration bound. A stationary observation adds no directional constraint.</p></div>
+   <aside class="experiment-link"><strong>Test the physical-time relationship</strong>Holding the points fixed, change the interval duration or normal acceleration parameter. The permitted wedge changes and so can the grouping.</aside></article>
+  <article class="method-step"><div class="explanation"><h3>A coherent segment satisfies cumulative constraints</h3>
+   <p>Do not inspect only the most recent turn. Retain the directional constraints introduced by earlier supported points in the current segment. The admissible region is the intersection of these half-planes. A new observation that leaves any retained constraint starts a new segment. The preceding point is a shared geometric pivot: it connects the two segments but is owned as evidence only once.</p>
+   <p>This gives the movement representation a meaningful basis beyond arbitrary fixed time bins. A long straight progression can remain a single segment, while a turn or reversal can create a new one. Explicit source breaks and unsupported observations divide runs; reconstructed or resampled points do not supply independent votes. Geometry-based grouping remains distinct from a later constrained refinement of adjoining segments.</p></div>
+   <aside class="experiment-link"><strong>Inspect a proposed next point</strong>Select a candidate point in the lab. The shaded region is the intersection of the active forward constraints before that point is admitted. If it lies outside, the grouping starts a new segment at the shared pivot.</aside></article>
+ </div>
+ <div class="reading-note">
+  <strong>Why not just measure the angle between two consecutive steps?</strong> Small successive changes in direction can add up to a substantial turn. A purely local test can approve each incremental change and end up treating an entire curved maneuver as one uninterrupted directional movement. Retaining the earlier half-planes makes a different statement: a candidate must remain compatible with the movement primitive as a whole. The region becomes a spatial memory of the motion, not just a test of the last two points.
+ </div>
+ <div class="method-story">
+  <article class="method-step"><div class="explanation"><h3>From observed points to movement primitives</h3>
+   <p>The raw segments are not just arbitrary chunks of the trace. Each carries its own directional geometry, interval support, exclusive membership and source lineage. The geometry may share a boundary point with the adjacent segment, but the original observation belongs to only one segment. That distinction is essential when summing time, distance or credibility across a large trajectory.</p>
+   <p>In practice, a time-windowed velocity estimate can provide a more stable directional reference than an individual displacement. The time window must contain supported evidence; inserted samples cannot vote to make a segment appear more credible.</p></div>
+   <aside class="experiment-link"><strong>A primitive is not a behavior.</strong> A segment describes a coherent unit of motion. It does not say why the subject moved that way, whether the motion was goal-directed, or what the subject was thinking.</aside></article>
+  <article class="method-step"><div class="explanation"><h3>Refine the geometry without rewriting the observations</h3>
+   <p>Even physically motivated grouping can fragment a noisy trace into short pieces. The refinement stage considers compatible neighboring primitives within the same supported run. It ranks candidate combinations using directional agreement and elapsed support, gives weaker segments priority, fits derived geometry within allowed positional envelopes, and rechecks physical and directional constraints before accepting a merge.</p>
+   <p>The order matters. Proposed geometry is checked against the affected neighboring motion and cumulative constraints; a locally attractive fit must not invalidate surrounding evidence. A rejected fit leaves the prior representation intact. The source trajectory remains immutable, and the resulting segment retains its raw-group lineage and exclusive ownership.</p></div>
+   <aside class="experiment-link"><strong>Raw grouping ≠ refined representation.</strong> The interactive lab below deliberately computes the raw candidates. The refinement stage is described architecturally, not simulated as though an unvalidated simplified implementation were the production algorithm.</aside></article>
+  <article class="method-step"><div class="explanation"><h3>Admit credible support before scoring</h3>
+   <p>Not every geometric primitive has sufficient evidence to contribute to analysis. Keep eligibility, credibility, elapsed support and geometric descriptors separate. A segment with no independent support or an unresolved geometric discontinuity cannot be made valid by generating more samples. Physical diagnostics and measurement evidence guide credibility; credibility is not a probability of cognitive intent.</p>
+   <p>Retained segments can later be scored individually. Removed segments leave a break in the evidence sequence. They must never imply a direct link between their preceding and following pieces.</p></div>
+   <aside class="experiment-link"><strong>Follow the evidence into scoring.</strong> The <a href="#scoring-lab">geometric scoring lab</a> lets you explicitly withhold one segment and inspect the effect on the scores, supported duration and cumulative evidence.</aside></article>
+ </div>
+ <div class="lab" id="segment-lab">
+  <div class="lab-heading"><div><h3>FAN construction laboratory</h3><p>Construct raw FANs from synthetic independently supported observations and inspect the physical boundary decisions.</p></div><span class="pill">Computed geometry</span></div>
+  <div class="controls">
+   <div class="select-field"><label for="segmentPattern">Path</label><select id="segmentPattern"><option value="turn" selected>Progressive turn</option><option value="straight">Straight progression</option><option value="zigzag">Alternating direction</option></select></div>
+   <div class="field"><label for="segmentDt">Interval duration <output id="segmentDtValue">1.0 s</output></label><input id="segmentDt" type="range" min=".4" max="2" step=".1" value="1"></div>
+   <div class="field"><label for="segmentAccel">Normal accel. bound <output id="segmentAccelValue">1.2 u/s²</output></label><input id="segmentAccel" type="range" min=".2" max="4" step=".1" value="1.2"></div>
+   <div class="field"><label for="segmentStep">Candidate point <output id="segmentStepValue">6</output></label><input id="segmentStep" type="range" min="2" max="13" value="6"></div>
+   <label class="toggle"><input type="checkbox" id="segmentGap"> Break source sequence</label>
+   <label class="toggle"><input type="checkbox" id="segmentInsert" checked> Show inserted points</label>
+  </div>
+  <div class="lab-body segment-layout">
+   <div>
+    <div class="figure-label">Cumulative geometric constraints <span class="figure-sub">Colored segments, shared pivots and admissible region at the selected point</span></div>
+    <div class="viz-frame"><canvas id="segmentCanvas" width="780" height="565" aria-label="Synthetic path split into geometric segments and active directional half-plane intersection"></canvas></div>
+    <div class="legend"><span><i class="swatch" style="background:#c7dfd2"></i>Admissible region before decision</span><span><i class="swatch" style="background:#e1a857"></i>Latest forward wedge</span><span><i class="swatch" style="background:#557d6b;border-radius:50%"></i>Independent points</span><span><i class="swatch" style="background:white;border:1px solid #75978a;border-radius:50%"></i>Inserted / shared pivot markers</span></div>
+    <p class="hint" id="segmentStatus" role="status">Evaluating motion grouping…</p>
+   </div>
+   <div>
+    <h3>FAN evidence</h3><p class="small" style="margin:5px 0 12px">The pivot contributes to geometry on both sides but is an owned observation only in the preceding segment. Run breaks have no shared pivot.</p>
+    <div class="table-scroll"><table><thead><tr><th>FAN</th><th>Owned points</th><th>Pivot</th><th>Length (u)</th></tr></thead><tbody id="segmentTable"></tbody></table></div>
+    <p class="caption">Length is the polyline length over each segment's owned links. Shared pivot points do not double-count a link.</p>
+    <div class="work-summary"><output id="segmentDecision">—</output><p id="segmentDecisionDetail">Select a candidate to examine its incoming reference and accumulated constraints.</p></div><div class="constraint-tests" aria-label="Compare latest and cumulative constraints"><div><span>Latest wedge alone</span><output id="segmentLocal">—</output></div><div><span>All retained constraints</span><output id="segmentCumulative">—</output></div></div>
+   </div>
+  </div>
+  <div class="metrics">
+   <div class="metric"><span class="label">FANs</span><output id="segmentCount">—</output><p>Computed from independent points</p></div>
+   <div class="metric"><span class="label">Source runs</span><output id="segmentRuns">—</output><p>Separated by explicit break</p></div>
+   <div class="metric"><span class="label">Independent observations</span><output id="segmentOwned">—</output><p>Exclusive ownership across segments</p></div>
+   <div class="metric"><span class="label">Generated display points</span><output id="segmentGenerated">—</output><p>Do not change grouping or evidence count</p></div>
+  </div>
+  <p class="lab-note">This lab uses the incoming secant as the motion reference and a user-selected synthetic acceleration bound. The production scoring path may instead use a supported, time-windowed mean velocity; it also applies evidence gates and subsequent constrained refinement. This illustrates the raw grouping geometry, not private tuning rules, scientific scoring, or behavior classification. The wedge is a grouping criterion, not proof that a full continuous trajectory is physically feasible.</p>
+ </div>
+ <details class="algorithm-note"><summary><span><span class="algorithm-title">Want to see the algorithm?</span><span class="algorithm-description">Cumulative forward-cone grouping with exclusive support.</span></span><span class="algorithm-toggle" aria-hidden="true"></span></summary>
+  <div class="algorithm-body"><p>A directional wedge is centered on the prior supported velocity. If the incoming speed is nonzero, its half-angle is β = atan2(aₙ Δt / 2, |v|), where aₙ is a chosen normal-acceleration bound and Δt is the outgoing interval. The geometric constraint is expressed as three forward half-planes, tested in the common calibrated coordinate plane.</p>
+   <pre class="algorithm-code"><code><span class="keyword">for each</span> contiguous run of supported observations:
+    start a segment
+    active_constraints = empty
+
+    <span class="keyword">for each</span> successive candidate point:
+        v = supported incoming velocity at prior point
+        dt = candidate.time − prior.time
+
+        <span class="keyword">if</span> v has nonzero magnitude:
+            β = atan2(normal_acceleration_bound * dt / 2, |v|)
+            active_constraints += forward_wedge(prior, v, β)
+
+        <span class="keyword">if</span> candidate lies outside any active constraint:
+            start new segment with prior as shared pivot
+            clear active constraints
+
+        assign candidate to its single owning segment
+
+    preserve source time, owned points and shared pivots
+
+<span class="comment"># Generated samples never add independent support.</span></code></pre>
+   <p class="algorithm-caption">This is architectural pseudocode. Actual eligible-run construction, calibration, velocity averaging, refinement and scoring gates have additional checks. In particular, the first link of a run has no incoming motion reference; it adds no directional wedge.</p>
+  </div>
+ </details>
+</section>
+
+<section id="descriptors">
+ <p class="eyebrow">04 · Geometric descriptors</p><h2>Geometry gives us a vocabulary for movement.</h2>
+ <p class="section-lead">The coherent FANs form a representation that can be inspected, summarized and compared. They are not, by themselves, classifications of intent.</p>
+ <div class="engineering-story">
+  <article class="engineering-topic"><div><h3>From positions to path measures</h3><p>Within a supported segment, distance traveled, elapsed duration, net displacement, direction, turning and curvature can describe the geometry. A directness ratio compares endpoint displacement with path length; it says something about geometric efficiency, not whether the object had a specific goal in mind.</p><p>Measures must retain their units, time support and assumptions. A missing derivative is not a zero derivative. A short movement with dense sampling is not automatically more significant than an equally supported movement at a lower sample rate.</p></div><aside class="side-note"><strong>Example descriptor</strong><p>Directness = endpoint distance / path length. It is only defined for nonzero path length and a contiguous trace. The same value can describe very different movements.</p></aside></article>
+  <article class="engineering-topic"><div><h3>Weight evidence by physical support</h3><p>Counting samples can overemphasize a densely sampled part of a trace. Where an attribute represents an interval, use the supported elapsed duration as its weight. Aggregate numerator and denominator separately, and do not give reconstructed samples additional independent weight. Keep geometric estimates, credibility and support coverage distinct.</p><p>The original architecture preserves exclusive interval ownership so a shared pivot cannot double-count evidence. Refined geometric segments can be evaluated against later spatial and sequential measures without altering the source measurements or creating new independent observations.</p></div><aside class="side-note"><strong>A supported duration</strong><p>Weighted mean = Σ(value × supported duration) / Σ(supported duration). Undefined inputs contribute neither numerator nor denominator.</p></aside></article>
+ </div>
+ <div class="lab" id="descriptor-lab">
+  <div class="lab-heading"><div><h3>Evidence weighting laboratory</h3><p>Two supported intervals describe two different speeds. Change the number of observations and see how a sample-count mean differs from an elapsed-time mean.</p></div><span class="pill">Computed comparison</span></div>
+  <div class="controls">
+   <div class="field"><label for="sampleSlow">Samples in slow interval <output id="sampleSlowValue">4</output></label><input id="sampleSlow" type="range" min="1" max="24" step="1" value="4"></div>
+   <div class="field"><label for="sampleFast">Samples in fast interval <output id="sampleFastValue">12</output></label><input id="sampleFast" type="range" min="1" max="24" step="1" value="12"></div>
+   <label class="toggle"><input type="checkbox" id="missingFast"> Fast interval unsupported</label>
+  </div>
+  <div class="lab-body grid2">
+   <figure><div class="figure-label">Two equal-duration intervals <span class="figure-sub">Synthetic speed is constant within each interval; dots mark sample positions in time</span></div><div class="viz-frame"><canvas id="weightTimeline" width="670" height="335" aria-label="Two intervals with unequal sample density and supported speed values"></canvas></div></figure>
+   <figure><div class="figure-label">Aggregation result <span class="figure-sub">Both methods exclude unavailable values</span></div><div class="viz-frame"><canvas id="weightChart" width="670" height="335" aria-label="Sample-count mean versus elapsed-time-weighted mean"></canvas></div></figure>
+  </div>
+  <div class="metrics">
+   <div class="metric"><span class="label">Count-weighted mean</span><output id="countMean">—</output><p>Weight by available samples</p></div>
+   <div class="metric"><span class="label">Elapsed-time mean</span><output id="timeMean">—</output><p>Weight by supported interval duration</p></div>
+   <div class="metric"><span class="label">Supported duration</span><output id="supportDuration">—</output><p>Unavailable interval contributes zero time</p></div>
+   <div class="metric"><span class="label">Support fraction</span><output id="supportFraction">—</output><p>Not a confidence probability</p></div>
+  </div>
+  <p class="lab-note">This is an illustrative pair of piecewise-constant speeds, not a sampled research trace. The elapsed-time mean remains invariant to the number of samples because the two underlying durations and their supported values are fixed. Sampling an actual changing signal at different rates can change the observations and their supported interval estimates; equal output is not guaranteed.</p>
+ </div>
+ <p class="hint"><strong>Scope:</strong> the architecture is a mathematical foundation for motion analysis. Its bounds, environment model and evidence rules must be adapted and validated for the intended subject and application. No generated trajectories here constitute independent observations, and no geometric descriptor establishes a person's or animal's thoughts.</p>
+</section>
+<section id="scoring">
+ <p class="eyebrow">05 · Geometric scoring</p><h2>The same destination does not imply the same behavior.</h2>
+ <p class="section-lead">Two subjects can start in the same place, finish at the same point and take the same amount of time, yet move in substantially different ways. Scoring only the final position, total distance or average speed cannot distinguish all of those differences.</p>
+ <div class="article-intro">
+  <p>This is where the FAN representation becomes particularly useful. A FAN has a start, an end, a direction, a supported duration, a path length and evidence of its own. Instead of treating every video frame as a separate behavioral event, <strong>evaluate each movement primitive in relation to the geometry of the environment.</strong> Then accumulate the evidence across the ordered sequence.</p>
+  <p>The reference geometry is registered to the calibrated scene. It can describe a known spatial objective, a point of interest, an interaction zone or an ordered arrangement of regions. The reference is supplied by the application; the algorithm does not infer an objective or a subject's intentions from the score.</p>
+ </div>
+ <div class="method-story">
+  <article class="method-step"><div class="explanation"><h3>Navigation: does the movement align with a useful direction?</h3>
+   <p>For a segment starting at <strong>s</strong> and ending at <strong>e</strong>, form its displacement vector <strong>v = e − s</strong> and the local reference vector <strong>g = target − s</strong>. Project the displacement onto the direction of the reference. The signed forward component tells us whether the movement is toward or away from it; the perpendicular component indicates lateral deviation.</p>
+   <p>These are inputs to a directional corridor score. Moving away from the reference is not forward progress. A movement that passes to the side of the reference or beyond it can receive less geometric credit. The production architecture uses a calibrated response rather than this laboratory's deliberately simple constant-width corridor.</p></div>
+   <aside class="experiment-link"><strong>Change the reference, not the trace</strong>Move the reference target. The recorded path and segmentation remain unchanged, while the projected geometry and navigation scores change.</aside></article>
+  <article class="method-step"><div class="explanation"><h3>Exposure: how does the movement relate to a region of interest?</h3>
+   <p>Directional alignment alone misses an important distinction. A movement can be pointed toward the reference but still be far away; another can occur nearby without approaching it. A spatial proximity response, modulated by direction, provides a complementary measure of exposure to the reference region.</p>
+   <p>The architecture keeps navigation and target-related exposure as separate accumulators. The former is weighted by supported path length; the latter uses supported elapsed time and a bounded accumulation. This prevents a densely sampled trace, or a large set of reconstructed points, from receiving extra independent credit simply because it has more rows.</p></div>
+   <aside class="experiment-link"><strong>Compare two kinds of evidence</strong>Look at the lateral corridor score and the endpoint exposure score separately. One describes the direction and geometry of a movement; the other describes its relation to a location.</aside></article>
+  <article class="method-step"><div class="explanation"><h3>Spatial encounters: score what actually intersects the environment</h3>
+   <p>Environmental measurements should be made against the geometry of the supported trajectory, not simply against sampled positions. A segment can cross a region between sampling instants, even when neither endpoint is inside. Line–region intersection identifies the portion of that supported link inside the region. Contact order and consecutive encounters can describe an ordered exploration pattern.</p>
+   <p>A source break or rejected segment does not create a link across missing evidence. An extrapolated heading toward a region is different from an observed geometric intersection. The system retains these distinctions for downstream analysis instead of folding them into a single opaque number.</p></div>
+   <aside class="experiment-link"><strong>Inspect the reference region</strong>The laboratory computes supported polyline length within its circular reference region using line–circle intersection. It is a geometric estimate between anchors, not proof of uninterrupted occupancy.</aside></article>
+ </div>
+ <div class="lab" id="scoring-lab">
+  <div class="lab-heading"><div><h3>FAN geometric scoring laboratory</h3><p>All paths share a start, destination and 13-second recording duration. Change the movement pattern, register a reference target and inspect individual movement primitives.</p></div><span class="pill">Computed illustrative scores</span></div>
+  <div class="controls score-controls">
+   <div class="select-field"><label for="scorePattern">Movement pattern</label><select id="scorePattern"><option value="direct">Direct approach</option><option value="detour" selected>Wide detour</option><option value="reverse">Approach, reverse, return</option></select></div>
+   <div class="field"><label for="scoreTargetX">Reference x <output id="scoreTargetXValue">9.0 u</output></label><input id="scoreTargetX" type="range" min="1" max="9.5" step=".5" value="9"></div>
+   <div class="field"><label for="scoreTargetY">Reference y <output id="scoreTargetYValue">4.0 u</output></label><input id="scoreTargetY" type="range" min="1" max="8" step=".5" value="4"></div>
+   <div class="field"><label for="scoreWidth">Corridor half-width <output id="scoreWidthValue">1.5 u</output></label><input id="scoreWidth" type="range" min=".5" max="3" step=".25" value="1.5"></div>
+   <div class="field"><label for="scoreRadius">Exposure radius <output id="scoreRadiusValue">3.0 u</output></label><input id="scoreRadius" type="range" min="1" max="4" step=".25" value="3"></div>
+   <div class="select-field"><label for="scoreSegment">Inspect segment</label><select id="scoreSegment"></select></div>
+   <label class="toggle score-exclude"><input type="checkbox" id="scoreExclude"> Withhold selected segment's evidence</label>
+  </div>
+  <div class="lab-body score-layout">
+   <div>
+    <figure><div class="figure-label">Movement relative to the reference <span class="figure-sub">Selected directional corridor, reference radius and endpoint projection</span></div><div class="viz-frame"><canvas id="scoreMap" width="740" height="560" aria-label="Computed geometric segments, reference point and radius, selected segment and its directional corridor"></canvas></div></figure>
+    <div class="legend"><span><i class="swatch" style="background:#c7dfd2"></i>Selected segment's corridor</span><span><i class="swatch" style="background:#e1d7ba"></i>Reference radius</span><span><i class="swatch" style="background:#a97842"></i>Projected lateral deviation</span><span><i class="swatch" style="background:#b8bcb8"></i>Withheld evidence</span></div>
+    <p class="hint" id="scoreStatus" role="status">Computing geometric evidence…</p>
+   </div>
+   <div class="score-detail">
+    <h3>Selected segment</h3>
+    <p class="small">The chord describes the segment's net direction; the underlying polyline preserves its supported path length.</p>
+    <dl class="score-values">
+     <div><dt>Signed forward alignment</dt><dd><output id="scoreAlignment">—</output></dd></div>
+     <div><dt>Forward displacement</dt><dd><output id="scoreForward">—</output></dd></div>
+     <div><dt>Lateral displacement</dt><dd><output id="scoreLateral">—</output></dd></div>
+     <div><dt>Endpoint distance to reference</dt><dd><output id="scoreDistance">—</output></dd></div>
+     <div><dt>Path length / elapsed time</dt><dd><output id="scoreSpan">—</output></dd></div>
+    </dl>
+    <div class="score-bars">
+      <div class="work-row-label"><strong>Corridor score</strong><output id="scoreLocalNav">—</output></div><div class="score-track"><span id="scoreLocalNavBar" style="background:#347c68"></span></div>
+      <div class="work-row-label"><strong>Endpoint exposure score</strong><output id="scoreLocalExp">—</output></div><div class="score-track"><span id="scoreLocalExpBar" style="background:#b48349"></span></div>
+    </div>
+    <p class="score-contact"><strong>All retained path inside reference radius:</strong> <output id="scoreContact">—</output></p>
+    <p class="caption">A withheld segment remains visible for inspection but contributes no path, time or score.</p>
+   </div>
+  </div>
+  <div class="lab-body score-compare">
+   <div class="figure-label">Same start, destination and elapsed time — different geometric evidence <span class="figure-sub">All three complete patterns evaluated against the current reference and response settings; no evidence withheld in this comparison.</span></div>
+   <div class="table-scroll"><table><thead><tr><th>Movement pattern</th><th>Segments</th><th>Path (u)</th><th>Navigation</th><th>Exposure</th><th>Composite</th></tr></thead><tbody id="scoreCompare"></tbody></table></div>
+  </div>
+  <div class="lab-body score-evidence">
+    <div><div class="figure-label">Contribution by movement primitive <span class="figure-sub">Scores and exclusive support for every segment</span></div><div class="table-scroll"><table><thead><tr><th>Segment</th><th>Path (u)</th><th>Time (s)</th><th>Corridor</th><th>Exposure</th><th>Nav. contribution</th><th>Exp. contribution</th></tr></thead><tbody id="scoreRows"></tbody></table></div><p class="caption">Navigation contributions sum using retained path fractions; exposure contributions sum using retained time fractions. Missing evidence is excluded from both denominators. Coverage is reported separately.</p></div>
+    <figure><div class="figure-label">Accumulated evidence <span class="figure-sub">Chronological sums of weighted contributions</span></div><div class="viz-frame"><canvas id="scoreAccum" width="670" height="340" aria-label="Cumulative navigation and exposure evidence in source time"></canvas></div><div class="legend"><span><i class="swatch" style="background:#347c68"></i>Navigation</span><span><i class="swatch" style="background:#b48349"></i>Exposure</span></div></figure>
+  </div>
+  <div class="metrics">
+   <div class="metric"><span class="label">Navigation</span><output id="scoreNavTotal">—</output><p>Path-weighted corridor alignment</p></div>
+   <div class="metric"><span class="label">Exposure</span><output id="scoreExpTotal">—</output><p>Time-weighted endpoint response</p></div>
+   <div class="metric"><span class="label">Illustrative composite</span><output id="scoreComposite">—</output><p>Equal-weight blend for this lab only</p></div>
+   <div class="metric"><span class="label">Time coverage</span><output id="scoreCoverage">—</output><p>Retained duration / source duration</p></div>
+  </div>
+  <p class="lab-note">The independent synthetic points are grouped using the raw directional-wedge algorithm above, with a fixed illustrative normal acceleration bound and one-second intervals. The scores are transparent educational functions, not the original scoring kernels, trained parameters or validated clinical metrics. Endpoint exposure is a segment-level, time-weighted response, not a measured dwell time. A high numerical score establishes geometric agreement with a chosen reference, not intent, cognition or diagnostic status.</p>
+ </div>
+ <details class="algorithm-note"><summary><span><span class="algorithm-title">Want to see the scoring mathematics?</span><span class="algorithm-description">Directional projections, spatial response and support-weighted accumulation.</span></span><span class="algorithm-toggle" aria-hidden="true"></span></summary>
+  <div class="algorithm-body">
+   <p>Here is the complete illustrative scoring rule used by this lab. It is intentionally simpler than the production scoring system. Let W be the corridor half-width, R the exposure radius, d the start-to-reference distance and θ the angle between the movement chord and the reference direction. A zero-length reference or chord has no signed alignment; the laboratory uses a zero forward directional factor in that case.</p>
+   <pre class="algorithm-code"><code><span class="comment"># Segment geometry</span>
+v = endpoint − start
+g = reference − start
+u = g / |g|                                   <span class="comment"># when |g| &gt; 0</span>
+forward = dot(v, u)
+lateral = |cross(v, u)|
+cosine = forward / |v|                        <span class="comment"># when |v| &gt; 0</span>
+overshoot = max(0, forward − |g|)
+
+<span class="comment"># Simple educational responses (not production functions)</span>
+direction = max(0, cosine)                    <span class="comment"># 0 if undefined</span>
+corridor = direction × max(0, 1 − lateral/W)
+                     × max(0, 1 − overshoot/W)
+proximity = max(0, 1 − |endpoint − reference|/R)
+exposure = proximity × (0.5 + 0.5 × direction)
+
+<span class="comment"># Accumulate only admissible motion segments</span>
+Navigation = Σ(corridor × segment_path_length) / Σ(segment_path_length)
+Exposure   = Σ(exposure × supported_duration) / Σ(supported_duration)
+Composite  = (Navigation + Exposure) / 2
+Coverage   = Σ(supported_duration) / source_duration</code></pre>
+   <p class="algorithm-caption">The production scorer uses separately parameterized corridor, angular and location responses and a bounded exposure accumulator. It can also evaluate region intersections and ordered encounters over retained runs. The lab uses a linear response and equal composite weights solely to expose the mechanism. If all evidence is withheld, no score is defined. If retained motion has zero total path length, there is no movement-based navigation score.</p>
+  </div>
+ </details>
+ <div class="reading-note"><strong>Why this representation matters.</strong> The score is inspectable at the level of individual movements: which geometry was evaluated, which reference it was evaluated against, how much evidence the movement contributes, and whether it was admitted at all. A behavioral classifier can then work with a sequence of meaningful geometric events rather than an undifferentiated cloud of frame coordinates. This makes it possible to explain geometric contributions, but does not by itself validate a classification or establish a cognitive state.</div>
+</section>
+<section id="vectors">
+ <p class="eyebrow">06 · Vector representations and conceptual ontology</p>
+ <h2>Can mathematics give us a grammar for movement?</h2>
+ <p class="section-lead">FANs give us the words of a movement vocabulary. Vectors give those words numerical meaning. Geometry and sequence give us the relationships needed to distinguish one concept of movement from another.</p>
+ <div class="article-intro">
+  <p>Consider how we describe a movement in ordinary language: it was fast, direct, toward an object, followed by a reversal, close to a region of interest, or part of an ordered exploration. Those are not different coordinate systems for the same thing. They are different <em>dimensions of meaning</em>. A definition of behavior becomes more useful when it is clear which dimensions describe it, how those dimensions are measured, and how their relationships change over time.</p>
+  <p>A vector is a disciplined way to express a multidimensional concept. Instead of attempting to assign every observation a single score or qualitative label, represent a movement by an ordered collection of numerical attributes. A single FAN is a natural unit for doing this. A series of FANs can then be represented as a sequence of vectors, pooled into measurements over supported intervals, or related to neighboring movements. The result is the basis of a mathematical grammar: elementary units, well-defined attributes, and rules for composition and comparison.</p>
+  <p>The <strong>ontology</strong> is the human-defined set of concepts, their operational definitions and their relationships. The vector representations provide evidence for deciding whether a movement belongs to those concepts. They do not create a semantic ontology merely by existing in a high-dimensional space. That distinction was fundamental to our approach.</p>
+ </div>
+ <div class="grammar-grid">
+  <article><span class="grammar-kicker">Unit</span><h3>FAN</h3><p>A physically coherent movement primitive with exclusive source support.</p><code>FAN₁, FAN₂, …, FANₙ</code></article>
+  <article><span class="grammar-kicker">Attributes</span><h3>Feature vector</h3><p>Measured or derived quantities expressing movement geometry and environmental relationships.</p><code>xᵢ = [xᵢ₁, xᵢ₂, …, xᵢd]</code></article>
+  <article><span class="grammar-kicker">Relationships</span><h3>Sequence and context</h3><p>Order, change of direction, proximity, transitions and supported encounters.</p><code>(x₁, x₂, …, xₙ)</code></article>
+  <article><span class="grammar-kicker">Concepts</span><h3>Ontology</h3><p>Operationally defined movement classes; their relationships, evidence and ambiguity.</p><code>evidence → candidate concepts</code></article>
+ </div>
+ <div class="method-story">
+  <article class="method-step"><div class="explanation"><h3>From a geometric vector to a semantic feature vector</h3>
+    <p>We first need to distinguish two uses of the word vector. A physical displacement is a two-dimensional vector in the calibrated plane. Its components have spatial units and its direction has physical meaning. A <em>feature vector</em> can contain much more: displacement magnitude, direction, distance to a reference, direction from the endpoint to the reference, accumulated path length, and other attributes.</p>
+    <p>One of our early experimental representations used those five geometric characteristics. With a common calibrated scene scale S, movement chord magnitude m, movement bearing θ, endpoint-to-reference distance d and bearing φ, and supported polyline length L, the characteristics become seven numerical channels when directions are encoded circularly:</p>
+    <div class="vector-formula"><span class="formula-label">Illustrative notation for the early geometric representation</span><code>x = [ m/S, cos θ, sin θ, d/S, cos φ, sin φ, L/S ]</code><span>Magnitude and length become dimensionless; each angle is expressed as a pair.</span></div>
+    <p>Why use sine and cosine? Angles just below and above a full rotation should be very close to each other, not separated by almost 360 degrees. Circular encoding respects that property. A direction is unavailable when its underlying vector is zero; it should carry an explicit validity mask, not be confused with a genuine zero-degree direction. Source support, credibility and provenance are retained separately rather than casually treated as semantic features.</p></div>
+    <aside class="experiment-link"><strong>The mathematical consequence</strong>Once the components are consistently defined, we can compare vectors with distances and dot products, examine covariance, transform their coordinate basis and learn higher-dimensional representations. The scales and the validity of the components determine what those operations actually mean.</aside></article>
+  <article class="method-step"><div class="explanation"><h3>Choosing dimensions is a design problem, not a formatting problem</h3>
+    <p>A low-dimensional representation may discard exactly the property needed to distinguish two behaviors. A large representation can include redundant measurements or irrelevant factors that dominate distance and similarity. For example, absolute heading might identify where a recording was oriented rather than how the subject moved relative to a reference. Ordinal position might encode how far into a recording a movement occurred instead of the movement's meaning.</p>
+    <p>We experimented with absolute and reference-relative coordinates, directional projections, spatial fields, progress efficiency, radial and tangential motion, proximity, and sequence context. We tested transforms and normalization rather than assuming every component should receive equal importance. These were alternative experimental feature families, not all simultaneous inputs to the final scorer. What we wanted was a representation where geometrically meaningful differences were exposed and irrelevant differences did not dominate.</p></div>
+    <aside class="experiment-link"><strong>Let the geometry do the work.</strong> Two identical movement shapes observed in different reference orientations may represent the same concept if the application is concerned with relative motion. A shifted spatial reference may be essential evidence in a different application. Invariance must be chosen, justified and tested.</aside></article>
+  <article class="method-step"><div class="explanation"><h3>Context changes the meaning of a movement</h3>
+    <p>A single FAN pointing toward a reference might be part of a direct approach, a correction after earlier movement away, or one fragment of an extended exploration. Those concepts cannot always be distinguished using an isolated FAN's endpoint. They require evidence from the preceding and following sequence.</p>
+    <p>For that reason, we examined alternatives ranging from explicit measures over ordered movement and spatial encounters to contextual representations learned from sequences of FAN vectors. Aggregation without order can conceal a reversal; preserving a sequence allows the position of that reversal in the movement history to remain available. A source discontinuity remains a discontinuity, even if surrounding vectors are similar.</p></div>
+    <aside class="experiment-link"><strong>Compare early and late reversals.</strong> In the feature-space laboratory below, paired trajectories have the same endpoints and the same selected order-free geometric measurements. They differ in when the reversal occurs. Add temporal features and see whether the representation exposes the distinction.</aside></article>
+ </div>
+
+ <div class="ontology-example">
+  <h3>What does it mean to define a movement concept mathematically?</h3>
+  <p>Imagine a simple ontology of reference-reaching movements. The broad concept is an approach toward a registered objective. More specific concepts distinguish whether motion remained direct, deviated laterally, or reversed and later recovered. All can share a completed endpoint. The meaningful differences lie in the dimensions and the order of evidence.</p>
+  <div class="ontology-concepts">
+   <div><strong>Direct approach</strong><p>Forward progress with little transverse or backward motion. Evidence: direction, straightness, and reference relationship.</p></div>
+   <div><strong>Detour</strong><p>Substantial transverse movement before returning toward the reference. Evidence: lateral geometry and ordered approach.</p></div>
+   <div><strong>Reversal and correction</strong><p>A movement away from the reference followed by renewed forward progress. Evidence: the change in directional sign and its temporal order.</p></div>
+  </div>
+  <p style="margin-top:14px">These concepts can be related as parent and child categories, expressed through multiple attributes rather than one threshold, and compared using explicit evidence predicates. For example, a reversal concept depends on an ordered relationship that a permutation-invariant aggregate cannot express:</p>
+  <div class="concept-code">movement_sequence = (FAN₁, FAN₂, …, FANₙ)
+reversal_then_recovery = backward(FANᵢ) AND forward(FANⱼ), i &lt; j
+concept_evidence = [geometry, spatial_relationships, sequence, support]</div>
+  <p class="concept-foot">These are simplified examples, not the original research taxonomy or acceptance thresholds. In an operational ontology, each concept requires explicit measurable criteria, relationships to other concepts, and a treatment of ambiguity and insufficient support.</p>
+ </div>
+ <div class="vector-math-grid">
+  <article><h3>PCA — what dimensions vary together?</h3><p>Center the feature vectors, optionally scale the components, and eigendecompose their covariance matrix. Principal components are orthogonal directions of maximum remaining variance. Projecting onto two axes gives a view of a potentially much larger space.</p><code>Σ = ZᵀZ / (n−1)<br>Σqⱼ = λⱼqⱼ<br>pᵢⱼ = zᵢᵀqⱼ</code><p>High variance is not necessarily scientifically useful. The leading component may represent a nuisance factor, and meaningful distinctions may lie in lower-variance dimensions.</p></article>
+  <article><h3>Clustering — which observations are similar?</h3><p>Clustering operates on a defined representation and distance metric. K-means, for example, partitions vectors to minimize the sum of squared distances to cluster centroids. Reweighting dimensions or changing the representation can change the resulting groups.</p><code>min Σᵢ ||zᵢ − μc(i)||²</code><p>A cluster is an anonymous geometric grouping, not a verified class or a diagnosis. Interpret clusters against the source trajectories; test stability, coverage, and generalization before assigning semantic labels.</p></article>
+  <article><h3>Learned embeddings — what does context add?</h3><p>Language models use vectors to represent tokens and transform them using context. A related idea can be applied to ordered numerical movement attributes: project each FAN vector into a learned space, then use contextual attention to incorporate information from other FANs.</p><code>eᵢ = W xᵢ + b<br>attention(Q,K,V) = softmax(QKᵀ/√d) V</code><p>We experimented with masked attribute reconstruction as a self-supervised learning objective and examined contextual embeddings against direct geometric baselines. The analogy is computational; it does not turn FANs into literal words or constitute inference of a subject's thoughts.</p></article>
+ </div>
+
+ <div class="lab" id="vector-lab">
+  <div class="lab-heading"><div><h3>Feature-space laboratory</h3><p>Forty synthetic trajectories share the same start, endpoint and 24-second elapsed time. Compare alternative mathematical descriptions of those same movements, then inspect PCA and clustering.</p></div><span class="pill">Calculated PCA &amp; k-means</span></div>
+  <div class="controls vector-controls">
+   <div class="select-field"><label for="vectorFamily">Feature representation</label><select id="vectorFamily"><option value="endpoint">Endpoints + elapsed time</option><option value="geometry">Pooled FAN geometry</option><option value="context" selected>FAN geometry + context</option></select></div>
+   <div class="select-field"><label for="vectorExample">Inspect synthetic movement</label><select id="vectorExample"></select></div>
+   <div class="select-field"><label for="vectorFan">Inspect FAN</label><select id="vectorFan"></select></div>
+   <div class="select-field"><label for="vectorColor">Color feature-space points</label><select id="vectorColor"><option value="families">Known synthetic families</option><option value="clusters">Unsupervised clusters</option></select></div>
+   <div class="field"><label for="vectorK">Requested clusters <output id="vectorKValue">4</output></label><input id="vectorK" type="range" min="2" max="6" value="4"></div>
+   <label class="toggle"><input type="checkbox" id="vectorStandardize" checked> Standardize feature scales</label>
+  </div>
+  <div class="lab-body vector-main">
+   <div>
+    <figure><div class="figure-label">Selected movement and FAN sequence <span class="figure-sub">Colored FANs; selected FAN has a highlighted chord</span></div><div class="viz-frame"><canvas id="vectorTrace" width="670" height="435" aria-label="Selected synthetic trajectory with colored movement FANs"></canvas></div></figure>
+    <p class="figure-sub vector-caption" id="vectorTraceCaption">—</p>
+    <div class="vector-readout"><h3>One FAN, five geometric characteristics</h3><p class="small">Inspect a numerical representation of the selected FAN, using a synthetic common spatial scale of 8 u.</p><div id="vectorPrimitive" class="vector-chip-grid" aria-live="polite"></div><p id="vectorPrimitiveNote" class="caption"></p></div>
+   </div>
+   <div>
+    <figure><div class="figure-label">PCA feature space <span class="figure-sub">Each point is a complete synthetic movement, not a frame or a FAN.</span></div><div class="viz-frame"><canvas id="vectorPca" width="670" height="435" aria-label="Scatter plot of actual first and second principal components of synthetic movement feature vectors"></canvas></div></figure>
+    <div class="legend vector-legend" id="vectorLegend"></div>
+    <p class="hint" id="vectorStatus" role="status">Computing feature space…</p>
+    <p class="caption">K-means operates in the full selected transformed feature space, not just the displayed two-dimensional PCA projection. Source-family colors are known from synthetic generation and are not inputs to clustering.</p>
+   </div>
+  </div>
+  <div class="lab-body vector-pair-panel">
+   <figure><div class="figure-label">The matched reversal pair in source time <span class="figure-sub">Both movements have matched order-free geometry; one reverses early and the other late.</span></div><div class="viz-frame"><canvas id="vectorPairTimeline" width="670" height="310" aria-label="Two synthetic reversal trajectories plotted as forward position versus time"></canvas></div><div class="legend"><span><i class="swatch" style="background:#6b83ad"></i>Early reversal</span><span><i class="swatch" style="background:#956f97"></i>Late reversal</span></div></figure>
+   <div class="vector-pair-summary"><h3>Information discarded by pooling</h3><p id="vectorPairDesc">—</p><div class="pair-metrics"><div><span>Early reversal · first half</span><output id="vectorEarlyFirst">—</output></div><div><span>Early reversal · second half</span><output id="vectorEarlySecond">—</output></div><div><span>Late reversal · first half</span><output id="vectorLateFirst">—</output></div><div><span>Late reversal · second half</span><output id="vectorLateSecond">—</output></div></div><p>Values are backward displacement divided by supported path length within the respective half. Pooling the two halves discards their distinction.</p></div>
+  </div>
+  <div class="lab-body vector-evidence">
+   <div><div class="figure-label">Selected movement's feature vector <span class="figure-sub">Physical/derived values before centering or scaling.</span></div><div class="table-scroll"><table><thead><tr><th>Dimension</th><th>Value</th><th>Meaning</th></tr></thead><tbody id="vectorFeatures"></tbody></table></div></div>
+   <div><div class="figure-label">Principal-component spectrum <span class="figure-sub">Fraction of variance explained by each computed axis.</span></div><div class="viz-frame"><canvas id="vectorSpectrum" width="670" height="300" aria-label="Bar chart of variance explained by each principal component"></canvas></div><p class="caption" id="vectorLoadings">—</p></div>
+  </div>
+  <div class="lab-body vector-compare">
+    <div><div class="figure-label">Synthetic families vs. discovered clusters <span class="figure-sub">Count of movements from each known generator in each anonymous cluster. Labels are not learned or used by k-means.</span></div><div class="table-scroll"><table><thead id="vectorClusterHead"></thead><tbody id="vectorClusterRows"></tbody></table></div><p class="caption" id="vectorClusterNote">—</p></div>
+  </div>
+  <div class="metrics">
+   <div class="metric"><span class="label">Vector dimensions</span><output id="vectorDimensions">—</output><p>Selected mathematical description</p></div>
+   <div class="metric"><span class="label">PC1 + PC2</span><output id="vectorVariance">—</output><p>Variance represented in the plot</p></div>
+   <div class="metric"><span class="label">Nonempty clusters</span><output id="vectorFound">—</output><p>Anonymous unsupervised groups</p></div>
+   <div class="metric"><span class="label">Paired reversal distance</span><output id="vectorPair">—</output><p>Same variant, early vs. late, full space</p></div>
+  </div>
+  <p class="lab-note">All 40 trajectories are deterministic synthetic fixtures with independently supported points at one-second intervals. The geometry family pools exclusive FAN links without order; the context family adds the illustrative geometric scores above and backward-motion measures from the first and second halves of the trace. The early and late reversal pair uses mirrored, reversed edge order, preserving these selected unordered geometric descriptors. PCA and k-means are fit to this synthetic demonstration set, not to research recordings; this is an in-sample representation experiment, not a test of model accuracy. The feature families and numbers are illustrative and not the final production vector or classifier.</p>
+ </div>
+ <details class="algorithm-note"><summary><span><span class="algorithm-title">Want to see how the feature-space experiment works?</span><span class="algorithm-description">Feature extraction, scaling, covariance and full-space clustering.</span></span><span class="algorithm-toggle" aria-hidden="true"></span></summary>
+  <div class="algorithm-body">
+   <p>All variants have identical timestamps and endpoints. The pooled dimensions are derived from exclusive polyline links of the independently generated FANs. The direction basis for this lab is the common start-to-reference direction. Backward displacement is the negative forward component, not a count of frames.</p>
+   <pre class="algorithm-code"><code><span class="comment"># Assemble a vector from supported FAN geometry</span>
+L = Σ||edge displacement||
+straightness = ||end − start|| / L
+backward_share = Σmax(0, −dot(edge, forward_axis)) / L
+transverse_share = Σ|cross(edge, forward_axis)| / L
+
+pooled = [L, straightness, backward_share, transverse_share]
+context = pooled + [navigation, exposure,
+                    early_backward_share, late_backward_share]
+
+<span class="comment"># PCA and clustering (synthetic set only)</span>
+X = selected feature vectors
+Z = center(X)                       <span class="comment"># or standardize each nonconstant dimension</span>
+Σ = transpose(Z) × Z / (n − 1)
+Q, λ = eigenvectors_and_eigenvalues(Σ)  <span class="comment"># sorted by decreasing variance</span>
+plot = Z × Q[:, first_two]
+clusters = k_means(Z, requested_k)    <span class="comment"># uses all selected dimensions</span></code></pre>
+   <p class="algorithm-caption">Half-sequence backward shares use path length in the respective half as the denominator. The actual procedure uses an independent symmetric eigensolver and deterministic farthest-first centroid initialization. If the vectors contain no variance, clustering abstains rather than manufacturing separated groups. A group can contain multiple source families; a PCA plot is a view of the data, not independent validation.</p>
+  </div>
+ </details>
+</section>
+
+<section id="experimentation">
+ <p class="eyebrow">07 · Designing the dimensional space</p><h2>The hard part was deciding what the numbers should mean.</h2>
+ <p class="section-lead">The majority of the analytical work was not adding a more powerful classifier. It was investigating which dimensions of geometry and sequence actually describe movement concepts, which measurements are redundant or misleading, and which distinctions survive a change of representation.</p>
+ <div class="article-intro"><p>We treated each representation as a hypothesis about the geometry of behavior. The question was not whether an algorithm could divide a set of vectors into groups. It was whether we had chosen meaningful coordinates in the first place, whether relationships in that space reflected the underlying movements, and whether the resulting representation could support an accurate movement-class decision rather than merely fit the available examples.</p></div>
+ <div class="research-steps">
+  <article><div class="research-stage">01</div><div><h3>Start with explicitly measurable geometry</h3><p>We built a baseline with displacement, supported path length, reference distance and circular direction encodings. This provided an interpretable point of comparison before introducing learned representations. We separated quality metadata and undefined directions from the numerical semantic inputs.</p></div></article>
+  <article><div class="research-stage">02</div><div><h3>Experiment with the basis itself</h3><p>We explored reference-relative fields and relational geometry: movement toward or away from a reference, progress, radial and tangential components and local spatial relationships. We compared ways of scaling and encoding the attributes. A scalar geometric reward and a multidimensional class representation served different purposes; one could not simply replace the other.</p></div></article>
+  <article><div class="research-stage">03</div><div><h3>Compare direct geometry with learned contextual vectors</h3><p>We experimented with continuous FAN-level contextual encoders, using masked reconstruction of known attributes as a training task. We compared learned and untrained representations with direct engineered-feature baselines. Reconstruction quality alone was insufficient; the learned space had to preserve movement distinctions instead of merely encoding location, ordinal position or other shortcuts.</p></div></article>
+  <article><div class="research-stage">04</div><div><h3>Interrogate the dimensional structure</h3><p>PCA spectra, component selection, normalization and adjusted distance metrics exposed how different dimensions influenced the space. We explored cluster counts, stability and alternative dimensional subsets, then inspected the corresponding movements rather than trusting a visually separated scatter plot. Synthetic trajectory challenges helped isolate specific geometrical changes. Ablations tested the consequences of including or excluding ordinal input and alternative goal-relative geometry.</p></div></article>
+  <article><div class="research-stage">05</div><div><h3>Ground classes in an explicit conceptual ontology</h3><p>Exploratory groups and learned features informed the work, but were not substitutes for a definition of a movement class. We developed a compact explicit measurement vocabulary representing spatial contact, proximity, extent, directionally meaningful movement and sequence-related evidence. From these measures, a classifier can evaluate related concepts at multiple levels rather than treat behavior as an arbitrary list of names. Different explanations of the same evidence can be compared, and disagreement or insufficient support can be surfaced.</p></div></article>
+  <article><div class="research-stage">06</div><div><h3>Keep development and validation separate</h3><p>A feature vector, projection or cluster assignment is not in itself validation. Related observations from the same subject are not independent cases. The experimental architecture distinguished development from held-out subjects, compared feature families and baselines, maintained source lineage, and required explicit review of ambiguous or unsupported evidence. Neither exploratory clustering nor an attractive embedding plot establishes a scientifically valid behavioral class.</p></div></article>
+ </div>
+ <div class="reading-note"><strong>The central engineering lesson:</strong> a numerical representation is part of the model, not just an input format. If it discards the evidence that distinguishes two concepts, a more elaborate model cannot reliably recover that information. If it preserves irrelevant or leaked information, a seemingly strong model may be learning the wrong distinction. The quality of the dimensional space, definition of the ontology and evidence of generalization matter together.</div>
+ <div class="grammar-result"><h3>From geometric scoring to semantic classification</h3><p>The mature architecture separates the continuous, reference-relative geometric score from a vector of interpretable spatial and sequential measurements used for classification. That distinction matters: two movements can have similar aggregate scores while belonging to different conceptual classes. A class decision can also disagree with a continuous measure, and neither should silently fill missing evidence. Part III will take this foundation into the classification architecture, evidence arbitration and applied AI.</p></div>
+</section>
+<div class="closing"><p class="eyebrow">Next · Behavioral Analysis &amp; Applied AI</p><h2>Can a mathematical description of motion tell us something about behavior?</h2><p>Part III will explore how the numerical movement grammar is evaluated against a conceptual ontology; how independent classification perspectives, evidence coverage and review support movement-class decisions; and how applied AI makes the resulting descriptions useful.</p><div class="chapter-nav-bottom"><a href="./index.html">← Return to Part I — Motion Capture &amp; Computer Vision</a></div></div>
+</main>
+<footer class="footer"><div class="wrap">Bill Blondin · Computational Science &amp; Applied Research · Mathematical Modeling of Motion</div></footer>
+<noscript><p style="padding:20px;text-align:center">Enable JavaScript to run the interactive laboratories.</p></noscript>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), PI=Math.PI;
+const C={bg:"#f3f6f1",grid:"#dbe4dc",ink:"#2a3733",muted:"#677b71",teal:"#347c68",dark:"#195548",amber:"#b48349",blue:"#7186ac",red:"#a4654d",light:"#c7dfd2"};
+const number=(n,k=1)=>Number.isFinite(n)?n.toFixed(k):"—";
+const show=(id,v)=>{$(id).textContent=v};
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1]],vsub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,k)=>[a[0]*k,a[1]*k],mag=a=>Math.hypot(...a),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0],lerp=(a,b,k)=>vadd(a,mul(vsub(b,a),k));
+const degrees=x=>x*180/PI;
+const get=id=>+$(id).value;
+const canvas=id=>$(id).getContext("2d");
+function paint(c,bg=C.bg){c.fillStyle=bg;c.fillRect(0,0,c.canvas.width,c.canvas.height)}
+function line(c,a,b,color=C.ink,width=1,dash=[]){c.save();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();c.restore()}
+function polyline(c,pts,color,width=2,dash=[]){if(pts.length<2)return;c.save();c.strokeStyle=color;c.lineJoin="round";c.lineCap="round";c.lineWidth=width;c.setLineDash(dash);c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.stroke();c.restore()}
+function circle(c,p,r,fill,stroke=null,width=1){c.save();c.beginPath();c.arc(p[0],p[1],r,0,2*PI);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}c.restore()}
+function txt(c,s,p,color=C.muted,size=14,align="left",weight=400){c.save();c.fillStyle=color;c.textAlign=align;c.font=weight+" "+size+"px -apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif";c.fillText(s,p[0],p[1]);c.restore()}
+function arrow(c,a,b,color=C.teal,w=2.3){const d=vsub(b,a),n=mag(d);if(n<1)return;const u=mul(d,1/n),h=9;line(c,a,b,color,w);line(c,b,vadd(vsub(b,mul(u,h)),mul([-u[1],u[0]],h*.47)),color,w);line(c,b,vsub(vsub(b,mul(u,h)),mul([-u[1],u[0]],h*.47)),color,w)}
+function polygon(c,pts,fill,stroke=null,dash=[]){if(pts.length<3)return;c.save();c.beginPath();c.moveTo(...pts[0]);for(const p of pts.slice(1))c.lineTo(...p);c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=1.8;c.setLineDash(dash);c.stroke()}c.restore()}
+function plane(c,bounds,step=1){
+ const [xmin,xmax,ymin,ymax]=bounds, w=c.canvas.width,h=c.canvas.height, l=51,r=25,t=32,b=42, scale=Math.min((w-l-r)/(xmax-xmin),(h-t-b)/(ymax-ymin)),x0=l+((w-l-r)-(xmax-xmin)*scale)/2,y0=t+((h-t-b)-(ymax-ymin)*scale)/2;
+ const map=p=>[x0+(p[0]-xmin)*scale,y0+(ymax-p[1])*scale];paint(c);
+ const bl=map([xmin,ymin]),tr=map([xmax,ymax]);
+ for(let x=Math.ceil(xmin/step)*step;x<=xmax+1e-8;x+=step){let a=map([x,ymin]),z=map([x,ymax]);line(c,a,z,C.grid);txt(c,number(x,step<1?1:0),[a[0],a[1]+20],C.muted,12,"center")}
+ for(let y=Math.ceil(ymin/step)*step;y<=ymax+1e-8;y+=step){let a=map([xmin,y]),z=map([xmax,y]);line(c,a,z,C.grid);txt(c,number(y,step<1?1:0),[a[0]-9,a[1]+4],C.muted,12,"right")}
+ line(c,bl,[tr[0],bl[1]],"#9eafa4");line(c,bl,[bl[0],tr[1]],"#9eafa4");txt(c,"x (u)",[tr[0],bl[1]+36],C.muted,12,"right");txt(c,"y (u)",[bl[0]-14,tr[1]-9],C.muted,12,"left");return map
+}
+function chart(c,{ymax,xmax,ylabel,xlabel,ticks=4,xTicks=5,formatter=x=>number(x,1)}){
+ paint(c,"#fafbf9");const w=c.canvas.width,h=c.canvas.height,m={l:65,r:27,t:47,b:43},X=x=>m.l+(w-m.l-m.r)*(x/xmax),Y=y=>h-m.b-(h-m.t-m.b)*(y/ymax);txt(c,ylabel,[m.l,25],C.muted,13);
+ for(let i=0;i<=ticks;i++){const y=ymax*i/ticks;line(c,[X(0),Y(y)],[X(xmax),Y(y)],C.grid);txt(c,formatter(y),[m.l-8,Y(y)+4],C.muted,12,"right")}
+ for(let i=0;i<=xTicks;i++){const x=xmax*i/xTicks;txt(c,x.toLocaleString("en-US",{maximumFractionDigits:2}),[X(x),h-m.b+20],C.muted,11,"center")}
+ txt(c,xlabel,[w-m.r,h-7],C.muted,12,"right");return {X,Y,m}
+}
+function hero(){
+ const c=canvas("hero"),w=c.canvas.width,h=c.canvas.height;paint(c,"#213b36");
+ for(let i=0;i<w;i+=29)line(c,[i,0],[i,h],"#324f46");
+ for(let i=0;i<h;i+=29)line(c,[0,i],[w,i],"#324f46");
+ const p=[[57,320],[105,288],[148,245],[191,213],[242,205],[300,188],[353,147],[410,113],[466,105],[535,153]];
+ polyline(c,p.slice(0,4),"#8aba9f",3);
+ const gap=[];for(let i=0;i<=40;i++){let s=i/40;gap.push([191+(410-191)*s,213-100*s-26*Math.sin(PI*s)])}polyline(c,gap,"#e9c98d",2,[6,5]);
+ polyline(c,p.slice(7),"#a6b9dc",3);
+ p.slice(0,4).forEach(x=>circle(c,x,5,"#a9d1b8"));p.slice(7).forEach(x=>circle(c,x,5,"#b0c4e3"));for(let i=5;i<40;i+=5)circle(c,gap[i],3.2,"#213b36","#e9c98d",1.5);
+ circle(c,p[3],10,null,"#e9c98d",2);circle(c,p[7],10,null,"#e9c98d",2);
+ txt(c,"OBSERVED",[45,354],"#a7c7b8",13);txt(c,"MODEL-DERIVED INTERVAL",[229,152],"#e9c98d",13);txt(c,"OBSERVED",[452,187],"#b0c4e3",13);txt(c,"SYNTHETIC MOTION",[18,26],"#b6c9c1",12)
+}
+const pathTime=Array.from({length:11},(_,i)=>[.65+.85*i,2.2+.92*Math.sin(i*.56)+.22*Math.sin(i*1.11)]);
+const offsets=[.65,1.45,.7,1.65,.85,.5,1.25,.8,1.5,.65];
+function renderTime(){
+ const nom=get("nominal"), irregular=$("irregular").checked,broken=$("timeBreak").checked,i=get("timeIndex"),times=[0],vel=[null],dist=[null],speeds=[null],assumed=[null],dt=[null];
+ for(let k=1;k<pathTime.length;k++){dt[k]=nom*(irregular?offsets[k-1]:1);times[k]=times[k-1]+dt[k];const d=vsub(pathTime[k],pathTime[k-1]);if(broken&&k===6){vel[k]=dist[k]=speeds[k]=assumed[k]=null;continue}dist[k]=mag(d);vel[k]=mul(d,1/dt[k]);speeds[k]=mag(vel[k]);assumed[k]=dist[k]/nom}
+ show("nominalValue",number(nom)+" s");show("timeIndexValue",i);
+ const c=canvas("timePath"),m=plane(c,[0,10,0,4.5],1);
+ for(let k=1;k<pathTime.length;k++)if(vel[k])line(c,m(pathTime[k-1]),m(pathTime[k]),"#78a395",2);else {const mid=m(lerp(pathTime[k-1],pathTime[k],.5));txt(c,"break",[mid[0],mid[1]-13],C.red,12,"center",650)}
+ if(vel[i])arrow(c,m(pathTime[i-1]),m(pathTime[i]),C.amber,3);
+ pathTime.forEach((p,k)=>{const q=m(p);circle(c,q,k===i||k===i-1?6:4.5,k===i||k===i-1?C.amber:C.teal,"#fff",1.2);txt(c,number(times[k],2)+"s",[q[0],q[1]+(k%2===0?-12:21)],k===i?C.ink:C.muted,12,"center",k===i?650:400)});
+ const a=canvas("timeChart"),max=Math.max(1,...speeds.filter(x=>x!=null),...assumed.filter(x=>x!=null)),top=Math.ceil(max*1.15*2)/2,{X,Y}=chart(a,{ymax:top,xmax:10,ylabel:"Interval speed (u/s)",xlabel:"Interval index",xTicks:10});
+ line(a,[X(i),Y(0)],[X(i),Y(top)],"#9eafa4",1.2,[5,4]);
+ for(const [values,color] of [[speeds,C.teal],[assumed,C.amber]]){let last=null;for(let k=1;k<=10;k++){if(values[k]==null){last=null;continue}const p=[X(k),Y(values[k])];if(last)line(a,last,p,color,2.3);circle(a,p,k===i?5:3.8,color,"#fff",.7);last=p}}
+ if(broken)txt(a,"break",[X(6),Y(top)+16],C.red,11,"center",650);
+ show("actualDt",number(dt[i],2)+" s");
+ show("stepDistance",dist[i]==null?"—":number(dist[i],2)+" u");
+ show("actualSpeed",speeds[i]==null?"—":number(speeds[i],2)+" u/s");
+ const acc=i>1&&vel[i]&&vel[i-1]?mag(vsub(vel[i],vel[i-1]))/((dt[i]+dt[i-1])/2):null;show("intervalAccel",acc==null?"—":number(acc,2)+" u/s²");
+ show("timeStatus",vel[i]==null?"The selected source link is broken. Its time difference is visible, but displacement, velocity and adjacent acceleration are not admitted.":irregular?"The selected interval has an actual duration of "+number(dt[i],2)+" s; assuming "+number(nom,2)+" s instead would yield "+number(assumed[i],2)+" u/s. Geometry is unchanged.":"Regular source timing makes actual-clock and assumed-clock interval speeds agree in this example.");
+}
+for(const id of ["irregular","timeBreak","nominal","timeIndex"])$(id).addEventListener("input",renderTime);
+
+function coeff(x0,x1,v0,v1,T){const c0=x0,c1=v0*T,c2=0,D=x1-c0-c1,V=v1*T-c1,A=0;return [c0,c1,c2,10*D-4*V+A/2,-15*D+7*V-A,6*D-3*V+A/2]}
+function derivative(c,s,d,T){let sum=0;for(let i=d;i<c.length;i++){let factor=1;for(let j=0;j<d;j++)factor*=i-j;sum+=factor*c[i]*Math.pow(s,i-d)}return sum/Math.pow(T,d)}
+function renderGap(){
+ const T=get("gapDuration"),a0=get("angleStart"),a1=get("angleEnd"),smax=get("speedLimit"),amax=get("accelLimit"),nmax=get("normalLimit"),A=[1,2.5],B=[7,2.5],vel0=mul([Math.cos(a0*PI/180),Math.sin(a0*PI/180)],1.5),vel1=mul([Math.cos(a1*PI/180),Math.sin(a1*PI/180)],1.5), cx=coeff(A[0],B[0],vel0[0],vel1[0],T),cy=coeff(A[1],B[1],vel0[1],vel1[1],T);
+ const samples=Array.from({length:401},(_,i)=>{let s=i/400,p=[derivative(cx,s,0,T),derivative(cy,s,0,T)],v=[derivative(cx,s,1,T),derivative(cy,s,1,T)],a=[derivative(cx,s,2,T),derivative(cy,s,2,T)],speed=mag(v),acc=mag(a),normal=speed>1e-8?Math.abs(cross(v,a))/speed:null;return {s,p,speed,acc,normal}});
+ const vs=Math.max(...samples.map(x=>x.speed)),as=Math.max(...samples.map(x=>x.acc)),ns=Math.max(0,...samples.map(x=>x.normal??0)),undefinedNormal=samples.some(x=>x.normal==null),pass=vs<=smax+1e-9&&as<=amax+1e-9&&ns<=nmax+1e-9;
+ show("gapDurationValue",number(T,2)+" s");show("angleStartValue",a0+"°");show("angleEndValue",a1+"°");show("speedLimitValue",number(smax,2)+" u/s");show("accelLimitValue",number(amax,2)+" u/s²");show("normalLimitValue",number(nmax,2)+" u/s²");
+ show("gapMaxSpeed",number(vs,2)+" u/s");show("gapMaxAccel",number(as,2)+" u/s²");show("gapMaxNormal",number(ns,2)+" u/s²");
+ const xall=samples.map(x=>x.p[0]),yall=samples.map(x=>x.p[1]),bounds=[Math.min(0,Math.floor(Math.min(...xall)-.6)),Math.max(9,Math.ceil(Math.max(...xall)+.6)),Math.min(0,Math.floor(Math.min(...yall)-.7)),Math.max(5,Math.ceil(Math.max(...yall)+.7))];
+ const c=canvas("gapPath"),m=plane(c,bounds),color=pass?C.teal:C.red;
+ line(c,m(A),m(B),"#87988e",1.8,[8,5]);polyline(c,samples.map(x=>m(x.p)),color,3);
+ for(let k=20;k<400;k+=20)circle(c,m(samples[k].p),3.6,"#f3f6f1",color,1.5);
+ circle(c,m(A),6,C.ink,"#fff",1.2);circle(c,m(B),6,C.ink,"#fff",1.2);arrow(c,m(A),m(vadd(A,mul(vel0,.75))),C.amber,2.2);arrow(c,m(B),m(vadd(B,mul(vel1,.75))),C.amber,2.2);
+ txt(c,"Anchor A",[m(A)[0],m(A)[1]+24],C.ink,13,"center",600);txt(c,"Anchor B",[m(B)[0],m(B)[1]+24],C.ink,13,"center",600);txt(c,"Dashed chord · arrows show endpoint velocity × 0.75 s",[c.canvas.width/2,19],C.muted,12,"center");
+ const q=canvas("gapChart"),r=Math.max(1.25,vs/smax,as/amax,ns/nmax),ymax=Math.max(1.5,Math.ceil(r*1.08*2)/2),{X,Y}=chart(q,{ymax,xmax:T,ylabel:"Requirement ÷ selected limit",xlabel:"Elapsed time (s)",xTicks:4});
+ q.save();q.fillStyle="#be7b6420";q.fillRect(X(0),Y(ymax),X(T)-X(0),Math.max(0,Y(1)-Y(ymax)));q.restore();line(q,[X(0),Y(1)],[X(T),Y(1)],C.red,1.4,[5,4]);txt(q,"limit = 1",[X(T)-8,Y(1)-7],C.red,12,"right",600);
+ for(const [key,limit,color2] of [["speed",smax,C.teal],["acc",amax,C.amber],["normal",nmax,C.blue]]){let last=null;for(const z of samples){const value=z[key];if(value==null){last=null;continue}const p=[X(z.s*T),Y(value/limit)];if(last)line(q,last,p,color2,1.75);last=p}}
+ const failures=[vs>smax?"speed":null,as>amax?"total acceleration":null,ns>nmax?"normal acceleration":null].filter(Boolean);
+ show("gapStatus",pass?"The quintic satisfies the available sampled bounds. It remains model-derived, not observed motion."+(undefinedNormal?" Normal acceleration is undefined at zero-speed samples.":""):"The quintic exceeds the selected "+failures.join(", ")+" limit"+(failures.length>1?"s":"")+". The proposed interval remains unresolved in this laboratory; the chord is a comparison only.");
+ $("gapStatus").classList.toggle("warning",!pass);
+}
+for(const id of ["gapDuration","angleStart","angleEnd","speedLimit","accelLimit","normalLimit"])$(id).addEventListener("input",renderGap);
+
+const patterns={
+ turn:[[1,1.6],[2,1.6],[3,1.6],[4,1.8],[5,2.15],[5.8,2.8],[6.4,3.65],[6.65,4.65],[6.45,5.65],[5.9,6.45],[5.1,7.03],[4.15,7.3],[3.2,7.12],[2.35,6.7]],
+ straight:Array.from({length:14},(_,i)=>[.9+i*.63,1.5+i*.33]),
+ zigzag:[[1,1],[1.8,1.7],[2.6,2.3],[3.2,3.2],[3.9,2.55],[4.55,1.9],[5.2,2.7],[5.8,3.7],[6.5,3.0],[7.2,2.3],[7.6,3.3],[8,4.3],[8.7,3.5],[9.1,2.65]]
+};
+const palette=["#367c67","#aa7652","#657ca1","#84729c","#a29a53","#468495","#a35d71","#536f59"];
+function wedge(anchor,v,dt,a){
+ const speed=mag(v);if(speed<1e-9)return {planes:[],angle:null,speed};const u=mul(v,1/speed),n=[-u[1],u[0]],beta=Math.atan2(a*dt/2,speed),s=Math.sin(beta),co=Math.cos(beta);
+ return {speed,angle:beta,planes:[vadd(mul(u,s),mul(n,co)),vsub(mul(u,s),mul(n,co)),u].map(z=>({n:z,c:dot(z,anchor)}))}
+}
+function clip(poly,pl){if(!poly.length)return [];const res=[];let a=poly[poly.length-1],fa=dot(pl.n,a)-pl.c;for(const b of poly){const fb=dot(pl.n,b)-pl.c,ina=fa>=-1e-8,inb=fb>=-1e-8;if(ina!==inb)res.push(lerp(a,b,fa/(fa-fb)));if(inb)res.push(b);a=b;fa=fb}return res}
+function segmentModel(points,dt,a,broken){
+ const groups=[],steps=[],owner=[],skip=broken?8:-1;let active=[],runStart=0,runs=0;
+ for(let i=0;i<points.length;i++){
+  if(i===0||i===skip){active=[];runStart=i;runs++;groups.push({pivot:null,owned:[i],length:0});owner[i]=groups.length-1;steps[i]={kind:"run",planes:[],latest:[],angle:null,speed:null};continue}
+  let w={planes:[],angle:null,speed:null};if(i>=runStart+2){w=wedge(points[i-1],mul(vsub(points[i-1],points[i-2]),1/dt),dt,a);active.push(...w.planes)}
+  const failed=active.some(pl=>dot(pl.n,points[i])<pl.c-1e-8);steps[i]={kind:failed?"split":"accept",planes:active.slice(),latest:w.planes.slice(),angle:w.angle,speed:w.speed};
+  if(failed){groups.push({pivot:i-1,owned:[],length:0});active=[]}
+  const group=groups[groups.length-1];group.owned.push(i);group.length+=mag(vsub(points[i],points[i-1]));owner[i]=groups.length-1;
+ }
+ return {groups,steps,owner,runs,skip}
+}
+function renderSegments(){
+ const key=$("segmentPattern").value,points=patterns[key],dt=get("segmentDt"),a=get("segmentAccel"),i=get("segmentStep"),broken=$("segmentGap").checked,insert=$("segmentInsert").checked,m=segmentModel(points,dt,a,broken),sel=m.steps[i],c=canvas("segmentCanvas"),map=plane(c,[0,10,0,8.5],1),rect=[[0,0],[10,0],[10,8.5],[0,8.5]];
+ show("segmentDtValue",number(dt)+" s");show("segmentAccelValue",number(a)+" u/s²");show("segmentStepValue",i);
+ const feasible=sel.planes.reduce((p,q)=>clip(p,q),rect),latest=sel.latest.reduce((p,q)=>clip(p,q),rect);
+ if(sel.planes.length)polygon(c,feasible.map(map),"#c7dfd296","#8db7a3");if(sel.latest.length)polygon(c,latest.map(map),null,"#cda15e",[6,4]);
+ for(let k=1;k<points.length;k++){if(k===m.skip){const p=map(lerp(points[k-1],points[k],.5));txt(c,"source break",[p[0],p[1]-14],C.red,13,"center",600);continue}const color=palette[m.owner[k]%palette.length];line(c,map(points[k-1]),map(points[k]),color,3.5);if(insert)for(const f of [1/3,2/3])circle(c,map(lerp(points[k-1],points[k],f)),3.5,"#f3f6f1",color,1.3)}
+ for(let k=0;k<points.length;k++){const q=map(points[k]),color=palette[m.owner[k]%palette.length];circle(c,q,5.5,color,"#fff",1);txt(c,String(k),[q[0]+(k%2?9:-8),q[1]+(k%2?17:-11)],C.ink,12,k%2?"left":"right")}
+ for(const g of m.groups)if(g.pivot!==null)circle(c,map(points[g.pivot]),10,null,C.amber,2);
+ circle(c,map(points[i]),13,null,sel.kind==="split"?C.red:sel.kind==="run"?C.red:C.dark,2.9);
+ if(i!==m.skip)arrow(c,map(points[i-1]),map(points[i]),sel.kind==="split"?C.red:C.dark,2.5);
+ if(i!==m.skip&&sel.latest.length){const p=map(points[i-1]);circle(c,p,9,null,C.amber,2.1)}
+ txt(c,"Candidate "+i+" · "+(sel.kind==="split"?"outside cumulative region":sel.kind==="run"?"source discontinuity":"within retained constraints"),[c.canvas.width/2,22],C.ink,14,"center",650);
+ const tbody=$("segmentTable");tbody.replaceChildren();
+ m.groups.forEach((g,k)=>{const tr=document.createElement("tr");if(k===m.owner[i])tr.className="selected";for(const [j,x] of [[0,k+1],[1,g.owned.length],[2,g.pivot===null?"—":g.pivot],[3,number(g.length,2)]]){const td=document.createElement("td");td.textContent=x;if(j===0){const mark=document.createElement("i");mark.style.cssText="display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px;background:"+palette[k%palette.length];td.prepend(mark)}tr.append(td)}tbody.append(tr)});
+ show("segmentCount",m.groups.length);show("segmentRuns",m.runs);show("segmentOwned",m.owner.length);show("segmentGenerated",insert?2*(points.length-m.runs):0);
+ const angle=sel.angle==null?"No incoming wedge":number(degrees(sel.angle),1)+"° half-angle · "+sel.planes.length+" active half-planes";
+ show("segmentDecision",sel.kind==="split"?"New segment":sel.kind==="run"?"New source run":"Accept point");
+ show("segmentDecisionDetail",angle+(sel.speed==null?"":" · incoming speed "+number(sel.speed,2)+" u/s")+".");
+ const localOK=sel.latest.every(pl=>dot(pl.n,points[i])>=pl.c-1e-8);
+ show("segmentLocal",sel.kind==="run"?"Source break":sel.latest.length?(localOK?"Accepts":"Rejects"):"No new wedge");
+ show("segmentCumulative",sel.kind==="run"?"New run":sel.kind==="split"?"Rejects":"Accepts");
+ $("segmentLocal").classList.toggle("rejected",sel.latest.length>0&&!localOK);$("segmentCumulative").classList.toggle("rejected",sel.kind==="split");
+
+ show("segmentStatus",sel.kind==="split"?"Candidate "+i+" leaves at least one accumulated forward constraint. A new segment starts at shared pivot "+(i-1)+"; the candidate is owned by the new segment.":sel.kind==="run"?"An explicit source break intervenes. The new run begins without a shared pivot or carried directional constraints.":"Candidate "+i+" satisfies the active constraints and remains in the same geometric segment. This is support for grouping, not proof of a continuous physical path.");
+ $("segmentStatus").classList.toggle("warning",sel.kind!=="accept");
+}
+for(const id of ["segmentPattern","segmentDt","segmentAccel","segmentStep","segmentGap","segmentInsert"])$(id).addEventListener(id==="segmentPattern"?"change":"input",renderSegments);
+
+function renderWeight(){
+ const slow=get("sampleSlow"),fast=get("sampleFast"),missing=$("missingFast").checked,slowV=2,fastV=6,duration=4,available=missing?duration:2*duration,meanCount=(slow*slowV+(missing?0:fast*fastV))/(slow+(missing?0:fast)),meanTime=(duration*slowV+(missing?0:duration*fastV))/available;
+ show("sampleSlowValue",slow);show("sampleFastValue",fast);show("countMean",number(meanCount,2)+" u/s");show("timeMean",number(meanTime,2)+" u/s");show("supportDuration",number(available,0)+" s");show("supportFraction",number(available/8*100,0)+"%");
+ const c=canvas("weightTimeline"),{X,Y}=chart(c,{ymax:8,xmax:8,ylabel:"Interval speed (u/s)",xlabel:"Source time (s)",xTicks:4,formatter:x=>number(x,0)});
+ c.fillStyle="#dcebe0";c.fillRect(X(0),Y(slowV),X(4)-X(0),Y(0)-Y(slowV));line(c,[X(0),Y(slowV)],[X(4),Y(slowV)],C.teal,2.5);
+ for(let i=0;i<slow;i++)circle(c,[X((i+.5)*4/slow),Y(slowV)],4.2,C.teal,"#fff",1);
+ if(!missing){c.fillStyle="#e9dfc8";c.fillRect(X(4),Y(fastV),X(8)-X(4),Y(0)-Y(fastV));line(c,[X(4),Y(fastV)],[X(8),Y(fastV)],C.amber,2.5);for(let i=0;i<fast;i++)circle(c,[X(4+(i+.5)*4/fast),Y(fastV)],4.2,C.amber,"#fff",1)}else{c.fillStyle="#eee6de";c.fillRect(X(4),Y(8),X(8)-X(4),Y(0)-Y(8));txt(c,"Unsupported",[X(6),Y(4)],C.red,16,"center",650)}
+ txt(c,"4 seconds",[X(2),Y(7.4)],C.muted,13,"center");txt(c,"4 seconds",[X(6),Y(7.4)],C.muted,13,"center");line(c,[X(4),Y(0)],[X(4),Y(8)],"#9bab9e",1,[4,3]);
+ const q=canvas("weightChart");paint(q,"#fafbf9");const x0=230,xmax=620,scale=(xmax-x0)/8;for(let x=0;x<=8;x+=2){const px=x0+x*scale;line(q,[px,37],[px,279],C.grid);txt(q,number(x,0),[px,302],C.muted,12,"center")};txt(q,"Mean speed (u/s)",[620,323],C.muted,12,"right");
+ for(const [name,value,y,color] of [["Sample-count mean",meanCount,97,C.amber],["Elapsed-time mean",meanTime,206,C.teal]]){txt(q,name,[x0-12,y+5],C.ink,16,"right",600);q.fillStyle=color;q.fillRect(x0,y-23,value*scale,46);txt(q,number(value,2),[x0+value*scale+8,y+5],C.ink,16,"left",650)}
+}
+for(const id of ["sampleSlow","sampleFast","missingFast"])$(id).addEventListener("input",renderWeight);
+// Public, illustrative scoring model. No production response parameters are used.
+const scorePatterns={
+ direct:Array.from({length:14},(_,i)=>[1+8*i/13,4]),
+ detour:[[1,4],[1.5,4.5],[2.2,5.4],[3,6.25],[3.8,6.6],[4.6,6.55],[5.4,6.2],[6.1,5.6],[6.75,5],[7.25,4.5],[7.7,4.15],[8.2,4],[8.6,4],[9,4]],
+ reverse:[[1,4],[2,4],[3,4],[4,4],[3.5,3.5],[2.8,3],[2.4,2.6],[3.2,2.4],[4.3,2.5],[5.4,2.8],[6.5,3.1],[7.2,3.5],[8.1,3.8],[9,4]]
+};
+const clamp01=x=>Math.max(0,Math.min(1,x));
+function regionLength(a,b,g,r){
+ const v=vsub(b,a), d=vsub(a,g), ll=dot(v,v);
+ if(ll<1e-16)return 0;
+ const t=-dot(d,v)/ll, closest=vadd(d,mul(v,t)), delta=(r*r-dot(closest,closest))/ll;
+ if(delta<=0)return 0;
+ const h=Math.sqrt(delta), lo=Math.max(0,t-h), hi=Math.min(1,t+h);
+ return Math.max(0,hi-lo)*Math.sqrt(ll)
+}
+function geometricScores(points,goal,width,radius,withheld=-1){
+ const grouping=segmentModel(points,1,1.1,false);
+ const rows=grouping.groups.map((group,j)=>{
+  const ids=group.pivot===null?group.owned:[group.pivot,...group.owned], pts=ids.map(i=>points[i]), start=pts[0],end=pts.at(-1),v=vsub(end,start),g=vsub(goal,start),gd=mag(g),vd=mag(v),u=gd>1e-8?mul(g,1/gd):[0,0],forward=gd>1e-8?dot(v,u):null,lateral=gd>1e-8?Math.abs(cross(v,u)):null,cos=gd>1e-8&&vd>1e-8?Math.max(-1,Math.min(1,forward/vd)):null,dir=Math.max(0,cos??0),overshoot=Math.max(0,(forward??0)-gd),distance=mag(vsub(end,goal));
+  const nav=cos===null?0:dir*clamp01(1-lateral/width)*clamp01(1-overshoot/width),exp=clamp01(1-distance/radius)*(.5+.5*dir);
+  let contact=0;for(let k=1;k<pts.length;k++)contact+=regionLength(pts[k-1],pts[k],goal,radius);
+  return {j,ids,pts,start,end,u,gd,cos,forward,lateral,distance,nav,exp,contact,path:group.length,time:ids.at(-1)-ids[0],startTime:ids[0],endTime:ids.at(-1),eligible:j!==withheld&&ids.length>1}
+ });
+ const retained=rows.filter(r=>r.eligible),totalPath=retained.reduce((a,r)=>a+r.path,0),totalTime=retained.reduce((a,r)=>a+r.time,0),contact=retained.reduce((a,r)=>a+r.contact,0);
+ for(const r of rows){r.nc=r.eligible&&totalPath>0?r.path/totalPath*r.nav:0;r.ec=r.eligible&&totalTime>0?r.time/totalTime*r.exp:0}
+ const nav=totalPath>0?rows.reduce((a,r)=>a+r.nc,0):null,exp=totalTime>0?rows.reduce((a,r)=>a+r.ec,0):null;
+ return {rows,totalPath,totalTime,contact,nav,exp,composite:nav!=null&&exp!=null?(nav+exp)/2:null,coverage:totalTime/(points.length-1)}
+}
+function renderScore(){
+ const points=scorePatterns[$("scorePattern").value],goal=[get("scoreTargetX"),get("scoreTargetY")],width=get("scoreWidth"),radius=get("scoreRadius"),select=$("scoreSegment");
+ const initial=geometricScores(points,goal,width,radius),prior=select.value===""?0:Math.min(+select.value,initial.rows.length-1);
+ if(select.options.length!==initial.rows.length){select.replaceChildren();for(const r of initial.rows){const o=document.createElement("option");o.value=r.j;o.textContent="Segment "+(r.j+1);select.append(o)}select.value=prior}
+ const idx=+select.value,exclude=$("scoreExclude").checked,model=exclude?geometricScores(points,goal,width,radius,idx):initial,selected=model.rows[idx];
+ for(const [id,value] of [["scoreTargetX",goal[0]],["scoreTargetY",goal[1]],["scoreWidth",width],["scoreRadius",radius]])show(id+"Value",number(value,2)+" u");
+ const fmt=x=>x===null?"—":number(x,2),unit=x=>x===null?"—":number(x,2)+" u";
+ show("scoreAlignment",selected.cos===null?"Undefined":(selected.cos>=0?"+":"")+fmt(selected.cos));show("scoreForward",unit(selected.forward));show("scoreLateral",unit(selected.lateral));show("scoreDistance",unit(selected.distance));show("scoreSpan",number(selected.path,2)+" u / "+number(selected.time,0)+" s");
+ show("scoreLocalNav",fmt(selected.nav));show("scoreLocalExp",fmt(selected.exp));
+ $("scoreLocalNavBar").style.width=100*selected.nav+"%";$("scoreLocalExpBar").style.width=100*selected.exp+"%";show("scoreContact",number(model.contact,2)+" / "+number(model.totalPath,2)+" u");
+ show("scoreNavTotal",fmt(model.nav));show("scoreExpTotal",fmt(model.exp));show("scoreComposite",fmt(model.composite));show("scoreCoverage",number(model.coverage*100,0)+"%");
+ show("scoreStatus",exclude?"Segment "+(idx+1)+" is withheld. The remaining supported path is scored independently; its coverage is "+number(model.coverage*100,0)+"%. No gap is bridged.":selected.cos===null?"Segment "+(idx+1)+" has no defined direction relative to the reference. Navigation receives no directional credit.":"Segment "+(idx+1)+(selected.forward>0?" has a positive forward projection.":selected.forward<0?" has a negative forward projection.":" has no forward displacement.")+" The local score also accounts for lateral deviation and overshoot.");
+ $("scoreStatus").classList.toggle("warning",exclude);
+ const c=canvas("scoreMap"),bounds=[0,12,0,9.5],map=plane(c,bounds,1),R=mag(vsub(map(vadd(goal,[radius,0])),map(goal))),gp=map(goal);
+ // Restrict the overlay to the common plotting plane. Axes remain readable.
+ const ll=map([bounds[0],bounds[2]]),ur=map([bounds[1],bounds[3]]);
+ c.save();c.beginPath();c.rect(ll[0],ur[1],ur[0]-ll[0],ll[1]-ur[1]);c.clip();
+ circle(c,gp,R,"#e8d9b549","#bba46f",1.6);
+ if(selected.gd>1e-8){
+  const n=mul([-selected.u[1],selected.u[0]],width),start=selected.start,end=goal;
+  polygon(c,[vadd(start,n),vadd(end,n),vsub(end,n),vsub(start,n)].map(map),"#b9d9c681","#70a28c",[6,4]);
+  line(c,map(start),gp,"#608e7c",1.5,[6,4]);
+  const projected=vadd(start,mul(selected.u,selected.forward));
+  line(c,map(selected.end),map(projected),C.amber,2,[5,4]);
+  circle(c,map(projected),4,"#f8f4eb",C.amber,1.4);
+ }
+ for(const row of model.rows){
+  const color=row.eligible?palette[row.j%palette.length]:"#a7aaa5",isSel=row.j===idx;
+  if(isSel)polyline(c,row.pts.map(map),"#fff",8);
+  polyline(c,row.pts.map(map),color,isSel?5:3,row.eligible?[]:[5,4]);
+  row.pts.forEach((p,k)=>{if(row.j===0||k>0)circle(c,map(p),3.6,color,"#f8faf7",1)});
+ }
+ const s=map(selected.start),e=map(selected.end);
+ circle(c,s,9,null,C.ink,1.8);circle(c,e,9,null,C.ink,1.8);
+ if(mag(vsub(e,s))>2)arrow(c,s,e,selected.eligible?C.dark:"#939c95",1.6);
+ circle(c,gp,7,"#f5e9ca",C.amber,2);line(c,[gp[0]-5,gp[1]],[gp[0]+5,gp[1]],C.amber,1.6);line(c,[gp[0],gp[1]-5],[gp[0],gp[1]+5],C.amber,1.6);
+ c.restore();
+ txt(c,"Reference",[gp[0]+11,gp[1]-12],C.amber,13,"left",650);txt(c,"S"+(idx+1)+" start",[s[0],s[1]-13],C.ink,12,"center",650);txt(c,"S"+(idx+1)+" end",[e[0],e[1]+20],C.ink,12,"center",650);
+ txt(c,"Independent anchors · 1 s apart",[c.canvas.width/2,20],C.muted,12,"center");
+ const compare=$("scoreCompare");compare.replaceChildren();
+ for(const [key,name] of [["direct","Direct approach"],["detour","Wide detour"],["reverse","Approach, reverse, return"]]){
+  const r=geometricScores(scorePatterns[key],goal,width,radius),tr=document.createElement("tr");
+  if(key===$("scorePattern").value)tr.className="selected";
+  [name,r.rows.length,number(r.totalPath,2),fmt(r.nav),fmt(r.exp),fmt(r.composite)].forEach((v,k)=>{const td=document.createElement("td");td.textContent=v;if(k>=3)td.className="comp-value";tr.append(td)});compare.append(tr)
+ }
+ const tb=$("scoreRows");tb.replaceChildren();
+ for(const r of model.rows){const tr=document.createElement("tr");if(r.j===idx)tr.classList.add("selected");if(!r.eligible)tr.classList.add("withheld");
+  const values=[(r.j+1)+(r.eligible?"":" (withheld)"),number(r.path,2),number(r.time,0),fmt(r.nav),fmt(r.exp),r.eligible?number(r.nc,3):"—",r.eligible?number(r.ec,3):"—"];
+  values.forEach((value,k)=>{const td=document.createElement("td");td.textContent=value;if(k===0){const mark=document.createElement("i");mark.style.cssText="display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:"+(r.eligible?palette[r.j%palette.length]:"#aaa");td.prepend(mark)}tr.append(td)});tb.append(tr)
+ }
+ const q=canvas("scoreAccum"),end=points.length-1,{X,Y}=chart(q,{ymax:1,xmax:end,ylabel:"Cumulative contribution",xlabel:"Source time (s)",xTicks:4,formatter:v=>number(v,2)});
+ let na=0,ex=0;
+ for(const r of model.rows){
+  if(!r.eligible){q.fillStyle="#b38b7022";q.fillRect(X(r.startTime),Y(1),X(r.endTime)-X(r.startTime),Y(0)-Y(1));continue}
+  for(const [sum,inc,col] of [[na,r.nc,C.teal],[ex,r.ec,C.amber]]){
+   line(q,[X(r.startTime),Y(sum)],[X(r.endTime),Y(sum)],col,2.5);
+   line(q,[X(r.endTime),Y(sum)],[X(r.endTime),Y(sum+inc)],col,2.5);
+   circle(q,[X(r.endTime),Y(sum+inc)],3.7,col,"#fff",.8)
+  }
+  na+=r.nc;ex+=r.ec
+ }
+ line(q,[X(selected.startTime),Y(0)],[X(selected.startTime),Y(1)],"#9eafa4",1,[4,4]);
+ line(q,[X(selected.endTime),Y(0)],[X(selected.endTime),Y(1)],"#9eafa4",1,[4,4]);
+ if(model.totalTime===0)txt(q,"No retained evidence",[q.canvas.width/2,150],C.red,15,"center",650);
+}
+for(const id of ["scorePattern","scoreTargetX","scoreTargetY","scoreWidth","scoreRadius","scoreSegment","scoreExclude"])$(id).addEventListener(id==="scorePattern"||id==="scoreSegment"?"change":"input",renderScore);
+
+// Deterministic synthetic paths and an independent, educational implementation of PCA and k-means.
+const vectorFamilies=[
+ {key:"direct",name:"Direct approach",color:"#347c68",shape:"circle"},
+ {key:"detour",name:"Wide detour",color:"#b48349",shape:"square"},
+ {key:"early",name:"Early reversal",color:"#6b83ad",shape:"triangle"},
+ {key:"late",name:"Late reversal",color:"#956f97",shape:"diamond"}
+];
+const vectorClusterPalette=["#347c68","#b48349","#6b83ad","#956f97","#aa6556","#7a9051"];
+const vectorDimensions={
+ elapsed:{label:"Elapsed duration",meaning:"Total elapsed source time (s)"},
+ net:{label:"Endpoint displacement",meaning:"Distance from start to endpoint (u)"},
+ endpoint:{label:"Endpoint to reference",meaning:"Distance from endpoint to registered reference (u)"},
+ path:{label:"Supported path length",meaning:"Sum of exclusively owned FAN links (u)"},
+ straight:{label:"Straightness",meaning:"Endpoint displacement / supported path length"},
+ backward:{label:"Backward-motion share",meaning:"Negative forward displacement / path length"},
+ transverse:{label:"Transverse-motion share",meaning:"Absolute perpendicular displacement / path length"},
+ nav:{label:"Navigation",meaning:"Illustrative FAN corridor alignment score"},
+ exp:{label:"Exposure",meaning:"Illustrative FAN endpoint exposure score"},
+ early:{label:"Early backward share",meaning:"Backward displacement / first-half path length"},
+ late:{label:"Late backward share",meaning:"Backward displacement / second-half path length"}
+};
+const vectorFeatureSets={endpoint:["elapsed","net","endpoint"],geometry:["path","straight","backward","transverse"],context:["path","straight","backward","transverse","nav","exp","early","late"]};
+const vectorSetNames={endpoint:"Endpoints + elapsed time",geometry:"Pooled FAN geometry",context:"FAN geometry + context"};
+function vectorPath(which,j){
+ const n=24,tau=2*PI,phase=tau*j/10,amp=1.7+0.13*j,sign=j%2?1:-1;
+ const earlyKnots=[[0,[1,4]],[.25,[4.35+.075*j,4+.18*Math.sin(phase)]],[.42,[2.3-.045*j,4+.34*Math.cos(phase)]],[.64,[5.6-.05*j,4-.18*Math.sin(phase)]],[1,[9,4]]];
+ const early=Array.from({length:n+1},(_,i)=>{let t=i/n,k=0;while(k<earlyKnots.length-2&&t>earlyKnots[k+1][0])k++;const [a,p]=earlyKnots[k],[b,q]=earlyKnots[k+1];return lerp(p,q,(t-a)/(b-a))});
+ if(which==="late")return early.slice().reverse().map(p=>[10-p[0],p[1]]);
+ if(which==="early")return early;
+ return Array.from({length:n+1},(_,i)=>{
+  if(i===0)return [1,4];if(i===n)return [9,4];
+  const t=i/n,w=Math.sin(PI*t),x=1+8*t+.12*w*Math.sin(tau*t+phase),y=which==="direct"?4+.16*w*Math.sin(tau*t+phase):4+sign*amp*w*w;
+  return [x,y]
+ })
+}
+function vectorMovement(points){
+ const start=points[0],end=points.at(-1),goal=[9,4],axis=mul(vsub(end,start),1/mag(vsub(end,start))),model=geometricScores(points,goal,1.5,3);
+ let total=0,back=0,transverse=0,earlyLength=0,lateLength=0,earlyBack=0,lateBack=0,nEdges=0;
+ for(const fan of model.rows){
+  for(let k=1;k<fan.ids.length;k++){
+   const i=fan.ids[k],a=points[fan.ids[k-1]],b=points[i],v=vsub(b,a),d=mag(v),bward=Math.max(0,-dot(v,axis));
+   total+=d;back+=bward;transverse+=Math.abs(cross(v,axis));nEdges++;
+   if(i<=(points.length-1)/2){earlyLength+=d;earlyBack+=bward}else{lateLength+=d;lateBack+=bward}
+  }
+ }
+ const net=mag(vsub(end,start));
+ const values={elapsed:points.length-1,net,endpoint:mag(vsub(end,goal)),path:total,straight:net/total,backward:back/total,transverse:transverse/total,nav:model.nav,exp:model.exp,early:earlyBack/earlyLength,late:lateBack/lateLength};
+ return {model,values,nEdges}
+}
+const vectorCorpus=vectorFamilies.flatMap((family,fi)=>Array.from({length:10},(_,j)=>{
+ const points=vectorPath(family.key,j),movement=vectorMovement(points);
+ return {id:fi*10+j,fi,j,points,...movement}
+}));
+function vectorTransform(raw,standardize){
+ const n=raw.length,d=raw[0].length,mean=Array.from({length:d},(_,k)=>raw.reduce((s,r)=>s+r[k],0)/n);
+ const sd=mean.map((m,k)=>Math.sqrt(raw.reduce((s,r)=>s+(r[k]-m)**2,0)/Math.max(1,n-1)));
+ const scale=sd.map(x=>standardize&&x>1e-10?x:1);
+ return {z:raw.map(r=>r.map((v,k)=>sd[k]<=1e-10?0:(v-mean[k])/scale[k])),mean,scale,sd}
+}
+function symmetricEigen(src){
+ const n=src.length,a=src.map(r=>r.slice()),v=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?1:0));
+ for(let iter=0;iter<100*n*n;iter++){
+  let p=0,q=0,best=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(a[i][j])>best){best=Math.abs(a[i][j]);p=i;q=j}
+  if(best<1e-12*Math.max(1,...a.map((r,i)=>Math.abs(r[i]))))break;
+  const app=a[p][p],aqq=a[q][q],apq=a[p][q],theta=.5*Math.atan2(2*apq,aqq-app),c=Math.cos(theta),s=Math.sin(theta);
+  for(let k=0;k<n;k++)if(k!==p&&k!==q){const kp=a[k][p],kq=a[k][q];a[k][p]=a[p][k]=c*kp-s*kq;a[k][q]=a[q][k]=s*kp+c*kq}
+  a[p][p]=c*c*app-2*s*c*apq+s*s*aqq;a[q][q]=s*s*app+2*s*c*apq+c*c*aqq;a[p][q]=a[q][p]=0;
+  for(let k=0;k<n;k++){const vp=v[k][p],vq=v[k][q];v[k][p]=c*vp-s*vq;v[k][q]=s*vp+c*vq}
+ }
+ const indices=Array.from({length:n},(_,i)=>i).sort((i,j)=>a[j][j]-a[i][i]);
+ const axes=indices.map(i=>{const q=v.map(r=>r[i]),max=q.reduce((j,x,k)=>Math.abs(x)>Math.abs(q[j])?k:j,0);return q[max]<0?q.map(x=>-x):q});
+ return {values:indices.map(i=>Math.max(0,a[i][i])),axes}
+}
+function vectorPCA(z){
+ const n=z.length,d=z[0].length,cov=Array.from({length:d},(_,i)=>Array.from({length:d},(_,j)=>z.reduce((s,r)=>s+r[i]*r[j],0)/Math.max(1,n-1)));
+ const ev=symmetricEigen(cov),total=ev.values.reduce((s,x)=>s+x,0),ratio=ev.values.map(v=>total>1e-12?v/total:0);
+ const project=(r,axis)=>r.reduce((s,v,i)=>s+v*axis[i],0);
+ return {...ev,cov,total,ratio,coords:z.map(r=>[project(r,ev.axes[0]),project(r,ev.axes[1])])}
+}
+const squaredDist=(a,b)=>a.reduce((s,x,i)=>s+(x-b[i])**2,0);
+function vectorKmeans(z,k){
+ const n=z.length,d=z[0].length,mean=Array.from({length:d},(_,i)=>z.reduce((s,r)=>s+r[i],0)/n),rank=(distance)=>{let i=0,best=-1;for(let j=0;j<n;j++){const v=distance(z[j]);if(v>best+1e-14){best=v;i=j}}return [i,best]};
+ const [first,spread]=rank(r=>squaredDist(r,mean));
+ if(spread<1e-14)return {labels:z.map(()=>-1),centers:[],count:0};
+ let centers=[z[first].slice()];
+ while(centers.length<k){const [i,r]=rank(x=>Math.min(...centers.map(c=>squaredDist(x,c))));if(r<1e-14)break;centers.push(z[i].slice())}
+ let labels=Array(n).fill(-1);
+ const nearest=(r)=>{let best=Infinity,index=0;for(let j=0;j<centers.length;j++){const d=squaredDist(r,centers[j]);if(d<best-1e-13){best=d;index=j}}return index};
+ for(let iter=0;iter<100;iter++){
+  const next=z.map(nearest);const unchanged=next.every((x,i)=>x===labels[i]);labels=next;
+  const sums=centers.map(()=>Array(d).fill(0)),counts=centers.map(()=>0);
+  for(let i=0;i<n;i++){const c=labels[i];counts[c]++;for(let j=0;j<d;j++)sums[c][j]+=z[i][j]}
+  centers=centers.map((c,i)=>counts[i]?sums[i].map(v=>v/counts[i]):c);if(unchanged)break
+ }
+ const used=[...new Set(labels)].sort((a,b)=>a-b),map=new Map(used.map((x,i)=>[x,i]));
+ return {labels:labels.map(x=>map.get(x)),centers:used.map(i=>centers[i]),count:used.length}
+}
+function vectorGetFeatureData(which,standardize,k){
+ const keys=vectorFeatureSets[which],raw=vectorCorpus.map(s=>keys.map(key=>s.values[key])),tr=vectorTransform(raw,standardize),pca=vectorPCA(tr.z),clusters=vectorKmeans(tr.z,k);
+ return {keys,raw,...tr,pca,clusters}
+}
+function vectorMarker(c,p,r,shape,fill,stroke,width=1.4){
+ if(shape==="circle"){circle(c,p,r,fill,stroke,width);return}
+ const [x,y]=p;
+ const points=shape==="square"?[[x-r,y-r],[x+r,y-r],[x+r,y+r],[x-r,y+r]]:shape==="triangle"?[[x,y-r*1.2],[x+r*1.1,y+r],[x-r*1.1,y+r]]:[[x,y-r*1.35],[x+r*1.35,y],[x,y+r*1.35],[x-r*1.35,y]];
+ c.save();c.beginPath();c.moveTo(...points[0]);points.slice(1).forEach(z=>c.lineTo(...z));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}c.restore()
+}
+function vectorOption(el,values,value){
+ el.replaceChildren();for(const [id,name] of values){const opt=document.createElement("option");opt.value=id;opt.textContent=name;el.append(opt)}el.value=value
+}
+function vectorLegendItem(container,shape,color,name){
+ const span=document.createElement("span"),i=document.createElement("i");i.className="swatch";i.style.background=color;
+ if(shape==="circle")i.style.borderRadius="50%";if(shape==="diamond")i.style.transform="rotate(45deg)";if(shape==="triangle")i.style.clipPath="polygon(50% 0,100% 100%,0 100%)";
+ span.append(i,document.createTextNode(name));container.append(span)
+}
+function vectorRenderTrace(sample,fanIndex){
+ const c=canvas("vectorTrace"),map=plane(c,[0,10,0,8],1),rows=sample.model.rows,selected=rows[fanIndex],s=map(selected.start),e=map(selected.end);
+ for(const f of rows){const color=palette[f.j%palette.length],isSel=f.j===fanIndex;if(isSel)polyline(c,f.pts.map(map),"#fff",8);polyline(c,f.pts.map(map),color,isSel?4.5:2.8);f.pts.forEach((p,k)=>{if(f.j===0||k>0)circle(c,map(p),3.2,color,"#fff",.8)})}
+ for(const f of rows)if(f.j>0)circle(c,map(f.start),7,null,C.amber,1.4);
+ if(mag(vsub(e,s))>1)arrow(c,s,e,C.dark,1.6);
+ circle(c,s,8,null,C.ink,1.7);circle(c,e,8,null,C.ink,1.7);txt(c,"FAN "+(fanIndex+1)+" start",[s[0],s[1]-12],C.ink,11,"center",650);txt(c,"end",[e[0],e[1]+18],C.ink,11,"center",650);
+ const start=map([1,4]),goal=map([9,4]);txt(c,"Source start",[start[0],start[1]+33],C.muted,11,"center");circle(c,goal,5,"#e7cc96",C.amber,1.5);txt(c,"Reference",[goal[0],goal[1]+34],C.amber,11,"center",650);
+ txt(c,vectorFamilies[sample.fi].name+" · variant "+(sample.j+1),[c.canvas.width/2,20],C.ink,13,"center",650);
+ show("vectorTraceCaption",rows.length+" FAN"+(rows.length===1?"":"s")+" · 25 independent anchors · 24 seconds · "+number(sample.values.path,2)+" u supported path.");
+ const v=vsub(selected.end,selected.start),to=vsub([9,4],selected.end),m=mag(v),d=mag(to),S=8;
+ const items=[["m / S",m/S],["cos θ",m>1e-10?v[0]/m:null],["sin θ",m>1e-10?v[1]/m:null],["d / S",d/S],["cos φ",d>1e-10?to[0]/d:null],["sin φ",d>1e-10?to[1]/d:null],["L / S",selected.path/S]];
+ const container=$("vectorPrimitive");container.replaceChildren();
+ for(const [name,val] of items){const item=document.createElement("div"),label=document.createElement("span"),output=document.createElement("strong");item.className="vector-chip";label.textContent=name;output.textContent=val===null?"—":number(val,3);item.append(label,output);container.append(item)}
+ show("vectorPrimitiveNote",d<1e-10?"Reference coincides with the FAN endpoint: its reference direction is undefined, not zero degrees.":m<1e-10?"The movement chord has no direction. Its direction channels are unavailable.":"Each channel is calculated from the selected FAN's two anchors and supported polyline; the angular pairs preserve the circular relationship.");
+}
+function vectorScatter(D,selected,mode){
+ const c=canvas("vectorPca"),w=c.canvas.width,h=c.canvas.height;paint(c,"#fafbf9");
+ const {pca,clusters}=D,coords=pca.coords;
+ if(pca.total<1e-12){
+  const x=w/2,y=h*.47;line(c,[68,y],[w-30,y],C.grid,1);line(c,[x,43],[x,h-53],C.grid,1);circle(c,[x,y],13,"#9bad9f",C.dark,2);txt(c,"40 coincident vectors",[x,y-27],C.ink,16,"center",650);txt(c,"No variation to project or cluster",[x,y+37],C.muted,13,"center");
+  return
+ }
+ const left=64,right=w-29,top=48,bottom=h-55,spanX=Math.max(.1,...coords.map(p=>Math.abs(p[0])))*1.18,spanY=Math.max(.1,...coords.map(p=>Math.abs(p[1])))*1.18,X=x=>left+(x+spanX)/(2*spanX)*(right-left),Y=y=>bottom-(y+spanY)/(2*spanY)*(bottom-top);
+ const at=z=>[X(z[0]),Y(z[1])];
+ for(let i=0;i<5;i++){let x=-spanX+spanX*i/2,y=-spanY+spanY*i/2;line(c,[X(x),top],[X(x),bottom],i===2?"#9daf9f":C.grid,i===2?1.3:1);line(c,[left,Y(y)],[right,Y(y)],i===2?"#9daf9f":C.grid,i===2?1.3:1);txt(c,number(x,2),[X(x),bottom+18],C.muted,11,"center");txt(c,number(y,2),[left-9,Y(y)+4],C.muted,11,"right")}
+ txt(c,"PC2 · "+number(100*pca.ratio[1],1)+"%",[left,23],C.muted,13,"left",650);txt(c,"PC1 · "+number(100*pca.ratio[0],1)+"%",[right,h-12],C.muted,13,"right",650);
+ if(mode==="clusters")for(let i=0;i<clusters.centers.length;i++){const coord=pca.axes.slice(0,2).map(q=>q.reduce((s,v,j)=>s+v*clusters.centers[i][j],0)),[x,y]=at(coord);line(c,[x-7,y],[x+7,y],vectorClusterPalette[i],2.1);line(c,[x,y-7],[x,y+7],vectorClusterPalette[i],2.1)}
+ for(const sample of vectorCorpus){
+  const fi=sample.fi,f=vectorFamilies[fi],ci=clusters.labels[sample.id],col=mode==="families"?f.color:ci<0?"#99a39b":vectorClusterPalette[ci],p=at(coords[sample.id]),shape=f.shape;
+  vectorMarker(c,p,5.1,shape,fi===3?null:col+"c0",col,fi===3?2.1:1.15)
+ }
+ const p=at(coords[selected.id]);circle(c,p,10.5,null,C.ink,2);txt(c,"Selected",[p[0]+12,p[1]-12],C.ink,11,"left",650)
+}
+function vectorSpectrum(D){
+ const c=canvas("vectorSpectrum"),w=c.canvas.width,h=c.canvas.height;paint(c,"#fafbf9");
+ const left=50,right=w-20,top=34,bottom=h-47,ratio=D.pca.ratio,n=ratio.length,Y=v=>bottom-(bottom-top)*v;
+ for(let i=0;i<=4;i++){const r=i/4;line(c,[left,Y(r)],[right,Y(r)],C.grid,1);txt(c,number(r*100,0)+"%",[left-7,Y(r)+4],C.muted,11,"right")}
+ const bw=(right-left)/n;
+ for(let j=0;j<n;j++){const x=left+bw*(j+.5),v=ratio[j],barW=Math.min(54,bw*.58);c.fillStyle=j<2?C.teal:"#9fb1a6";c.fillRect(x-barW/2,Y(v),barW,Math.max(0,bottom-Y(v)));txt(c,"PC"+(j+1),[x,bottom+19],C.muted,11,"center");if(v>0)txt(c,number(100*v,1)+"%",[x,Math.max(top-6,Y(v)-7)],C.ink,11,"center",600)}
+ if(D.pca.total<1e-12)txt(c,"No nonzero variance",[w/2,top+(bottom-top)*.48],C.muted,14,"center",650);
+}
+function vectorRenderPair(sample){
+ const a=vectorCorpus[20+sample.j],b=vectorCorpus[30+sample.j],c=canvas("vectorPairTimeline"),{X,Y}=chart(c,{ymax:10,xmax:24,ylabel:"Forward position (u)",xlabel:"Source time (s)",ticks:5,xTicks:4,formatter:v=>number(v,0)});
+ for(const [obj,color] of [[a,vectorFamilies[2].color],[b,vectorFamilies[3].color]]){
+  for(let i=1;i<obj.points.length;i++){
+   const prev=obj.points[i-1][0],cur=obj.points[i][0],reverse=cur<prev-1e-9;
+   line(c,[X(i-1),Y(prev)],[X(i),Y(cur)],color,reverse?4:2);
+  }
+  obj.points.forEach((p,i)=>circle(c,[X(i),Y(p[0])],2.1,color));
+ }
+ line(c,[X(12),Y(0)],[X(12),Y(10)],"#9eafa4",1.3,[5,4]);
+ txt(c,"First half",[X(6),Y(9.4)],C.muted,12,"center");txt(c,"Second half",[X(18),Y(9.4)],C.muted,12,"center");
+ show("vectorPairDesc","Variant "+(sample.j+1)+" has "+number(a.values.path,2)+" u of supported path length, the same 24-second elapsed time, and the same overall backward share ("+number(a.values.backward*100,1)+"%). The heavy descending lines are backward movement. Their timing separates these histories.");
+ for(const [id,val] of [["vectorEarlyFirst",a.values.early],["vectorEarlySecond",a.values.late],["vectorLateFirst",b.values.early],["vectorLateSecond",b.values.late]])show(id,number(100*val,1)+"%");
+}
+function vectorClusterTable(D){
+ const {clusters}=D,head=$("vectorClusterHead"),tb=$("vectorClusterRows");head.replaceChildren();tb.replaceChildren();const tr=document.createElement("tr");
+ const add=(tr,tag,v)=>{const t=document.createElement(tag);t.textContent=v;tr.append(t);return t};
+ add(tr,"th","Known synthetic family");if(clusters.count>0){for(let j=0;j<clusters.count;j++){const t=add(tr,"th","Cluster "+(j+1));t.style.color=vectorClusterPalette[j]}}else add(tr,"th","Unassigned");add(tr,"th","Total");head.append(tr);
+ for(let fi=0;fi<vectorFamilies.length;fi++){
+  const row=document.createElement("tr");add(row,"td",vectorFamilies[fi].name);
+  const counts=Array(Math.max(1,clusters.count)).fill(0);for(const s of vectorCorpus)if(s.fi===fi)counts[Math.max(0,clusters.labels[s.id])]++;
+  for(let j=0;j<counts.length;j++){const td=add(row,"td",counts[j]);if(counts[j]){td.className="vector-count";td.style.background=clusters.count?vectorClusterPalette[j]+"20":"#edf1ed"}}
+  add(row,"td",10);tb.append(row)
+ }
+ show("vectorClusterNote",clusters.count?"Clusters are shown by their arbitrary IDs. A mixture of known families can occur when the representation does not preserve their distinguishing information, or when the chosen cluster count or distance metric is unsuitable.":"All vectors coincide, so an unsupervised partition has no geometric basis. The laboratory leaves them unassigned.");
+}
+let vectorLastExample=-1,vectorCache=null,vectorCacheKey="";
+function renderVectors(){
+ const which=$("vectorFamily").value,standardize=$("vectorStandardize").checked,k=get("vectorK"),mode=$("vectorColor").value,sample=vectorCorpus[+$("vectorExample").value]??vectorCorpus[20];
+ const cacheKey=which+"|"+standardize+"|"+k;if(vectorCacheKey!==cacheKey){vectorCache=vectorGetFeatureData(which,standardize,k);vectorCacheKey=cacheKey}
+ const D=vectorCache,fan=$("vectorFan");
+ if(vectorLastExample!==sample.id){vectorOption(fan,sample.model.rows.map(r=>[r.j,"FAN "+(r.j+1)+" · "+r.time+" s"]),0);vectorLastExample=sample.id}
+ const fanIx=+fan.value;
+ vectorRenderTrace(sample,fanIx);vectorScatter(D,sample,mode);vectorSpectrum(D);vectorClusterTable(D);vectorRenderPair(sample);
+ show("vectorKValue",k);
+ const legend=$("vectorLegend");legend.replaceChildren();if(mode==="families")vectorFamilies.forEach(f=>vectorLegendItem(legend,f.shape,f.color,f.name));else if(D.clusters.count)for(let j=0;j<D.clusters.count;j++)vectorLegendItem(legend,"circle",vectorClusterPalette[j],"Cluster "+(j+1));else vectorLegendItem(legend,"circle","#9bad9f","All unassigned");
+ const pairDistance=Math.sqrt(squaredDist(D.z[20+sample.j],D.z[30+sample.j]));
+ show("vectorDimensions",D.keys.length);show("vectorVariance",D.pca.total>1e-12?number(100*(D.pca.ratio[0]+D.pca.ratio[1]),1)+"%":"—");show("vectorFound",D.clusters.count);show("vectorPair",number(pairDistance,3));
+ const status=which==="endpoint"?"Every vector is identical: the endpoints and elapsed time contain no information that distinguishes these synthetic movements.":which==="geometry"?"Geometry distinguishes some movement shapes, but the matched early and late reversals have the same pooled vector and overlap exactly. The order of their reversal was discarded.":"The context representation includes where backward motion occurs in the sequence, together with reference-related scores. Matched early and late reversals now differ in the full feature space. A distinct family is still not guaranteed to form one cluster.";
+ show("vectorStatus",status);$("vectorStatus").classList.toggle("warning",which==="endpoint");
+ const tbody=$("vectorFeatures");tbody.replaceChildren();D.keys.forEach(key=>{const tr=document.createElement("tr");for(const v of [vectorDimensions[key].label,number(sample.values[key],3),vectorDimensions[key].meaning]){const td=document.createElement("td");td.textContent=v;tr.append(td)}tbody.append(tr)});
+ const loads=D.pca.axes.slice(0,2).map((axis,j)=>{if(D.pca.ratio[j]<1e-10)return "PC"+(j+1)+": no measurable variance";const entries=axis.map((x,i)=>({v:x,label:vectorDimensions[D.keys[i]].label})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,3);return "PC"+(j+1)+" largest loadings: "+entries.map(e=>e.label+" ("+(e.v>=0?"+":"")+number(e.v,2)+")").join(", ")});
+ show("vectorLoadings",D.pca.total>1e-12?loads.join(". ")+". Loadings depend on selected feature scales.":"All selected dimensions are constant; principal directions are not defined by these data.");
+}
+vectorOption($("vectorExample"),vectorCorpus.map(s=>[s.id,vectorFamilies[s.fi].name+" · "+(s.j+1)]),20);
+for(const id of ["vectorFamily","vectorExample","vectorFan","vectorColor","vectorK","vectorStandardize"])$(id).addEventListener(id==="vectorK"||id==="vectorStandardize"?"input":"change",renderVectors);
+
+hero();renderTime();renderGap();renderSegments();renderWeight();renderScore();renderVectors();
+
+</script></body></html>
