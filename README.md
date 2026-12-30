@@ -26,7 +26,13 @@ An engineering case study in capturing, modeling, and interpreting physical move
 
 ### Part III — Behavioral Analysis & Applied AI
 
-A subsequent chapter will explore how supported motion descriptors can inform pattern classification and practical applications.
+[Read the interactive case study](https://odinhaus.github.io/motion-analysis-showcase/behavioral-analysis-and-applied-ai.html) · [HTML source](./behavioral-analysis-and-applied-ai.html)
+
+- Numerical representation and conceptual movement hierarchies
+- Global, hierarchical and binomial classification perspectives
+- Candidate-constrained arbitration, evidence coverage and abstention
+- Interactive behavioral decision laboratory and evidence assessment
+- Evidence-grounded language review, local computation and practical applications
 
 The interactive models use procedurally generated examples and independently authored educational implementations. This repository contains no private production implementation, research recordings, experimental data, trained models, or original tuning parameters. It makes no claim of scientific validation or generalized detection or classification accuracy.
 
